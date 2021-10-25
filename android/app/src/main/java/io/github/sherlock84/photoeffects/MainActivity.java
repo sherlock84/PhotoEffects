@@ -1,4 +1,4 @@
-package com.photoeffects;
+package io.github.sherlock84.photoeffects;
 
 import com.facebook.react.ReactActivity;
 
