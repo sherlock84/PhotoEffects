@@ -3,11 +3,6 @@ import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import NotImplemented from '../components/NotImplemented';
 
-export type AppRoutes = {
-  Home: undefined;
-  Settings: undefined;
-};
-
 const Tab = createBottomTabNavigator<AppRoutes>();
 
 const AppNavigator: React.FC = () => (
