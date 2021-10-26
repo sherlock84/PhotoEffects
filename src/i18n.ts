@@ -5,6 +5,7 @@ import vi from './locales/vi/translation.json';
 
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
+    compatibilityJSON: 'v3',
     lng: 'en',
     fallbackLng: 'en',
     debug: __DEV__,
