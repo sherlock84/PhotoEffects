@@ -1,5 +1,7 @@
 package io.github.sherlock84.photoeffects;
 
+import android.os.Bundle;
+
 import com.facebook.react.ReactActivity;
 
 public class MainActivity extends ReactActivity {
@@ -11,5 +13,13 @@ public class MainActivity extends ReactActivity {
   @Override
   protected String getMainComponentName() {
     return "PhotoEffects";
+  }
+
+  @Override
+  protected void onCreate(Bundle savedInstanceState) {
+    LaunchScreenModule.show(this, true);
+
+    // To avoid crashes when using react-native-screens package.
+    super.onCreate(null);
   }
 }
