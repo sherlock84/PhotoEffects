@@ -40,6 +40,7 @@
 		217B5783D7E65765BDF6193E /* Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig"; path = "Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig"; sourceTree = "<group>"; };
 		28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = RNTLaunchScreen.m; path = PhotoEffects/RNTLaunchScreen.m; sourceTree = "<group>"; };
 		28FCEC722727B2F5003660F3 /* RNTLaunchScreen.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = RNTLaunchScreen.h; path = PhotoEffects/RNTLaunchScreen.h; sourceTree = "<group>"; };
+		28FCEC782727CBDA003660F3 /* Ionicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Ionicons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf"; sourceTree = "<group>"; };
 		64D748B30DB388455E68BD37 /* Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig"; path = "Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = PhotoEffects/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		881736B33D6D9C704537F7D1 /* libPods-PhotoEffects.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PhotoEffects.a"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -101,6 +102,14 @@
 			name = PhotoEffects;
 			sourceTree = "<group>";
 		};
+		28FCEC772727CBC6003660F3 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				28FCEC782727CBDA003660F3 /* Ionicons.ttf */,
+			);
+			name = Fonts;
+			sourceTree = "<group>";
+		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
@@ -121,6 +130,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				28FCEC772727CBC6003660F3 /* Fonts */,
 				13B07FAE1A68108700A75B9A /* PhotoEffects */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* PhotoEffectsTests */,
