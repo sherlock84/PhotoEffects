@@ -12,9 +12,9 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		28FCEC732727B2F5003660F3 /* RNTLaunchScreen.m in Sources */ = {isa = PBXBuildFile; fileRef = 28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */; };
-		4B9383913A815A5018A6FBFF /* libPods-PhotoEffects.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 881736B33D6D9C704537F7D1 /* libPods-PhotoEffects.a */; };
+		668D3D06BF7EAC4E1D647471 /* libPods-PhotoEffects.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 410D3FE3B3B576B4FDF16624 /* libPods-PhotoEffects.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
-		D3E1BF0B22157D9EA22928A4 /* libPods-PhotoEffects-PhotoEffectsTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = C19D4F95D6C8C2647817DACE /* libPods-PhotoEffects-PhotoEffectsTests.a */; };
+		920DD638C329E53442A7685A /* libPods-PhotoEffects-PhotoEffectsTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BF8B5E1D74F1B41C8E77C61B /* libPods-PhotoEffects-PhotoEffectsTests.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -31,22 +31,22 @@
 		00E356EE1AD99517003FC87E /* PhotoEffectsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhotoEffectsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* PhotoEffectsTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PhotoEffectsTests.m; sourceTree = "<group>"; };
+		10BCAE64BF416BDB0B9AE9AB /* Pods-PhotoEffects.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects.release.xcconfig"; path = "Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects.release.xcconfig"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* PhotoEffects.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoEffects.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = PhotoEffects/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = PhotoEffects/AppDelegate.m; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = PhotoEffects/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = PhotoEffects/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = PhotoEffects/main.m; sourceTree = "<group>"; };
-		217B5783D7E65765BDF6193E /* Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig"; path = "Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig"; sourceTree = "<group>"; };
+		1CF14B389FA2C4654494F9CA /* Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig"; path = "Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig"; sourceTree = "<group>"; };
+		1F09DBD677B3A6F7C811C1DA /* Pods-PhotoEffects.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects.debug.xcconfig"; path = "Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects.debug.xcconfig"; sourceTree = "<group>"; };
 		28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = RNTLaunchScreen.m; path = PhotoEffects/RNTLaunchScreen.m; sourceTree = "<group>"; };
 		28FCEC722727B2F5003660F3 /* RNTLaunchScreen.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = RNTLaunchScreen.h; path = PhotoEffects/RNTLaunchScreen.h; sourceTree = "<group>"; };
 		28FCEC782727CBDA003660F3 /* Ionicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Ionicons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf"; sourceTree = "<group>"; };
-		64D748B30DB388455E68BD37 /* Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig"; path = "Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig"; sourceTree = "<group>"; };
+		410D3FE3B3B576B4FDF16624 /* libPods-PhotoEffects.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PhotoEffects.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4DE7A990389E146FD83451C6 /* Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig"; path = "Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = PhotoEffects/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		881736B33D6D9C704537F7D1 /* libPods-PhotoEffects.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PhotoEffects.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		BAA2591E5B98223DC88CA992 /* Pods-PhotoEffects.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects.debug.xcconfig"; path = "Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects.debug.xcconfig"; sourceTree = "<group>"; };
-		C19D4F95D6C8C2647817DACE /* libPods-PhotoEffects-PhotoEffectsTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PhotoEffects-PhotoEffectsTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		E21BCCDCF843F20F027FC52F /* Pods-PhotoEffects.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PhotoEffects.release.xcconfig"; path = "Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects.release.xcconfig"; sourceTree = "<group>"; };
+		BF8B5E1D74F1B41C8E77C61B /* libPods-PhotoEffects-PhotoEffectsTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PhotoEffects-PhotoEffectsTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -55,7 +55,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D3E1BF0B22157D9EA22928A4 /* libPods-PhotoEffects-PhotoEffectsTests.a in Frameworks */,
+				920DD638C329E53442A7685A /* libPods-PhotoEffects-PhotoEffectsTests.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -63,7 +63,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4B9383913A815A5018A6FBFF /* libPods-PhotoEffects.a in Frameworks */,
+				668D3D06BF7EAC4E1D647471 /* libPods-PhotoEffects.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -114,8 +114,8 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				881736B33D6D9C704537F7D1 /* libPods-PhotoEffects.a */,
-				C19D4F95D6C8C2647817DACE /* libPods-PhotoEffects-PhotoEffectsTests.a */,
+				410D3FE3B3B576B4FDF16624 /* libPods-PhotoEffects.a */,
+				BF8B5E1D74F1B41C8E77C61B /* libPods-PhotoEffects-PhotoEffectsTests.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -155,10 +155,10 @@
 		8FC4E5E2779D24355CF71D6D /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				BAA2591E5B98223DC88CA992 /* Pods-PhotoEffects.debug.xcconfig */,
-				E21BCCDCF843F20F027FC52F /* Pods-PhotoEffects.release.xcconfig */,
-				64D748B30DB388455E68BD37 /* Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig */,
-				217B5783D7E65765BDF6193E /* Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig */,
+				1F09DBD677B3A6F7C811C1DA /* Pods-PhotoEffects.debug.xcconfig */,
+				10BCAE64BF416BDB0B9AE9AB /* Pods-PhotoEffects.release.xcconfig */,
+				1CF14B389FA2C4654494F9CA /* Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig */,
+				4DE7A990389E146FD83451C6 /* Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -170,12 +170,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "PhotoEffectsTests" */;
 			buildPhases = (
-				27080BAF0C1E5A266371D305 /* [CP] Check Pods Manifest.lock */,
+				0847FB7CB315C7CB083BCBFB /* [CP] Check Pods Manifest.lock */,
 				00E356EA1AD99517003FC87E /* Sources */,
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
-				0F97E473A6F54D40EE5B2F95 /* [CP] Embed Pods Frameworks */,
-				4E7B8B989013AEABFA7D03D3 /* [CP] Copy Pods Resources */,
+				DF72168954DEEE886500415C /* [CP] Embed Pods Frameworks */,
+				41358C768306E606CCAAC673 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -191,14 +191,14 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "PhotoEffects" */;
 			buildPhases = (
-				F6092187C6CBE100B3217F63 /* [CP] Check Pods Manifest.lock */,
+				3AAC1FCEC3436C659D39FE73 /* [CP] Check Pods Manifest.lock */,
 				FD10A7F022414F080027D42C /* Start Packager */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				07153559817D3104B12A5FC6 /* [CP] Embed Pods Frameworks */,
-				ABE31FB49279FD054D93074C /* [CP] Copy Pods Resources */,
+				FC73270E68DEA6A5B19C9E51 /* [CP] Embed Pods Frameworks */,
+				D068D67510AC13C7F6C29AEB /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -279,41 +279,7 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nexport NODE_BINARY=node\n../node_modules/react-native/scripts/react-native-xcode.sh\n";
 		};
-		07153559817D3104B12A5FC6 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		0F97E473A6F54D40EE5B2F95 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		27080BAF0C1E5A266371D305 /* [CP] Check Pods Manifest.lock */ = {
+		0847FB7CB315C7CB083BCBFB /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -335,41 +301,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		4E7B8B989013AEABFA7D03D3 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		ABE31FB49279FD054D93074C /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		F6092187C6CBE100B3217F63 /* [CP] Check Pods Manifest.lock */ = {
+		3AAC1FCEC3436C659D39FE73 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -389,6 +321,74 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		41358C768306E606CCAAC673 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		D068D67510AC13C7F6C29AEB /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		DF72168954DEEE886500415C /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects-PhotoEffectsTests/Pods-PhotoEffects-PhotoEffectsTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		FC73270E68DEA6A5B19C9E51 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PhotoEffects/Pods-PhotoEffects-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		FD10A7F022414F080027D42C /* Start Packager */ = {
@@ -444,7 +444,7 @@
 /* Begin XCBuildConfiguration section */
 		00E356F61AD99517003FC87E /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 64D748B30DB388455E68BD37 /* Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig */;
+			baseConfigurationReference = 1CF14B389FA2C4654494F9CA /* Pods-PhotoEffects-PhotoEffectsTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -471,7 +471,7 @@
 		};
 		00E356F71AD99517003FC87E /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 217B5783D7E65765BDF6193E /* Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig */;
+			baseConfigurationReference = 4DE7A990389E146FD83451C6 /* Pods-PhotoEffects-PhotoEffectsTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
@@ -495,7 +495,7 @@
 		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BAA2591E5B98223DC88CA992 /* Pods-PhotoEffects.debug.xcconfig */;
+			baseConfigurationReference = 1F09DBD677B3A6F7C811C1DA /* Pods-PhotoEffects.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -522,7 +522,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E21BCCDCF843F20F027FC52F /* Pods-PhotoEffects.release.xcconfig */;
+			baseConfigurationReference = 10BCAE64BF416BDB0B9AE9AB /* Pods-PhotoEffects.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
