@@ -13,6 +13,7 @@
     "@react-navigation/bottom-tabs": "^6.0.9",
     "@react-navigation/native": "^6.0.6",
     "@react-navigation/native-stack": "^6.2.5",
+    "@reduxjs/toolkit": "^1.6.2",
     "i18next": "^21.3.3",
     "react": "17.0.2",
     "react-i18next": "^11.12.0",
@@ -22,6 +23,9 @@
     "react-native-safe-area-context": "^3.3.2",
     "react-native-screens": "^3.8.0",
     "react-native-vector-icons": "^9.0.0",
+    "react-redux": "^7.2.6",
+    "redux-observable": "^2.0.0",
+    "rxjs": "^7.4.0",
     "twrnc": "^2.0.2"
   },
   "devDependencies": {
