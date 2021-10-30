@@ -1,19 +1,43 @@
 import { useRoute } from '@react-navigation/core';
 import React from 'react';
-import { Image, ScrollView } from 'react-native';
+import { Image, ImageProps, View } from 'react-native';
 import tw from 'twrnc';
+import { getLogger } from '../../../hooks';
 
-const PhotoEditor: React.FC = () => {
-  const {
-    params: { photo },
-  } = useRoute<HomeRouteProp<'EditPhoto'>>();
+const logger = getLogger('PhotoEditorScreen');
+
+const PhotoEditorScreen: React.FC = () => {
+  const photo = useSelectedPhoto();
+  const handleError = React.useCallback<Required<ImageProps>['onError']>(error => {
+    logger.error('Error when loading photo.', error);
+  }, []);
+  const handleLoadStart = React.useCallback(() => {
+    logger.debug('Loading photo...');
+  }, []);
+  const handleLoad = React.useCallback(() => {
+    logger.debug('Photo loaded successfully.');
+  }, []);
+  const handleLoadEnd = React.useCallback(() => {
+    logger.debug('Done loading photo.');
+  }, []);
+
   return (
-    <ScrollView style={tw`flex-1`}>
-      <ScrollView horizontal style={tw`w-full`}>
-        <Image resizeMode="contain" source={{ uri: photo.uri, height: photo.height, width: photo.width }} />
-      </ScrollView>
-    </ScrollView>
+    <View style={tw`flex-1`}>
+      <Image
+        onError={handleError}
+        onLoad={handleLoad}
+        onLoadEnd={handleLoadEnd}
+        onLoadStart={handleLoadStart}
+        resizeMode="contain"
+        source={{ uri: photo.uri, height: photo.height, width: photo.width }}
+      />
+    </View>
   );
 };
 
-export default React.memo(PhotoEditor);
+export default React.memo(PhotoEditorScreen);
+
+function useSelectedPhoto() {
+  const route = useRoute<HomeRouteProp<'EditPhoto'>>();
+  return route.params.photo;
+}

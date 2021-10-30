@@ -2,6 +2,7 @@ import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/
 import React from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { StatusBar, useColorScheme } from 'react-native';
+import { gestureHandlerRootHOC } from 'react-native-gesture-handler';
 import tw, { useDeviceContext } from 'twrnc';
 import i18n from './i18n';
 import LaunchScreen from './native/LaunchScreen';
@@ -26,7 +27,7 @@ const App = () => {
   );
 };
 
-export default App;
+export default gestureHandlerRootHOC(App);
 
 function useNavigationTheme() {
   const isDarkMode = useColorScheme() === 'dark';
