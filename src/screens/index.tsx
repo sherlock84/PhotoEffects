@@ -2,12 +2,13 @@ import { BottomTabNavigationOptions, createBottomTabNavigator } from '@react-nav
 import React from 'react';
 import Icon from 'react-native-vector-icons/Ionicons';
 import NotImplemented from '../components/NotImplemented';
+import HomeNavigator from './Home';
 
 const Tab = createBottomTabNavigator<AppRoutes>();
 
 const AppNavigator: React.FC = () => (
   <Tab.Navigator screenOptions={{ headerShown: false, unmountOnBlur: true }}>
-    <Tab.Screen name="Home" component={NotImplemented} options={{ tabBarIcon: HomeIcon }} />
+    <Tab.Screen name="Home" component={HomeNavigator} options={{ tabBarIcon: HomeIcon }} />
     <Tab.Screen name="Settings" component={NotImplemented} options={{ tabBarIcon: SettingsIcon }} />
   </Tab.Navigator>
 );

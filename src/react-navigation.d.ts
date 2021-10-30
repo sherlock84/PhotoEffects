@@ -1,8 +1,24 @@
+import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { CompositeNavigationProp, NavigatorScreenParams, RouteProp } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+
 declare global {
   type AppRoutes = {
-    Home: undefined;
+    Home: NavigatorScreenParams<HomeRoutes>;
     Settings: undefined;
   };
+
+  type HomeRoutes = {
+    PhotoList: undefined;
+    EditPhoto: { photo: Photo };
+  };
+
+  type HomeNavigations = CompositeNavigationProp<
+    BottomTabNavigationProp<AppRoutes, 'Home'>,
+    NativeStackNavigationProp<HomeRoutes>
+  >;
+
+  type HomeRouteProp<RouteName extends keyof HomeRoutes> = RouteProp<HomeRoutes, RouteName>;
 
   namespace ReactNavigation {
     interface RootParamList extends AppRoutes {}

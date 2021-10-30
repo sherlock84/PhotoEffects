@@ -1,5 +1,9 @@
 {
+  "EditPhoto": "{{ fileName }}",
+  "EmptyList": "There is nothing to display.",
   "Home": "Home",
   "NotImplemented": "Oops! This feature is not yet available in this version. We are sorry for your inconvenience.",
+  "PhotoList": "Photos",
+  "SelectPhoto": "Select Photo",
   "Settings": "Settings"
 }
