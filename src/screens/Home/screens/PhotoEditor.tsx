@@ -1,7 +1,8 @@
 import { useRoute } from '@react-navigation/core';
 import React from 'react';
-import { Image, ImageProps, View } from 'react-native';
+import { ImageProps, View } from 'react-native';
 import tw from 'twrnc';
+import OCVImage from '../../../components/OCVImage';
 import { getLogger } from '../../../hooks';
 
 const logger = getLogger('PhotoEditorScreen');
@@ -23,12 +24,12 @@ const PhotoEditorScreen: React.FC = () => {
 
   return (
     <View style={tw`flex-1`}>
-      <Image
+      <OCVImage
         onError={handleError}
         onLoad={handleLoad}
         onLoadEnd={handleLoadEnd}
         onLoadStart={handleLoadStart}
-        resizeMode="contain"
+        resizeMode="cover"
         source={{ uri: photo.uri, height: photo.height, width: photo.width }}
       />
     </View>

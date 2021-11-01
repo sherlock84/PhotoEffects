@@ -13,6 +13,7 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		28A0C551272FFC88005B6915 /* opencv2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28A0C550272FFC87005B6915 /* opencv2.framework */; };
 		28A0C552272FFC88005B6915 /* opencv2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28A0C550272FFC87005B6915 /* opencv2.framework */; };
+		28A0C55D27301AE8005B6915 /* RNTOpenCV.mm in Sources */ = {isa = PBXBuildFile; fileRef = 28A0C55C27301AE8005B6915 /* RNTOpenCV.mm */; };
 		28FCEC732727B2F5003660F3 /* RNTLaunchScreen.m in Sources */ = {isa = PBXBuildFile; fileRef = 28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A9CAFB723058066E06385D64 /* libPods-PhotoEffects.a in Frameworks */ = {isa = PBXBuildFile; fileRef = F2ADEB80465D9EABB16902BA /* libPods-PhotoEffects.a */; };
@@ -41,8 +42,10 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = PhotoEffects/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = PhotoEffects/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = PhotoEffects/main.m; sourceTree = "<group>"; };
-		28A0C550272FFC87005B6915 /* opencv2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = opencv2.framework; sourceTree = "<group>"; };
+		28A0C550272FFC87005B6915 /* opencv2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = opencv2.framework; sourceTree = "<group>"; };
 		28A0C553272FFD49005B6915 /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Local.xcconfig; path = PhotoEffects/Local.xcconfig; sourceTree = "<group>"; };
+		28A0C55B27301AC7005B6915 /* RNTOpenCV.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = RNTOpenCV.h; path = PhotoEffects/RNTOpenCV.h; sourceTree = "<group>"; };
+		28A0C55C27301AE8005B6915 /* RNTOpenCV.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = RNTOpenCV.mm; path = PhotoEffects/RNTOpenCV.mm; sourceTree = "<group>"; };
 		28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = RNTLaunchScreen.m; path = PhotoEffects/RNTLaunchScreen.m; sourceTree = "<group>"; };
 		28FCEC722727B2F5003660F3 /* RNTLaunchScreen.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = RNTLaunchScreen.h; path = PhotoEffects/RNTLaunchScreen.h; sourceTree = "<group>"; };
 		28FCEC782727CBDA003660F3 /* Ionicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Ionicons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf"; sourceTree = "<group>"; };
@@ -98,6 +101,8 @@
 			children = (
 				28FCEC722727B2F5003660F3 /* RNTLaunchScreen.h */,
 				28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */,
+				28A0C55B27301AC7005B6915 /* RNTOpenCV.h */,
+				28A0C55C27301AE8005B6915 /* RNTOpenCV.mm */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.m */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -435,6 +440,7 @@
 			files = (
 				28FCEC732727B2F5003660F3 /* RNTLaunchScreen.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
+				28A0C55D27301AE8005B6915 /* RNTOpenCV.mm in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
