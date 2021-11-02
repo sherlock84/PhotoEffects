@@ -17,9 +17,6 @@
 #import <React/UIView+React.h>
 
 @implementation RNTOpenCV
-{
-  dispatch_queue_t _openCvQueue;
-}
 
 RCT_EXPORT_MODULE()
 
@@ -28,26 +25,11 @@ RCT_EXPORT_MODULE()
   return dispatch_get_main_queue();
 }
 
-- (instancetype)init
-{
-  if (self = [super init])
-  {
-    self->_openCvQueue = dispatch_queue_create("io.github.sherlock84.PhotoEffects", DISPATCH_QUEUE_CONCURRENT);
-  }
-  return self;
-}
-
-+ (BOOL)requiresMainQueueSetup
-{
-  return YES;
-}
-
 RCT_EXPORT_METHOD(grayscale:(nonnull NSNumber *)reactTag
                   resolver:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 {
-  UIWindow *window = [[UIApplication sharedApplication] keyWindow];
-  RCTRootView *rootView = (RCTRootView *)window.rootViewController.view;
+  RCTRootView *rootView = (RCTRootView *)[[UIApplication sharedApplication] keyWindow].rootViewController.view;
   
   RCTExecuteOnUIManagerQueue(^{
     [rootView.bridge.uiManager addUIBlock:^(RCTUIManager *uiManager, NSDictionary<NSNumber *,UIView *> *viewRegistry) {
@@ -67,16 +49,20 @@ RCT_EXPORT_METHOD(grayscale:(nonnull NSNumber *)reactTag
       }];
       RCTLog(@"Done rendering view with reactTag %@ into the UIImageView buffer.", reactTag);
 
-      dispatch_async(self->_openCvQueue, ^{
+      dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0), ^{
         RCTLog(@"Applying grayscale effect to Image component with reactTag %@...", reactTag);
         
-        cv::Mat sourceMat;
-        UIImageToMat(image, sourceMat);
-        if (sourceMat.channels() != 1)
+        if (CGColorSpaceGetNumberOfComponents(CGImageGetColorSpace(image.CGImage)) != 1)
         {
-          cv::Mat grayMat;
-          cv::cvtColor(sourceMat, grayMat, cv::COLOR_BGR2GRAY);
-          image = MatToUIImage(grayMat);
+          cv::Mat sourceMat;
+          UIImageToMat(image, sourceMat);
+          
+          cv::Mat targetMat;
+          cv::cvtColor(sourceMat, targetMat, cv::COLOR_BGR2GRAY);
+          image = MatToUIImage(targetMat);
+          
+          sourceMat.release();
+          targetMat.release();
         }
         
         RCTExecuteOnMainQueue(^{
