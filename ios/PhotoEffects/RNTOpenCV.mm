@@ -1,6 +1,10 @@
+#import <opencv2/opencv.hpp>
+#import <opencv2/imgcodecs/ios.h>
+
 #import "RNTOpenCV.h"
 
 #import <CoreGraphics/CoreGraphics.h>
+#import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 
 #import <React/RCTBridge.h>
@@ -8,106 +12,87 @@
 #import <React/RCTLog.h>
 #import <React/RCTRootView.h>
 #import <React/RCTUIManager.h>
-
-#import <opencv2/Mat.h>
-#import <opencv2/Mat+Converters.h>
+#import <React/RCTUIManagerUtils.h>
+#import <React/RCTUtils.h>
+#import <React/UIView+React.h>
 
 @implementation RNTOpenCV
 {
-  NSLock *_lock;
-  NSMutableDictionary<NSNumber *, UIImageView *> *_imageViews;
+  dispatch_queue_t _openCvQueue;
 }
 
 RCT_EXPORT_MODULE()
+
+- (dispatch_queue_t)methodQueue
+{
+  return dispatch_get_main_queue();
+}
 
 - (instancetype)init
 {
   if (self = [super init])
   {
-    self->_lock = [[NSLock alloc] init];
-    self->_imageViews = [NSMutableDictionary dictionary];
+    self->_openCvQueue = dispatch_queue_create("io.github.sherlock84.PhotoEffects", DISPATCH_QUEUE_CONCURRENT);
   }
   return self;
 }
 
 + (BOOL)requiresMainQueueSetup
 {
-  return NO;
-}
-
-- (UIImageView *)getOrCreateUIImageViewForReactTag:(NSNumber *)reactTag
-{
-  UIImageView *imageView = [self->_imageViews objectForKey:reactTag];
-  if (!imageView)
-  {
-    imageView = [self createUIImageViewForReactTag:reactTag];
-    [self->_lock lock];
-    [self->_imageViews setObject:imageView forKey:reactTag];
-    [self->_lock unlock];
-  }
-  return imageView;
-}
-
-- (UIImageView *)createUIImageViewForReactTag:(NSNumber *)reactTag
-{
-  UIWindow *window = [[UIApplication sharedApplication] keyWindow];
-  RCTRootView *rootView = (RCTRootView *)window.rootViewController.view;
-  UIView *view = [rootView.bridge.uiManager viewForReactTag:reactTag];
-  
-  if (!view)
-  {
-    RCTLogError(@"Cannot find UIView instance with reactTag %@.", reactTag);
-    return nil;
-  }
-  
-  UIImageView *imageView = [[UIImageView alloc] initWithFrame:view.layer.frame];
-  if (!imageView)
-  {
-    RCTLogError(@"Cannot initialize a new UIImageView instsance for reactTag %@.", reactTag);
-    return nil;
-  }
-  
-  UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithBounds:view.bounds];
-  RCTLog(@"Rendering view with reactTag %@ into the UIImageView for further processing...", reactTag);
-  imageView.image = [renderer imageWithActions:^(UIGraphicsImageRendererContext * _Nonnull context) {
-    [view.layer renderInContext:context.CGContext];
-  }];
-  RCTLog(@"Done rendering view with reactTag %@ into the UIImageView.", reactTag);
-
-  [view addSubview:imageView];
-  
-  return imageView;
-}
-
-RCT_EXPORT_METHOD(cleanUp:(nonnull NSNumber *) reactTag)
-{
-  [self->_lock lock];
-  [self->_imageViews removeObjectForKey:reactTag];
-  [self->_lock unlock];
-  RCTLog(@"Removed the CALayer instance associated with reactTag %@.", reactTag);
+  return YES;
 }
 
 RCT_EXPORT_METHOD(grayscale:(nonnull NSNumber *)reactTag
                   resolver:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 {
-  RCTLog(@"Applying grayscale effect to Image component with reactTag %@...", reactTag);
+  UIWindow *window = [[UIApplication sharedApplication] keyWindow];
+  RCTRootView *rootView = (RCTRootView *)window.rootViewController.view;
   
-  RCTExecuteOnMainQueue(^{
-    UIImageView *imageView = [self getOrCreateUIImageViewForReactTag:reactTag];
-    
-    if (!imageView)
-    {
-      reject(@"EINVALID_REACTTAG",
-             [NSString stringWithFormat:@"Cannot get a UIImageView instance for reactTag %@.", reactTag],
-             nil);
-      return;
-    }
-    
-    RCTLog(@"Done applying grayscale effect to Image component with reactTag %@.",
-           reactTag);
-    resolve(nil);
+  RCTExecuteOnUIManagerQueue(^{
+    [rootView.bridge.uiManager addUIBlock:^(RCTUIManager *uiManager, NSDictionary<NSNumber *,UIView *> *viewRegistry) {
+      UIView *view = [viewRegistry objectForKey:reactTag];
+      
+      UIGraphicsImageRendererFormat *rendererFormat = [[UIGraphicsImageRendererFormat alloc] init];
+      if (@available(iOS 12.0, *)) {
+        rendererFormat.preferredRange = UIGraphicsImageRendererFormatRangeStandard;
+      } else {
+        rendererFormat.prefersExtendedRange = NO;
+      }
+      UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithBounds:view.bounds format:rendererFormat];
+      
+      RCTLog(@"Rendering view with reactTag %@ into the UIImageView buffer...", reactTag);
+      __block UIImage* image = [renderer imageWithActions:^(UIGraphicsImageRendererContext * _Nonnull context) {
+        [view.layer renderInContext:context.CGContext];
+      }];
+      RCTLog(@"Done rendering view with reactTag %@ into the UIImageView buffer.", reactTag);
+
+      dispatch_async(self->_openCvQueue, ^{
+        RCTLog(@"Applying grayscale effect to Image component with reactTag %@...", reactTag);
+        
+        cv::Mat sourceMat;
+        UIImageToMat(image, sourceMat);
+        if (sourceMat.channels() != 1)
+        {
+          cv::Mat grayMat;
+          cv::cvtColor(sourceMat, grayMat, cv::COLOR_BGR2GRAY);
+          image = MatToUIImage(grayMat);
+        }
+        
+        RCTExecuteOnMainQueue(^{
+          UIImageView *imageView = [[UIImageView alloc] initWithFrame:view.frame];
+          imageView.image = image;
+          [view addSubview:imageView];
+          
+          RCTLog(@"Done applying grayscale effect to Image component with reactTag %@.",
+                 reactTag);
+          resolve(nil);
+        });
+      });
+    }];
   });
+  
+  [rootView setNeedsLayout];
 }
 
 @end

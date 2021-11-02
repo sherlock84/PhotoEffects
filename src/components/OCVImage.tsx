@@ -7,34 +7,24 @@ export interface OCVImageProps extends ImageProps {}
 
 const logger = getLogger('OCVImage');
 
-const OCVImage: React.FC<OCVImageProps> = ({ onLoad, ...props }) => {
+const OCVImage: React.FC<OCVImageProps> = ({ onLoadEnd, ...props }) => {
   const imageRef = React.useRef<Image>(null);
   const reactTagRef = React.useRef<number>();
-  const handleLoad = React.useCallback<Required<ImageProps>['onLoad']>(
-    async event => {
-      if (reactTagRef.current) {
-        await OpenCV.grayscale(reactTagRef.current);
-      }
-      typeof onLoad === 'function' && onLoad(event);
-    },
-    [onLoad],
-  );
+  const handleLoadEnd = React.useCallback<Required<ImageProps>['onLoadEnd']>(async () => {
+    if (reactTagRef.current) {
+      await OpenCV.grayscale(reactTagRef.current);
+    }
+    typeof onLoadEnd === 'function' && onLoadEnd();
+  }, [onLoadEnd]);
   React.useEffect(() => {
     const reactTag = findNodeHandle(imageRef.current);
     if (reactTag) {
       logger.debug('Found reactTag of the Image component', reactTag);
       reactTagRef.current = reactTag;
     }
-
-    return () => {
-      if (reactTag) {
-        logger.debug(`Image component with reactTag ${reactTag} unmounted. Cleaning up...`);
-        OpenCV.cleanUp(reactTag);
-      }
-    };
   }, []);
 
-  return <Image onLoad={handleLoad} ref={imageRef} {...props} />;
+  return <Image onLoadEnd={handleLoadEnd} ref={imageRef} {...props} />;
 };
 
 export default OCVImage;

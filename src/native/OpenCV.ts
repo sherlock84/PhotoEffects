@@ -1,7 +1,6 @@
 import { NativeModules } from 'react-native';
 
 export interface RNTOpenCV {
-  cleanUp(reactTag: number): void;
   grayscale(reactTag: number): Promise<void>;
 }
 
