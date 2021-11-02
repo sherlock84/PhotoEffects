@@ -1,7 +1,8 @@
 import React from 'react';
-import { ActivityIndicator, ActivityIndicatorProps, findNodeHandle, Image, ImageProps, View } from 'react-native';
+import { ActivityIndicator, ActivityIndicatorProps, Image, ImageProps, View } from 'react-native';
+import { catchError, EMPTY, iif, Subscription, switchMapTo, tap } from 'rxjs';
 import tw from 'twrnc';
-import { getLogger } from '../hooks';
+import { getLogger, useEventObservable, useReactTag, useStateBehaviorSubject } from '../hooks';
 import OpenCV from '../native/OpenCV';
 
 export interface OCVImageProps extends ImageProps {
@@ -20,43 +21,40 @@ const OCVImage: React.FC<OCVImageProps> = ({
   showPostProcessAcitivtyIndicator = false,
   ...props
 }) => {
-  const [pendingLoad, setPendingLoad] = React.useState(false);
-  const [pendingPostProcess, setPendingProcess] = React.useState(false);
-  const imageRef = React.useRef<Image>(null);
-  const reactTagRef = React.useRef<number>();
-
-  const handleLoadStart = React.useCallback<Required<ImageProps>['onLoadStart']>(() => {
-    setPendingLoad(true);
-    typeof onLoadStart === 'function' && onLoadStart();
-  }, [onLoadStart]);
-
-  const handleLoadEnd = React.useCallback<Required<ImageProps>['onLoadEnd']>(async () => {
-    setPendingLoad(false);
-    if (reactTagRef.current) {
-      setPendingProcess(true);
-      try {
-        await OpenCV.grayscale(reactTagRef.current);
-      } catch (error) {
-        logger.error('An error occurred while post-processing image', error);
-      } finally {
-        setPendingProcess(false);
-      }
-    }
-    typeof onLoadEnd === 'function' && onLoadEnd();
-  }, [onLoadEnd]);
+  const pendingLoad$ = useStateBehaviorSubject(false);
+  const pendingPostProcess$ = useStateBehaviorSubject(false);
+  const [reactTagRef, imageRef] = useReactTag<Image>();
+  const [onLoadStart$, handleLoadStart] = useEventObservable(onLoadStart);
+  const [onLoadEnd$, handleLoadEnd] = useEventObservable(onLoadEnd);
 
   React.useEffect(() => {
-    const reactTag = findNodeHandle(imageRef.current);
-    if (reactTag) {
-      logger.debug('Found reactTag of the Image component', reactTag);
-      reactTagRef.current = reactTag;
-    }
-  }, []);
+    const subscription = new Subscription();
+    subscription.add(onLoadStart$.subscribe(() => pendingLoad$.next(true)));
+    subscription.add(
+      onLoadEnd$
+        .pipe(
+          tap(() => pendingLoad$.next(false)),
+          tap(() => pendingPostProcess$.next(true)),
+          switchMapTo(
+            iif(() => !!reactTagRef.current, OpenCV.grayscale(reactTagRef.current!), EMPTY).pipe(
+              catchError((error, caught) => {
+                logger.error('An error occurred while post-processing image.', error);
+                return caught;
+              }),
+            ),
+          ),
+        )
+        .subscribe(),
+    );
+
+    return () => subscription.unsubscribe();
+  }, [onLoadEnd$, onLoadStart$, pendingLoad$, pendingPostProcess$, reactTagRef]);
 
   return (
     <>
       <Image onLoadEnd={handleLoadEnd} onLoadStart={handleLoadStart} ref={imageRef} {...props} />
-      {((showLoadActivityIndicator && pendingLoad) || (showPostProcessAcitivtyIndicator && pendingPostProcess)) && (
+      {((showLoadActivityIndicator && pendingLoad$.value) ||
+        (showPostProcessAcitivtyIndicator && pendingPostProcess$.value)) && (
         <View
           style={tw.style(
             'absolute inset-0 items-center justify-center bg-opacity-80',
