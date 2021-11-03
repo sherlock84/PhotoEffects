@@ -1,5 +1,6 @@
-#import <opencv2/opencv.hpp>
-#import <opencv2/imgcodecs/ios.h>
+#import <opencv2/Imgproc.h>
+#import <opencv2/Mat.h>
+#import <opencv2/Mat+Converters.h>
 
 #import "RNTOpenCV.h"
 
@@ -54,15 +55,10 @@ RCT_EXPORT_METHOD(grayscale:(nonnull NSNumber *)reactTag
         
         if (CGColorSpaceGetNumberOfComponents(CGImageGetColorSpace(image.CGImage)) != 1)
         {
-          cv::Mat sourceMat;
-          UIImageToMat(image, sourceMat);
-          
-          cv::Mat targetMat;
-          cv::cvtColor(sourceMat, targetMat, cv::COLOR_BGR2GRAY);
-          image = MatToUIImage(targetMat);
-          
-          sourceMat.release();
-          targetMat.release();
+          Mat *sourceMat = [[Mat alloc] initWithUIImage:image];
+          Mat *targetMat = [[Mat alloc] init];
+          [Imgproc cvtColor:sourceMat dst:targetMat code:COLOR_BGR2GRAY];
+          image = [targetMat toUIImage];
         }
         
         RCTExecuteOnMainQueue(^{
