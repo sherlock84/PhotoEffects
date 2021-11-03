@@ -1,18 +1,18 @@
 import React from 'react';
 import { Button, ButtonProps } from 'react-native-elements';
-import { catchError, from, switchMap } from 'rxjs';
+import { catchError, EMPTY, from, map, switchMap, tap } from 'rxjs';
 import tw from 'twrnc';
 import { getLogger, useEventObservable } from '../hooks';
-import { launchImageLibrary } from '../native/ImagePicker';
+import { launchCamera } from '../native/ImagePicker';
 
-export interface SelectPhotoButtonProps extends ButtonProps {
+export interface LaunchCameraButtonProps extends ButtonProps {
   onPhotoSelected?: (photo: Photo | null) => any;
   tintColor?: string;
 }
 
-const logger = getLogger('SelectPhotoButton');
+const logger = getLogger('LaunchCameraButton');
 
-const SelectPhotoButton: React.FC<SelectPhotoButtonProps> = ({
+const LaunchCameraButton: React.FC<LaunchCameraButtonProps> = ({
   icon,
   onPhotoSelected,
   onPress,
@@ -27,22 +27,29 @@ const SelectPhotoButton: React.FC<SelectPhotoButtonProps> = ({
     const subscription = onPress$
       .pipe(
         switchMap(() =>
-          from(launchImageLibrary({ includeBase64: false, mediaType: 'photo', selectionLimit: 1, quality: 1 })).pipe(
+          from(launchCamera({ includeBase64: false, mediaType: 'photo', cameraType: 'front', quality: 1 })).pipe(
             catchError((error, caught) => {
+              if (error.errorCode === 'camera_unavailable') {
+                logger.info('The device does not have a camera.');
+                return EMPTY;
+              } else {
+                return caught;
+              }
+            }),
+            catchError(error => {
               logger.error(
                 'Cannot select a photo due to error.',
                 `Error code: ${error.errorCode}`,
                 `Error message: ${error.errorMessage}`,
               );
-              return caught;
+              return EMPTY;
             }),
+            tap(photos => photos && logger.debug('Selected photos', photos)),
+            map(photos => (photos && photos[0]) || null),
           ),
         ),
       )
-      .subscribe(photo => {
-        logger.debug('The selected image from image library is', photo);
-        typeof onPhotoSelected === 'function' && onPhotoSelected(photo);
-      });
+      .subscribe(photo => typeof onPhotoSelected === 'function' && onPhotoSelected(photo));
 
     return function () {
       subscription.unsubscribe();
@@ -52,11 +59,11 @@ const SelectPhotoButton: React.FC<SelectPhotoButtonProps> = ({
   return (
     <Button
       {...props}
-      icon={icon || { color, name: 'images-outline', size: 24, type: 'ionicon' }}
+      icon={icon || { color, name: 'camera-outline', size: 24, type: 'ionicon' }}
       onPress={handlePress}
       titleStyle={[tw.style({ [`text-[${color}]`]: !!color }), titleStyle]}
     />
   );
 };
 
-export default React.memo(SelectPhotoButton);
+export default React.memo(LaunchCameraButton);

@@ -3,7 +3,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import tw from 'twrnc';
-import SelectPhotoButton from '../../../components/SelectPhotoButton';
+import LaunchCameraButton from '../../../components/LaunchCameraButton';
+import LaunchImageLibraryButton from '../../../components/LaunchImageLibraryButton';
 
 const PhotoListScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -24,13 +25,22 @@ function useHeaderRight() {
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: ({ tintColor }) => (
-        <SelectPhotoButton
-          onPhotoSelected={handlePhotoSelected}
-          tintColor={tintColor}
-          title={t('SelectPhoto')}
-          titleStyle={tw`portrait:hidden landscape:flex`}
-          type="clear"
-        />
+        <>
+          <LaunchCameraButton
+            onPhotoSelected={handlePhotoSelected}
+            tintColor={tintColor}
+            title={t('TakePhoto')}
+            titleStyle={tw`portrait:hidden landscape:flex`}
+            type="clear"
+          />
+          <LaunchImageLibraryButton
+            onPhotoSelected={handlePhotoSelected}
+            tintColor={tintColor}
+            title={t('SelectPhoto')}
+            titleStyle={tw`portrait:hidden landscape:flex`}
+            type="clear"
+          />
+        </>
       ),
     });
 
