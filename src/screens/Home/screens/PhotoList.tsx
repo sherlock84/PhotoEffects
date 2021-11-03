@@ -7,8 +7,7 @@ import SelectPhotoButton from '../../../components/SelectPhotoButton';
 
 const PhotoListScreen: React.FC = () => {
   const { t } = useTranslation();
-  const navigation = useNavigation<HomeNavigations>();
-  useInitializer(navigation, t('SelectPhoto'));
+  useHeaderRight();
 
   return (
     <View style={tw`flex-1`}>
@@ -19,31 +18,26 @@ const PhotoListScreen: React.FC = () => {
 
 export default React.memo(PhotoListScreen);
 
-function useInitializer(navigation: HomeNavigations, selectPhotoButtonLabel: string) {
-  const handlePhotoSelected = useSelectedPhotoEventHandler(navigation);
+function useHeaderRight() {
+  const { t } = useTranslation();
+  const navigation = useNavigation<HomeNavigations>();
   React.useLayoutEffect(() => {
     navigation.setOptions({
       headerRight: ({ tintColor }) => (
         <SelectPhotoButton
           onPhotoSelected={handlePhotoSelected}
           tintColor={tintColor}
-          title={selectPhotoButtonLabel}
+          title={t('SelectPhoto')}
           titleStyle={tw`portrait:hidden landscape:flex`}
           type="clear"
         />
       ),
     });
-  }, [handlePhotoSelected, navigation, selectPhotoButtonLabel]);
-}
 
-function useSelectedPhotoEventHandler(navigation: HomeNavigations) {
-  const handlePhotoSelected = React.useCallback(
-    (photo: Photo | null) => {
+    function handlePhotoSelected(photo: Photo | null) {
       if (photo) {
         navigation.navigate('EditPhoto', { photo });
       }
-    },
-    [navigation],
-  );
-  return handlePhotoSelected;
+    }
+  }, [navigation, t]);
 }

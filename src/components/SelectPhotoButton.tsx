@@ -1,9 +1,9 @@
 import React from 'react';
-import { GestureResponderEvent } from 'react-native';
 import { Button, ButtonProps } from 'react-native-elements';
-import { ImagePickerResponse, launchImageLibrary } from 'react-native-image-picker';
+import { catchError, from, switchMap } from 'rxjs';
 import tw from 'twrnc';
-import { getLogger } from '../hooks';
+import { getLogger, useEventObservable } from '../hooks';
+import { launchImageLibrary } from '../native/ImagePicker';
 
 export interface SelectPhotoButtonProps extends ButtonProps {
   onPhotoSelected?: (photo: Photo | null) => any;
@@ -21,34 +21,33 @@ const SelectPhotoButton: React.FC<SelectPhotoButtonProps> = ({
   ...props
 }) => {
   const color = React.useMemo(() => tintColor?.replace(/\s/g, ''), [tintColor]);
-  const callback = React.useCallback(
-    (response: ImagePickerResponse) => {
-      if (response.errorCode) {
-        logger.error(
-          'Cannot select a photo due to error.',
-          `Error code: ${response.errorCode}`,
-          `Error message: ${response.errorMessage}`,
-        );
-        return;
-      }
+  const [onPress$, handlePress] = useEventObservable<Required<ButtonProps>['onPress']>(onPress);
 
-      if (response.didCancel) {
-        logger.debug('Photo selection has been cancelled.');
-        return;
-      }
+  React.useEffect(() => {
+    const subscription = onPress$
+      .pipe(
+        switchMap(() =>
+          from(launchImageLibrary({ includeBase64: false, mediaType: 'photo', selectionLimit: 1, quality: 1 })).pipe(
+            catchError((error, caught) => {
+              logger.error(
+                'Cannot select a photo due to error.',
+                `Error code: ${error.errorCode}`,
+                `Error message: ${error.errorMessage}`,
+              );
+              return caught;
+            }),
+          ),
+        ),
+      )
+      .subscribe(photo => {
+        logger.debug('The selected image from image library is', photo);
+        typeof onPhotoSelected === 'function' && onPhotoSelected(photo);
+      });
 
-      logger.debug('One or more photos have been selected.', response.assets);
-      typeof onPhotoSelected === 'function' && onPhotoSelected((response.assets && response.assets[0]) || null);
-    },
-    [onPhotoSelected],
-  );
-  const handlePress = React.useCallback(
-    (event: GestureResponderEvent) => {
-      launchImageLibrary({ includeBase64: false, mediaType: 'photo', selectionLimit: 1, quality: 1 }, callback);
-      typeof onPress === 'function' && onPress(event);
-    },
-    [callback, onPress],
-  );
+    return function () {
+      subscription.unsubscribe();
+    };
+  }, [onPhotoSelected, onPress$]);
 
   return (
     <Button

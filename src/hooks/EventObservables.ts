@@ -14,7 +14,6 @@ export function useEventObservable<EventHandler extends (...args: any[]) => any>
     ? [Event1, Event2, Event3, Event4]
     : any[];
 
-  type EventHandlerType = EventHandler extends () => any ? () => any : EventHandler;
   const subjectRef = React.useRef(new Subject<EventType>());
   const handleEvent = React.useCallback((args: EventType) => {
     subjectRef.current.next(args);
