@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
+import { Text, View } from 'react-native';
 import tw from 'twrnc';
 import { useAdaptiveBackgroundColor, useAdaptiveColor } from '../hooks';
 
@@ -10,8 +10,8 @@ const NotImplemented: React.FC = () => {
   const color = useAdaptiveColor();
 
   return (
-    <View style={StyleSheet.compose<ViewStyle>(tw`flex-1 items-center justify-center`, { backgroundColor })}>
-      <Text style={StyleSheet.compose<TextStyle>(tw`text-center w-2/3`, { color })}>{t('NotImplemented')}</Text>
+    <View style={[tw`flex-1 items-center justify-center`, { backgroundColor }]}>
+      <Text style={[tw`text-center w-2/3`, { color }]}>{t('NotImplemented')}</Text>
     </View>
   );
 };

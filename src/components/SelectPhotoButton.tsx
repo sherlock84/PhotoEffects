@@ -1,5 +1,5 @@
 import React from 'react';
-import { GestureResponderEvent, StyleSheet, TextStyle } from 'react-native';
+import { GestureResponderEvent } from 'react-native';
 import { Button, ButtonProps } from 'react-native-elements';
 import { ImagePickerResponse, launchImageLibrary } from 'react-native-image-picker';
 import tw from 'twrnc';
@@ -55,7 +55,7 @@ const SelectPhotoButton: React.FC<SelectPhotoButtonProps> = ({
       {...props}
       icon={icon || { color, name: 'images-outline', size: 24, type: 'ionicon' }}
       onPress={handlePress}
-      titleStyle={StyleSheet.compose<TextStyle>(tw.style({ [`text-[${color}]`]: !!color }), titleStyle)}
+      titleStyle={[tw.style({ [`text-[${color}]`]: !!color }), titleStyle]}
     />
   );
 };
