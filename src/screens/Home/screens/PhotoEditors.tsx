@@ -3,7 +3,6 @@ import { useRoute } from '@react-navigation/native';
 import React from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { catchError, defer, map, mapTo, of, switchMapTo, tap, withLatestFrom } from 'rxjs';
-import tw from 'twrnc';
 import PhotoEditor from '../../../components/PhotoEditor';
 import {
   getLogger,
@@ -13,6 +12,7 @@ import {
   useStateBehavior,
   useStateObservable,
   useSubscriber,
+  useTailwind,
 } from '../../../hooks';
 import { launchCamera, launchImageLibrary } from '../../../native/ImagePicker';
 
@@ -20,6 +20,7 @@ const logger = getLogger('EditPhotoFromLibraryScreen');
 
 function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefined>): React.FC {
   return function PhotoEditorScreen() {
+    const tw = useTailwind();
     const navigation$ = useStateObservable(useNavigation<HomeNavigations>());
     const mounted$ = useMountedObservable();
     const photo$ = useStateBehavior<Photo | null>();
@@ -64,7 +65,7 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
             <ActivityIndicator
               color={tw.prefixMatch('dark') ? 'black' : 'white'}
               size="large"
-              style={tw.style('rounded-lg p-2 bg-opacity-25', tw.prefixMatch('dark') ? 'bg-white' : 'bg-black')}
+              style={tw`rounded-lg p-2 dark:bg-white/25 bg-black/25`}
             />
           </View>
         )}
@@ -86,6 +87,7 @@ export const PhotoEditorFromLibraryScreen = React.memo(
 );
 
 export const PhotoEditorFromListScreen: React.FC = () => {
+  const tw = useTailwind();
   const photo = useSelectedPhoto();
   return <PhotoEditor photo={photo} style={tw`flex-1`} />;
 };

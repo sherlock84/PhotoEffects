@@ -3,13 +3,11 @@ import React from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { StatusBar, useColorScheme } from 'react-native';
 import { gestureHandlerRootHOC } from 'react-native-gesture-handler';
-import tw, { useDeviceContext } from 'twrnc';
 import i18n from './i18n';
 import LaunchScreen from './native/LaunchScreen';
 import AppNavigator from './screens';
 
 const App = () => {
-  useDeviceContext(tw);
   const navigationTheme = useNavigationTheme();
   const isDarkMode = useColorScheme() === 'dark';
 

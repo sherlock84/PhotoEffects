@@ -4,16 +4,16 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { Button } from 'react-native-elements';
 import { combineLatestWith } from 'rxjs';
-import tw from 'twrnc';
-import { useEventObservable, useStateObservable, useSubscriber } from '../../../hooks';
+import { useEventObservable, useStateObservable, useSubscriber, useTailwind } from '../../../hooks';
 
 const PhotoListScreen: React.FC = () => {
   const { t } = useTranslation();
+  const tw = useTailwind();
   useHeaderRight();
 
   return (
     <View style={tw`flex-1`}>
-      <Text style={tw`m-auto`}>{t('EmptyList')}</Text>
+      <Text style={tw`m-auto text-black dark:text-white`}>{t('EmptyList')}</Text>
     </View>
   );
 };
@@ -21,6 +21,7 @@ const PhotoListScreen: React.FC = () => {
 export default React.memo(PhotoListScreen);
 
 function useHeaderRight() {
+  const tw = useTailwind();
   const { t } = useTranslation();
   const navigation$ = useStateObservable(useNavigation<HomeNavigations>());
   const [onTakePhoto$, emitTakePhoto] = useEventObservable();
@@ -65,7 +66,7 @@ function useHeaderRight() {
           ),
         });
       },
-      [emitSelecetPhoto, emitTakePhoto, t],
+      [emitSelecetPhoto, emitTakePhoto, t, tw],
     ),
   );
 }
