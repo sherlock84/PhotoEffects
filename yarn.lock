@@ -7424,10 +7424,10 @@ tsutils@^3.17.1:
   dependencies:
     tslib "^1.8.1"
 
-twrnc@^2.0.2:
-  version "2.0.2"
-  resolved "https://registry.yarnpkg.com/twrnc/-/twrnc-2.0.2.tgz#1667fbde7c508ca56959011f8786537e3070e1c5"
-  integrity sha512-mcaEdYQ/93AvE7w3WQDQUF2+H18D35jYCekPOqhqL1IRVgkA5uC9cnj6p0a1ED+0sMFslrSks8MvcXz8gliwOg==
+twrnc@^2.0.3:
+  version "2.0.3"
+  resolved "https://registry.yarnpkg.com/twrnc/-/twrnc-2.0.3.tgz#a5e9fd0dc159313eab8c37be7b5dd3b4646c9c41"
+  integrity sha512-P0e59LoqLUeGeS7ljyPwUV+xG6fKU9SeXk7WqbgGfvtcSntPM99JvQ/qDls/ipzCXqAQzwDaFPIZu7xcFiws4w==
   dependencies:
     tailwindcss "^2.0.0"
 

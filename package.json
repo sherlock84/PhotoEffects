@@ -28,7 +28,7 @@
     "react-redux": "^7.2.6",
     "redux-observable": "^2.0.0",
     "rxjs": "^7.4.0",
-    "twrnc": "^2.0.2"
+    "twrnc": "^2.0.3"
   },
   "devDependencies": {
     "@babel/core": "^7.12.9",
