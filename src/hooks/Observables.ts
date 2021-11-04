@@ -1,6 +1,7 @@
 import React from 'react';
-import { BehaviorSubject, ReplaySubject, Subject, Subscription } from 'rxjs';
+import { BehaviorSubject, Observable, ReplaySubject, Subject, Subscription } from 'rxjs';
 
+export function useEventObservable<EventArgs>(): [Observable<EventArgs>, (event: EventArgs) => void];
 export function useEventObservable<EventArgs>(...eventHandlers: ((event: EventArgs) => any)[]) {
   const subjectRef = React.useRef(new Subject<EventArgs>());
   const emitEvent = React.useCallback((event: EventArgs) => subjectRef.current.next(event), []);
@@ -18,9 +19,9 @@ export function useEventObservable<EventArgs>(...eventHandlers: ((event: EventAr
 }
 
 export function useStateBehavior<TState>(): BehaviorSubject<TState | undefined>;
-export function useStateBehavior<TState>(value: TState): BehaviorSubject<TState>;
-export function useStateBehavior<TState>(value?: TState) {
-  const [state, setState] = React.useState<TState | undefined>(value);
+export function useStateBehavior<TState>(initialState: TState | (() => TState)): BehaviorSubject<TState>;
+export function useStateBehavior<TState>(initialState?: TState | (() => TState)) {
+  const [state, setState] = React.useState<TState | undefined>(initialState);
   const behaviorSubjectRef = React.useRef(new BehaviorSubject<TState | undefined>(state));
 
   React.useEffect(() => {
