@@ -2,11 +2,10 @@ import { useNavigation } from '@react-navigation/core';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
+import { Button } from 'react-native-elements';
 import { combineLatestWith } from 'rxjs';
 import tw from 'twrnc';
-import LaunchCameraButton from '../../../components/LaunchCameraButton';
-import LaunchImageLibraryButton from '../../../components/LaunchImageLibraryButton';
-import { useEventObservable, useLayoutSubscriber, useStateObservable, useSubscriber } from '../../../hooks';
+import { useEventObservable, useStateObservable, useSubscriber } from '../../../hooks';
 
 const PhotoListScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -24,42 +23,53 @@ export default React.memo(PhotoListScreen);
 function useHeaderRight() {
   const { t } = useTranslation();
   const navigation$ = useStateObservable(useNavigation<HomeNavigations>());
-  const [photoSelected$, emitPhotoSelected] = useEventObservable<Photo | null>();
+  const [onTakePhoto$, emitTakePhoto] = useEventObservable();
+  const [onSelectPhoto$, emitSelecetPhoto] = useEventObservable();
 
-  useLayoutSubscriber(
+  useSubscriber(
+    onTakePhoto$.pipe(combineLatestWith(navigation$)),
+    React.useCallback(([, navigation]) => {
+      navigation?.navigate('EditPhotoFromCamera');
+    }, []),
+  );
+
+  useSubscriber(
+    onSelectPhoto$.pipe(combineLatestWith(navigation$)),
+    React.useCallback(([, navigation]) => {
+      navigation?.navigate('EditPhotoFromLibrary');
+    }, []),
+  );
+
+  useSubscriber(
     navigation$,
     React.useCallback(
-      navigation =>
+      navigation => {
         navigation?.setOptions({
           headerRight: ({ tintColor }) => (
             <>
-              <LaunchCameraButton
-                onPhotoSelected={emitPhotoSelected}
-                tintColor={tintColor}
+              <Button
+                icon={{ color: color(tintColor), name: 'camera-outline', size: 24, type: 'ionicon' }}
+                onPress={emitTakePhoto}
                 title={t('TakePhoto')}
-                titleStyle={tw`portrait:hidden landscape:flex`}
+                titleStyle={tw.style('portrait:hidden landscape:flex', { [`text-[${color(tintColor)}]`]: !!tintColor })}
                 type="clear"
               />
-              <LaunchImageLibraryButton
-                onPhotoSelected={emitPhotoSelected}
-                tintColor={tintColor}
+              <Button
+                icon={{ color: color(tintColor), name: 'images-outline', size: 24, type: 'ionicon' }}
+                onPress={emitSelecetPhoto}
                 title={t('SelectPhoto')}
-                titleStyle={tw`portrait:hidden landscape:flex`}
+                titleStyle={tw.style('portrait:hidden landscape:flex', { [`text-[${color(tintColor)}]`]: !!tintColor })}
                 type="clear"
               />
             </>
           ),
-        }),
-      [emitPhotoSelected, t],
+        });
+      },
+      [emitSelecetPhoto, emitTakePhoto, t],
     ),
   );
+}
 
-  useSubscriber(
-    photoSelected$.pipe(combineLatestWith(navigation$)),
-    React.useCallback(([photo, navigation]) => {
-      if (photo) {
-        navigation?.navigate('EditPhoto', { photo });
-      }
-    }, []),
-  );
+function color(tintColor?: string) {
+  return tintColor?.replace(/\s/g, '');
 }

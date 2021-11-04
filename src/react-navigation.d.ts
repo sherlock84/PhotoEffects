@@ -10,7 +10,9 @@ declare global {
 
   type HomeRoutes = {
     PhotoList: undefined;
-    EditPhoto: { photo: Photo };
+    EditPhotoFromCamera: undefined;
+    EditPhotoFromLibrary: undefined;
+    EditPhotoFromList: { photo: Photo };
   };
 
   type HomeNavigations = CompositeNavigationProp<

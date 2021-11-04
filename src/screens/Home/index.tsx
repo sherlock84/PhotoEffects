@@ -1,7 +1,11 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import PhotoEditor from './screens/PhotoEditor';
+import {
+  PhotoEditorFromCameraScreen,
+  PhotoEditorFromLibraryScreen,
+  PhotoEditorFromListScreen,
+} from './screens/PhotoEditors';
 import PhotoList from './screens/PhotoList';
 
 const Stack = createNativeStackNavigator<HomeRoutes>();
@@ -13,8 +17,18 @@ const HomeNavigator: React.FC = () => {
     <Stack.Navigator>
       <Stack.Screen name="PhotoList" component={PhotoList} options={{ title: t('PhotoList') }} />
       <Stack.Screen
-        name="EditPhoto"
-        component={PhotoEditor}
+        name="EditPhotoFromCamera"
+        component={PhotoEditorFromCameraScreen}
+        options={{ title: t('TakePhoto') }}
+      />
+      <Stack.Screen
+        name="EditPhotoFromLibrary"
+        component={PhotoEditorFromLibraryScreen}
+        options={{ title: t('SelectPhoto') }}
+      />
+      <Stack.Screen
+        name="EditPhotoFromList"
+        component={PhotoEditorFromListScreen}
         options={({ route }) => ({ title: t('EditPhoto', { fileName: route.params.photo.fileName }) })}
       />
     </Stack.Navigator>

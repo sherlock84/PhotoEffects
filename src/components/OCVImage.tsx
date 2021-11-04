@@ -1,34 +1,35 @@
 import React from 'react';
 import { Image, ImageProps } from 'react-native';
-import { catchError, defer, EMPTY, iif, mapTo, switchMapTo } from 'rxjs';
-import { getLogger, useEventObservable, useObserver, useReactTag, useStateBehavior } from '../hooks';
+import { catchError, defer, EMPTY, iif, switchMapTo, tap } from 'rxjs';
+import { getLogger, useEventObservable, useObserver, useReactTag } from '../hooks';
 import OpenCV from '../native/OpenCV';
 
-export interface OCVImageProps extends ImageProps {}
+export interface OCVImageProps extends ImageProps {
+  onPostProcessEnd?: () => void;
+  onPostProcessStart?: () => void;
+}
 
 const logger = getLogger('OCVImage');
 
 const OCVImage: React.FC<OCVImageProps> = ({
-  onLoadEnd = () => undefined,
-  onLoadStart = () => undefined,
+  onLoadEnd = doNothing,
+  onLoadStart = doNothing,
+  onPostProcessEnd = doNothing,
+  onPostProcessStart = doNothing,
   ...props
 }) => {
-  const pendingLoad$ = useStateBehavior(false);
-  const pendingPostProcess$ = useStateBehavior(false);
   const [reactTagRef, imageRef] = useReactTag<Image>();
-  const [onLoadStart$, emitLoadStart] = useEventObservable<void>(onLoadStart);
   const [onLoadEnd$, emitLoadEnd] = useEventObservable<void>(onLoadEnd);
-  useObserver(onLoadStart$.pipe(mapTo(true)), pendingLoad$);
-  useObserver(onLoadEnd$.pipe(mapTo(false)), pendingLoad$);
-  useObserver(onLoadEnd$.pipe(mapTo(true)), pendingPostProcess$);
   useObserver(
     onLoadEnd$.pipe(
+      tap(onPostProcessStart),
       switchMapTo(
         iif(
           () => !!reactTagRef.current,
           defer(() => OpenCV.grayscale(reactTagRef.current!)),
           EMPTY,
         ).pipe(
+          tap(onPostProcessEnd),
           catchError((error, caught) => {
             logger.error('An error occurred while post-processing image.', error);
             return caught;
@@ -38,7 +39,9 @@ const OCVImage: React.FC<OCVImageProps> = ({
     ),
   );
 
-  return <Image onLoadEnd={emitLoadEnd} onLoadStart={emitLoadStart} ref={imageRef} {...props} />;
+  return <Image onLoadEnd={emitLoadEnd} onLoadStart={onLoadStart} ref={imageRef} {...props} />;
 };
 
 export default React.memo(OCVImage);
+
+function doNothing() {}

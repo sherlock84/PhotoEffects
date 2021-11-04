@@ -1,7 +1,27 @@
 import React from 'react';
 import { BehaviorSubject, Observable, ReplaySubject, Subject, Subscription } from 'rxjs';
 
-export function useEventObservable<EventArgs>(): [Observable<EventArgs>, (event: EventArgs) => void];
+export function useMountedObservable(): Observable<void> {
+  const [event$, emit] = useEventObservable<void>();
+  React.useEffect(() => {
+    emit();
+  }, [emit]);
+  return event$;
+}
+
+export function useUnmountedObservable() {
+  const subjectRef = React.useRef(new Subject<void>());
+  const observable = React.useMemo(() => subjectRef.current.asObservable(), []);
+  React.useEffect(() => {
+    const subject = subjectRef.current;
+    return () => {
+      subject.next();
+      subject.complete();
+    };
+  }, []);
+  return observable;
+}
+
 export function useEventObservable<EventArgs>(...eventHandlers: ((event: EventArgs) => any)[]) {
   const subjectRef = React.useRef(new Subject<EventArgs>());
   const emitEvent = React.useCallback((event: EventArgs) => subjectRef.current.next(event), []);
