@@ -13,7 +13,7 @@ const PhotoListScreen: React.FC = () => {
 
   return (
     <View style={tw`flex-1`}>
-      <Text style={tw`m-auto text-black dark:text-white`}>{t('EmptyList')}</Text>
+      <Text style={tw`m-auto text-gray-700 dark:text-gray-300`}>{t('EmptyList')}</Text>
     </View>
   );
 };
