@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/core';
 import { useRoute } from '@react-navigation/native';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
 import { catchError, defer, map, mapTo, of, switchMapTo, tap, withLatestFrom } from 'rxjs';
 import PhotoEditor from '../../../components/PhotoEditor';
@@ -21,6 +22,7 @@ const logger = getLogger('EditPhotoFromLibraryScreen');
 function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefined>): React.FC {
   return function PhotoEditorScreen() {
     const tw = useTailwind();
+    const { t } = useTranslation();
     const navigation$ = useStateObservable(useNavigation<HomeNavigations>());
     const mounted$ = useMountedObservable();
     const photo$ = useStateBehavior<Photo | null>();
@@ -50,11 +52,16 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
     );
     useSubscriber(
       photo$.pipe(withLatestFrom(navigation$)),
-      React.useCallback(([photo, navigation]) => {
-        if (!photo) {
-          navigation.navigate('PhotoList');
-        }
-      }, []),
+      React.useCallback(
+        ([photo, navigation]) => {
+          if (!photo) {
+            navigation.navigate('PhotoList');
+          } else {
+            navigation.setOptions({ title: t('EditPhoto') });
+          }
+        },
+        [t],
+      ),
     );
 
     return (
