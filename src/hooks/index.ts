@@ -4,3 +4,4 @@ export * from './EventObservables';
 export * from './Logger';
 export * from './ReactTag';
 export * from './StateObservables';
+export * from './Subscriptions';

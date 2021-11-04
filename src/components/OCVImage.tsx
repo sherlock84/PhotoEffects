@@ -1,8 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, ActivityIndicatorProps, Image, ImageProps, View } from 'react-native';
-import { catchError, EMPTY, iif, Subscription, switchMapTo, tap } from 'rxjs';
+import { catchError, EMPTY, iif, mapTo, switchMapTo } from 'rxjs';
 import tw from 'twrnc';
-import { getLogger, useEventObservable, useReactTag, useStateBehaviorSubject } from '../hooks';
+import { getLogger, useEventObservable, useObserver, useReactTag, useStateBehaviorSubject } from '../hooks';
 import OpenCV from '../native/OpenCV';
 
 export interface OCVImageProps extends ImageProps {
@@ -15,8 +15,8 @@ const logger = getLogger('OCVImage');
 
 const OCVImage: React.FC<OCVImageProps> = ({
   activityIndicatorSize = 'large',
-  onLoadEnd,
-  onLoadStart,
+  onLoadEnd = () => undefined,
+  onLoadStart = () => undefined,
   showLoadActivityIndicator = false,
   showPostProcessAcitivtyIndicator = false,
   ...props
@@ -26,29 +26,21 @@ const OCVImage: React.FC<OCVImageProps> = ({
   const [reactTagRef, imageRef] = useReactTag<Image>();
   const [onLoadStart$, handleLoadStart] = useEventObservable(onLoadStart);
   const [onLoadEnd$, handleLoadEnd] = useEventObservable(onLoadEnd);
-
-  React.useEffect(() => {
-    const subscription = new Subscription();
-    subscription.add(onLoadStart$.subscribe(() => pendingLoad$.next(true)));
-    subscription.add(
-      onLoadEnd$
-        .pipe(
-          tap(() => pendingLoad$.next(false)),
-          tap(() => pendingPostProcess$.next(true)),
-          switchMapTo(
-            iif(() => !!reactTagRef.current, OpenCV.grayscale(reactTagRef.current!), EMPTY).pipe(
-              catchError((error, caught) => {
-                logger.error('An error occurred while post-processing image.', error);
-                return caught;
-              }),
-            ),
-          ),
-        )
-        .subscribe(),
-    );
-
-    return () => subscription.unsubscribe();
-  }, [onLoadEnd$, onLoadStart$, pendingLoad$, pendingPostProcess$, reactTagRef]);
+  useObserver(onLoadStart$.pipe(mapTo(true)), pendingLoad$);
+  useObserver(onLoadEnd$.pipe(mapTo(false)), pendingLoad$);
+  useObserver(onLoadEnd$.pipe(mapTo(true)), pendingPostProcess$);
+  useObserver(
+    onLoadEnd$.pipe(
+      switchMapTo(
+        iif(() => !!reactTagRef.current, OpenCV.grayscale(reactTagRef.current!), EMPTY).pipe(
+          catchError((error, caught) => {
+            logger.error('An error occurred while post-processing image.', error);
+            return caught;
+          }),
+        ),
+      ),
+    ),
+  );
 
   return (
     <>
