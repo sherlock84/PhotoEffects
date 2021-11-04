@@ -7,12 +7,12 @@ export function useObserver<T>(observable: Observable<T>, ...observers: PartialO
   React.useEffect(() => {
     const subscription = new Subscription();
     observers.forEach(observer => subscription.add(observableRef.current.subscribe(observer)));
-    return subscription.unsubscribe;
+    return () => subscription.unsubscribe();
   }, [observers]);
 
   React.useEffect(() => {
     const subscription = observableRef.current.subscribe();
-    return subscription.unsubscribe;
+    return () => subscription.unsubscribe();
   }, []);
 }
 
@@ -23,11 +23,11 @@ export function useSubscriber<T>(observable: Observable<T>, ...subscribers: ((va
     const subscription = new Subscription();
     subscribers.forEach(subscriber => subscription.add(observableRef.current.subscribe(subscriber)));
     subscription.add(observableRef.current.subscribe());
-    return subscription.unsubscribe;
+    return () => subscription.unsubscribe();
   }, [subscribers]);
 
   React.useEffect(() => {
     const subscription = observableRef.current.subscribe();
-    return subscription.unsubscribe;
+    return () => subscription.unsubscribe();
   }, []);
 }

@@ -2,8 +2,12 @@ import React from 'react';
 import { Subject, Subscription } from 'rxjs';
 
 export function useEventObservable<
-  EventArgs = void,
-  EventHandler extends (event: EventArgs) => any = (event: EventArgs) => any,
+  EventHandler extends (event: EventArgs) => any,
+  EventArgs = EventHandler extends () => any
+    ? void
+    : EventHandler extends (event: infer Event) => any
+    ? Event
+    : unknown,
 >(...eventHandlers: EventHandler[]) {
   const subjectRef = React.useRef(new Subject<EventArgs>());
   const emitEvent = React.useCallback((event: EventArgs) => subjectRef.current.next(event), []);
@@ -14,7 +18,7 @@ export function useEventObservable<
     eventHandlers
       .filter(eventHandler => typeof eventHandler === 'function')
       .forEach(eventHandler => subscription.add(subjectRef.current.subscribe(eventHandler)));
-    return subscription.unsubscribe;
+    return () => subscription.unsubscribe();
   }, [eventHandlers]);
 
   return [observable, emitEvent] as const;

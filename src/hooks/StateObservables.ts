@@ -15,7 +15,7 @@ export function useStateBehaviorSubject<TState>(value?: TState) {
 
   React.useEffect(() => {
     const subscription = behaviorSubjectRef.current.subscribe(setState);
-    return subscription.unsubscribe;
+    return () => subscription.unsubscribe();
   }, [setState]);
 
   return behaviorSubjectRef.current;
@@ -58,7 +58,7 @@ export function useStateReplaySubject<TState>(bufferSize = 0, value?: TState | (
 
   React.useEffect(() => {
     const subscription = subjectRef.current.subscribe(setState);
-    return subscription.unsubscribe;
+    return () => subscription.unsubscribe();
   }, [setState]);
 
   return [subjectRef.current, state] as const;
@@ -72,7 +72,7 @@ export function useStateSubject<TState>(value?: TState | (() => TState)) {
 
   React.useEffect(() => {
     const subscription = subjectRef.current.subscribe(setState);
-    return subscription.unsubscribe;
+    return () => subscription.unsubscribe();
   }, [setState]);
 
   return [subjectRef.current, state] as const;

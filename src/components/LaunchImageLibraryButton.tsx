@@ -14,14 +14,14 @@ const logger = getLogger('LaunchImageLibraryButton');
 
 const LaunchImageLibraryButton: React.FC<LaunchImageLibraryButtonProps> = ({
   icon,
-  onPhotoSelected,
-  onPress,
+  onPhotoSelected = () => undefined,
+  onPress = () => undefined,
   tintColor,
   titleStyle,
   ...props
 }) => {
   const color = React.useMemo(() => tintColor?.replace(/\s/g, ''), [tintColor]);
-  const [onPress$, handlePress] = useEventObservable<Required<ButtonProps>['onPress']>(onPress);
+  const [onPress$, handlePress] = useEventObservable(onPress);
 
   React.useEffect(() => {
     const subscription = onPress$
