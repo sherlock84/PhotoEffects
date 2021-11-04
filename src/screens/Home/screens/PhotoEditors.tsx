@@ -3,13 +3,14 @@ import { useRoute } from '@react-navigation/native';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
-import { catchError, defer, map, mapTo, of, switchMapTo, tap, withLatestFrom } from 'rxjs';
+import { catchError, defer, EMPTY, iif, map, mapTo, Observable, of, switchMapTo, tap, withLatestFrom } from 'rxjs';
 import PhotoEditor from '../../../components/PhotoEditor';
 import {
   getLogger,
   useEventObservable,
   useMountedObservable,
   useObserver,
+  useShowAlertErrorCatcher,
   useStateBehavior,
   useStateObservable,
   useSubscriber,
@@ -28,17 +29,28 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
     const photo$ = useStateBehavior<Photo | null>();
     const showActivityIndicator$ = useStateBehavior(true);
     const [onPostProcessEnd$, onPostProcessEnd] = useEventObservable<void>();
+    const showAlert = useShowAlertErrorCatcher(
+      React.useCallback(
+        (feedback$: Observable<string | undefined>) =>
+          feedback$.pipe(
+            withLatestFrom(navigation$),
+            tap(([, navigation]) => navigation?.navigate('PhotoList')),
+          ),
+        [navigation$],
+      ),
+      React.useCallback(
+        (error: any) => iif(() => error.errorCode === 'camera_unavailable', of(t('CameraUnavailable')), EMPTY),
+        [t],
+      ),
+      React.useCallback(
+        (error: any) => iif(() => !!error.errorMessage, of(error.errorMessage), of(t('CameraUnavailableErrorMessage'))),
+        [t],
+      ),
+    );
     useObserver(onPostProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
     useObserver(
       mounted$.pipe(
-        switchMapTo(
-          defer(photoPromiseFactory).pipe(
-            catchError(error => {
-              logger.error('Error while initializing image picker', error);
-              return of(undefined);
-            }),
-          ),
-        ),
+        switchMapTo(defer(photoPromiseFactory).pipe(catchError(showAlert))),
         tap(photos => {
           if (photos && photos.length > 0) {
             logger.debug('Selected photos', photos);

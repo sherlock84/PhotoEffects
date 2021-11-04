@@ -1,8 +1,13 @@
 {
+  "CameraUnavailable": "Cannot Access Camera",
+  "CameraUnavailableErrorMessage": "The device seems not having a camera or you have not allowed the app to access it. Please double check your device settings and try again.",
   "EditPhoto": "Edit Photo",
   "EmptyList": "There is nothing to display.",
+  "GenericErrorMessage": "An unexpected error has occurred. If you cannot continue, please try restarting the app. We are sorry for your inconvenience.",
+  "GenericErrorTitle": "Unknown Error",
   "Home": "Home",
   "NotImplemented": "Oops! This feature is not yet available in this version. We are sorry for your inconvenience.",
+  "OK": "OK",
   "PhotoList": "Photos",
   "SelectPhoto": "Select Photo",
   "Settings": "Settings",
