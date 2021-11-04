@@ -8,10 +8,14 @@ export function useStateBehaviorSubject<TState>(value?: TState) {
   const behaviorSubjectRef = React.useRef(new BehaviorSubject<TState | undefined>(state));
 
   React.useEffect(() => {
+    if (state !== behaviorSubjectRef.current.value) {
+      behaviorSubjectRef.current.next(state);
+    }
+  }, [state]);
+
+  React.useEffect(() => {
     const subscription = behaviorSubjectRef.current.subscribe(setState);
-    return function () {
-      subscription.unsubscribe();
-    };
+    return () => subscription.unsubscribe();
   }, [setState]);
 
   return behaviorSubjectRef.current;
