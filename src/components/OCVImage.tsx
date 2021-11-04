@@ -1,7 +1,7 @@
 import React from 'react';
 import { Image, ImageProps } from 'react-native';
 import { catchError, defer, EMPTY, iif, mapTo, switchMapTo } from 'rxjs';
-import { getLogger, useEventObservable, useObserver, useReactTag, useStateBehaviorSubject } from '../hooks';
+import { getLogger, useEventObservable, useObserver, useReactTag, useStateBehavior } from '../hooks';
 import OpenCV from '../native/OpenCV';
 
 export interface OCVImageProps extends ImageProps {}
@@ -13,11 +13,11 @@ const OCVImage: React.FC<OCVImageProps> = ({
   onLoadStart = () => undefined,
   ...props
 }) => {
-  const pendingLoad$ = useStateBehaviorSubject(false);
-  const pendingPostProcess$ = useStateBehaviorSubject(false);
+  const pendingLoad$ = useStateBehavior(false);
+  const pendingPostProcess$ = useStateBehavior(false);
   const [reactTagRef, imageRef] = useReactTag<Image>();
-  const [onLoadStart$, emitLoadStart] = useEventObservable(onLoadStart);
-  const [onLoadEnd$, emitLoadEnd] = useEventObservable(onLoadEnd);
+  const [onLoadStart$, emitLoadStart] = useEventObservable<void>(onLoadStart);
+  const [onLoadEnd$, emitLoadEnd] = useEventObservable<void>(onLoadEnd);
   useObserver(onLoadStart$.pipe(mapTo(true)), pendingLoad$);
   useObserver(onLoadEnd$.pipe(mapTo(false)), pendingLoad$);
   useObserver(onLoadEnd$.pipe(mapTo(true)), pendingPostProcess$);
