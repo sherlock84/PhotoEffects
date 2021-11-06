@@ -35,4 +35,4 @@ const HomeNavigator: React.FC = () => {
   );
 };
 
-export default HomeNavigator;
+export default React.memo(HomeNavigator);
