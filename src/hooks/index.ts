@@ -6,3 +6,4 @@ export * from './Observables';
 export * from './ReactTag';
 export * from './Subscriptions';
 export * from './Tailwind';
+export * from './Translations';
