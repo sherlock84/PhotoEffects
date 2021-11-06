@@ -86,11 +86,11 @@ export const PhotoEditorFromLibraryScreen = React.memo(
   ),
 );
 
-export const PhotoEditorFromListScreen: React.FC = () => {
+export const PhotoEditorFromListScreen = React.memo(() => {
   const tw = useTailwind();
   const photo = useSelectedPhoto();
   return <PhotoEditor photo={photo} style={tw`flex-1`} />;
-};
+});
 
 function useSelectedPhoto() {
   const route = useRoute<HomeRouteProp<'EditPhotoFromList'>>();
