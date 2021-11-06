@@ -2,12 +2,10 @@ import { useNavigation } from '@react-navigation/core';
 import { useRoute } from '@react-navigation/native';
 import React from 'react';
 import { TFunction, useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
-import { catchError, defer, EMPTY, iif, map, mapTo, Observable, of, switchMapTo, tap, withLatestFrom } from 'rxjs';
+import { catchError, defer, EMPTY, iif, map, Observable, of, switchMapTo, tap, withLatestFrom } from 'rxjs';
 import PhotoEditor from '../../../components/PhotoEditor';
 import {
   getLogger,
-  useEventObservable,
   useMountedObservable,
   useObserver,
   useShowAlertErrorCatcher,
@@ -27,14 +25,11 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
     const navigation$ = useValueObservable(useNavigation<HomeNavigations>());
     const mounted$ = useMountedObservable();
     const photo$ = useStateBehavior<Photo | null>();
-    const showActivityIndicator$ = useStateBehavior(true);
-    const [onPostProcessEnd$, onPostProcessEnd] = useEventObservable<void>();
     const showAlert = useShowAlertErrorCatcher(
-      useBackToPhotoListIfNoPhotoSelectedFeedbackHandler(navigation$),
+      useNavigateToPhotoListIfNoPhotoSelectedAction(navigation$),
       useErrorCodeWithTranslation(t),
       useErrorMessageWithTranslation(t),
     );
-    useObserver(onPostProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
     useObserver(
       mounted$.pipe(
         switchMapTo(defer(photoPromiseFactory).pipe(catchError(showAlert))),
@@ -57,20 +52,11 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
       ),
     );
 
-    return (
-      <>
-        {photo$.value && <PhotoEditor imageProps={{ onPostProcessEnd }} photo={photo$.value} style={tw`flex-1`} />}
-        {showActivityIndicator$.value && (
-          <View style={tw`absolute inset-0 items-center justify-center`}>
-            <ActivityIndicator
-              color={tw.prefixMatch('dark') ? 'black' : 'white'}
-              size="large"
-              style={tw`rounded-lg p-2 dark:bg-white/25 bg-black/25`}
-            />
-          </View>
-        )}
-      </>
-    );
+    if (!photo$.value) {
+      return null;
+    }
+
+    return photo$.value && <PhotoEditor photo={photo$.value} style={tw`flex-1`} />;
   };
 }
 
@@ -105,7 +91,7 @@ function debugSelectedPhotos(photos: Photo[] | undefined) {
   }
 }
 
-function useBackToPhotoListIfNoPhotoSelectedFeedbackHandler(navigation$: Observable<HomeNavigations>) {
+function useNavigateToPhotoListIfNoPhotoSelectedAction(navigation$: Observable<HomeNavigations>) {
   return React.useCallback(
     (feedback$: Observable<string | undefined>) =>
       feedback$.pipe(
