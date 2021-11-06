@@ -49,17 +49,19 @@ function useHeaderRight() {
           headerRight: ({ tintColor }) => (
             <>
               <Button
+                buttonStyle={tw`ml-1 p-0 rounded-none`}
                 icon={{ color: color(tintColor), name: 'camera-outline', size: 24, type: 'ionicon' }}
                 onPress={emitTakePhoto}
                 title={t('TakePhoto')}
-                titleStyle={tw.style('portrait:hidden landscape:flex', { [`text-[${color(tintColor)}]`]: !!tintColor })}
+                titleStyle={tw.style('portrait:hidden text-sm', { [`text-[${color(tintColor)}]`]: !!tintColor })}
                 type="clear"
               />
               <Button
+                buttonStyle={tw`ml-1 p-0 rounded-none`}
                 icon={{ color: color(tintColor), name: 'images-outline', size: 24, type: 'ionicon' }}
                 onPress={emitSelecetPhoto}
                 title={t('SelectPhoto')}
-                titleStyle={tw.style('portrait:hidden landscape:flex', { [`text-[${color(tintColor)}]`]: !!tintColor })}
+                titleStyle={tw.style('portrait:hidden text-sm', { [`text-[${color(tintColor)}]`]: !!tintColor })}
                 type="clear"
               />
             </>
