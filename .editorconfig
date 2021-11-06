@@ -14,5 +14,5 @@ end_of_line = crlf
 [AndroidManifest.xml]
 indent_size = 4
 
-[*.{gradle,java}]
+[*.{gradle,java,kt}]
 indent_size = 4
