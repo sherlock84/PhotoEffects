@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
-import { combineLatest, defaultIfEmpty, EMPTY, iif, mergeMap, mergeMapTo, Observable, of, tap } from 'rxjs';
+import { combineLatest, defaultIfEmpty, EMPTY, mergeMap, mergeMapTo, Observable, of, tap } from 'rxjs';
 import { getLogger } from './Logger';
 
 const logger = getLogger('DefaultErrorHandler');
@@ -13,26 +13,15 @@ export function useShowAlertErrorCatcher(
 ) {
   const { t } = useTranslation();
   const callUserFeedbackHandler = React.useCallback(
-    (feedback$: Observable<string | undefined>) =>
-      iif(() => typeof handleUserFeedback === 'function', handleUserFeedback!(feedback$), feedback$),
+    (feedback$: Observable<string | undefined>) => handleUserFeedback?.(feedback$) || feedback$,
     [handleUserFeedback],
   );
   const mapErrorToTitle = React.useCallback(
-    (error: any) =>
-      iif(
-        () => typeof errorToTitle === 'function',
-        errorToTitle!(error).pipe(defaultIfEmpty(t('GenericErrorTitle'))),
-        of(t('GenericErrorTitle')),
-      ),
+    (error: any) => (errorToTitle?.(error) || EMPTY).pipe(defaultIfEmpty(t('GenericErrorTitle'))),
     [errorToTitle, t],
   );
   const mapErrorToMessage = React.useCallback(
-    (error: any) =>
-      iif(
-        () => typeof errorToMessage === 'function',
-        errorToMessage!(error).pipe(defaultIfEmpty(t('GenericErrorMessage'))),
-        of(t('GenericErrorMessage')),
-      ),
+    (error: any) => (errorToMessage?.(error) || EMPTY).pipe(defaultIfEmpty(t('GenericErrorMessage'))),
     [errorToMessage, t],
   );
   const handleError = React.useCallback(
