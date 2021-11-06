@@ -58,7 +58,7 @@ export function useStateBehavior<TState>(initialState?: TState | (() => TState))
   return behaviorSubjectRef.current;
 }
 
-export function useStateObservable<Value>(value: Value) {
+export function useValueObservable<Value>(value: Value) {
   const subjectRef = React.useRef(new ReplaySubject<Value>(1));
   React.useEffect(() => {
     const subject = subjectRef.current;

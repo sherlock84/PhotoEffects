@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
 import { Button } from 'react-native-elements';
 import { combineLatestWith } from 'rxjs';
-import { useEventObservable, useStateObservable, useSubscriber, useTailwind } from '../../../hooks';
+import { useEventObservable, useSubscriber, useTailwind, useValueObservable } from '../../../hooks';
 
 const PhotoListScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -23,7 +23,7 @@ export default React.memo(PhotoListScreen);
 function useHeaderRight() {
   const tw = useTailwind();
   const { t } = useTranslation();
-  const navigation$ = useStateObservable(useNavigation<HomeNavigations>());
+  const navigation$ = useValueObservable(useNavigation<HomeNavigations>());
   const [onTakePhoto$, emitTakePhoto] = useEventObservable();
   const [onSelectPhoto$, emitSelecetPhoto] = useEventObservable();
 

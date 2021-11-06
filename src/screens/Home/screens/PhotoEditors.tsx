@@ -12,9 +12,9 @@ import {
   useObserver,
   useShowAlertErrorCatcher,
   useStateBehavior,
-  useStateObservable,
   useSubscriber,
   useTailwind,
+  useValueObservable,
 } from '../../../hooks';
 import { launchCamera, launchImageLibrary } from '../../../native/ImagePicker';
 
@@ -24,7 +24,7 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
   return function PhotoEditorScreen() {
     const tw = useTailwind();
     const { t } = useTranslation();
-    const navigation$ = useStateObservable(useNavigation<HomeNavigations>());
+    const navigation$ = useValueObservable(useNavigation<HomeNavigations>());
     const mounted$ = useMountedObservable();
     const photo$ = useStateBehavior<Photo | null>();
     const showActivityIndicator$ = useStateBehavior(true);
