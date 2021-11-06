@@ -1,7 +1,7 @@
 import { useNavigation } from '@react-navigation/core';
 import { useRoute } from '@react-navigation/native';
 import React from 'react';
-import { useTranslation } from 'react-i18next';
+import { TFunction, useTranslation } from 'react-i18next';
 import { ActivityIndicator, View } from 'react-native';
 import { catchError, defer, EMPTY, iif, map, mapTo, Observable, of, switchMapTo, tap, withLatestFrom } from 'rxjs';
 import PhotoEditor from '../../../components/PhotoEditor';
@@ -30,34 +30,15 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
     const showActivityIndicator$ = useStateBehavior(true);
     const [onPostProcessEnd$, onPostProcessEnd] = useEventObservable<void>();
     const showAlert = useShowAlertErrorCatcher(
-      React.useCallback(
-        (feedback$: Observable<string | undefined>) =>
-          feedback$.pipe(
-            withLatestFrom(navigation$),
-            tap(([, navigation]) => navigation?.navigate('PhotoList')),
-          ),
-        [navigation$],
-      ),
-      React.useCallback(
-        (error: any) => iif(() => error.errorCode === 'camera_unavailable', of(t('CameraUnavailable')), EMPTY),
-        [t],
-      ),
-      React.useCallback(
-        (error: any) => iif(() => !!error.errorMessage, of(error.errorMessage), of(t('CameraUnavailableErrorMessage'))),
-        [t],
-      ),
+      useBackToPhotoListIfNoPhotoSelectedFeedbackHandler(navigation$),
+      useErrorCodeWithTranslation(t),
+      useErrorMessageWithTranslation(t),
     );
     useObserver(onPostProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
     useObserver(
       mounted$.pipe(
         switchMapTo(defer(photoPromiseFactory).pipe(catchError(showAlert))),
-        tap(photos => {
-          if (photos && photos.length > 0) {
-            logger.debug('Selected photos', photos);
-          } else {
-            logger.debug('No photos have been selected.');
-          }
-        }),
+        tap(debugSelectedPhotos),
         map(assets => (assets && assets[0]) || null),
       ),
       photo$,
@@ -114,4 +95,37 @@ export const PhotoEditorFromListScreen: React.FC = () => {
 function useSelectedPhoto() {
   const route = useRoute<HomeRouteProp<'EditPhotoFromList'>>();
   return route.params.photo;
+}
+
+function debugSelectedPhotos(photos: Photo[] | undefined) {
+  if (photos && photos.length > 0) {
+    logger.debug('Selected photos', photos);
+  } else {
+    logger.debug('No photos have been selected.');
+  }
+}
+
+function useBackToPhotoListIfNoPhotoSelectedFeedbackHandler(navigation$: Observable<HomeNavigations>) {
+  return React.useCallback(
+    (feedback$: Observable<string | undefined>) =>
+      feedback$.pipe(
+        withLatestFrom(navigation$),
+        tap(([, navigation]) => navigation.navigate('PhotoList')),
+      ),
+    [navigation$],
+  );
+}
+
+function useErrorCodeWithTranslation(t: TFunction<'translation'>) {
+  return React.useCallback(
+    (error: any) => iif(() => error.errorCode === 'camera_unavailable', of(t('CameraUnavailable')), EMPTY),
+    [t],
+  );
+}
+
+function useErrorMessageWithTranslation(t: TFunction<'translation'>) {
+  return React.useCallback(
+    (error: any) => iif(() => !!error.errorMessage, of(error.errorMessage), of(t('CameraUnavailableErrorMessage'))),
+    [t],
+  );
 }
