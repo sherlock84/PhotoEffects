@@ -151,9 +151,9 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				8FC4E5E2779D24355CF71D6D /* Pods */,
 			);
-			indentWidth = 2;
+			indentWidth = 4;
 			sourceTree = "<group>";
-			tabWidth = 2;
+			tabWidth = 4;
 			usesTabs = 0;
 		};
 		83CBBA001A601CBA00E9B192 /* Products */ = {
