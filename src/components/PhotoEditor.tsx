@@ -35,7 +35,7 @@ export interface PhotoEditorProps extends ViewProps {
 }
 
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
-  ({ initialScale, onLayout, photo, ...props }, forwardedRef) => {
+  ({ initialScale = 'FitToScreen', onLayout, photo, ...props }, forwardedRef) => {
     const offset = React.useRef({ x: 0, y: 0 });
     const translation = React.useRef(new Animated.ValueXY({ x: 0, y: 0 }));
     const onGestureEvent = useAnimatedEvent<GestureEvent<PanGestureHandlerEventPayload>>([
