@@ -50,7 +50,9 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     const showActivityIndicator$ = useStateBehavior(true);
 
     const [onPostProcessEnd$, emitPostProcessEnd] = useEventObservable<void>();
+    const [onPostProcessStart$, emitPostProcessStart] = useEventObservable<void>();
     useObserver(onPostProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
+    useObserver(onPostProcessStart$.pipe(mapTo(true)), showActivityIndicator$);
 
     const viewSize$ = useStateBehavior({ height: 0, width: 0 });
     const photoSize$ = useStateBehavior({ height: photo.height || 0, width: photo.width || 0 });
@@ -141,9 +143,10 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
               <Animated.View style={[style$.value, { transform: [{ translateX }, { translateY }] }]}>
                 <OCVImage
                   onPostProcessEnd={emitPostProcessEnd}
-                  resizeMode="cover"
+                  onPostProcessStart={emitPostProcessStart}
+                  resizeMode="contain"
                   source={{ uri: photo.uri, height: photo.height, width: photo.width }}
-                  style={tw`flex-1`}
+                  style={photoSize$.value}
                 />
               </Animated.View>
             </PanGestureHandler>

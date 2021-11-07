@@ -1,10 +1,11 @@
 import React from 'react';
 import { Image, ImageProps } from 'react-native';
-import { catchError, defer, EMPTY, iif, switchMapTo, tap } from 'rxjs';
-import { getLogger, useEventObservable, useObserver, useReactTag } from '../hooks';
-import OpenCV from '../native/OpenCV';
+import { catchError, combineLatestWith, defer, EMPTY, iif, switchMap, tap } from 'rxjs';
+import { getLogger, useEventObservable, useObserver, useReactTag, useValueObservable } from '../hooks';
+import OpenCV, { OpenCVEffect } from '../native/OpenCV';
 
 export interface OCVImageProps extends ImageProps {
+  effects?: Array<OpenCVEffect>;
   onPostProcessEnd?: () => void;
   onPostProcessStart?: () => void;
 }
@@ -13,20 +14,31 @@ const logger = getLogger('OCVImage');
 
 const OCVImage: React.FC<OCVImageProps> = ({
   onLoadEnd = doNothing,
-  onLoadStart = doNothing,
   onPostProcessEnd = doNothing,
   onPostProcessStart = doNothing,
   ...props
 }) => {
   const [reactTagRef, imageRef] = useReactTag<Image>();
   const [onLoadEnd$, emitLoadEnd] = useEventObservable<void>(onLoadEnd);
+  const effects$ = useValueObservable(props.effects || []);
+
+  React.useEffect(() => {
+    const reactTag = reactTagRef.current;
+    return () => {
+      if (reactTag) {
+        OpenCV.cleanUp(reactTag);
+      }
+    };
+  }, [reactTagRef]);
+
   useObserver(
     onLoadEnd$.pipe(
       tap(onPostProcessStart),
-      switchMapTo(
+      combineLatestWith(effects$),
+      switchMap(([, effects]) =>
         iif(
           () => !!reactTagRef.current,
-          defer(() => OpenCV.grayscale(reactTagRef.current!)),
+          defer(() => OpenCV.applyEffects(effects || [], reactTagRef.current!)),
           EMPTY,
         ).pipe(
           tap(onPostProcessEnd),
@@ -39,7 +51,7 @@ const OCVImage: React.FC<OCVImageProps> = ({
     ),
   );
 
-  return <Image onLoadEnd={emitLoadEnd} onLoadStart={onLoadStart} ref={imageRef} {...props} />;
+  return <Image onLoadEnd={emitLoadEnd} ref={imageRef} {...props} />;
 };
 
 export default React.memo(OCVImage);
