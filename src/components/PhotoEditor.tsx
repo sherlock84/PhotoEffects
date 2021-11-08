@@ -1,12 +1,16 @@
 import React from 'react';
 import { ActivityIndicator, Animated, LayoutChangeEvent, LayoutRectangle, View, ViewProps } from 'react-native';
-import type {
+import {
   GestureEvent,
   HandlerStateChangeEvent,
+  PanGestureHandler,
   PanGestureHandlerEventPayload,
+  PinchGestureHandler,
+  PinchGestureHandlerEventPayload,
+  State,
+  TapGestureHandler,
   TapGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
-import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler';
 import { combineLatestWith, filter, map, mapTo, tap, withLatestFrom } from 'rxjs';
 import {
   useAnimatedEvent,
@@ -31,8 +35,18 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     const offset = React.useRef({ x: 0, y: 0 });
     const photoSize = React.useRef(new Animated.ValueXY({ x: 0, y: 0 }));
     const translation = React.useRef(new Animated.ValueXY({ x: 0, y: 0 }));
+
+    const lastScale = React.useRef(1);
+    const baseScale = React.useRef(new Animated.Value(1));
+    const pinchScale = React.useRef(new Animated.Value(1));
+    const scale = Animated.multiply(baseScale.current, pinchScale.current);
+
     const onPanGestureEvent = useAnimatedEvent<GestureEvent<PanGestureHandlerEventPayload>>(
       [{ nativeEvent: { translationX: translation.current.x, translationY: translation.current.y } }],
+      { useNativeDriver: false },
+    );
+    const onPinchGestureEvent = useAnimatedEvent<GestureEvent<PinchGestureHandlerEventPayload>>(
+      [{ nativeEvent: { scale: pinchScale.current } }],
       { useNativeDriver: false },
     );
 
@@ -87,7 +101,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
         map(event => event.nativeEvent),
         withLatestFrom(viewSize$, photoSize$),
       ),
-      React.useCallback(update2DTranslation, []),
+      React.useCallback(updateTranslateValueXY, []),
     );
 
     const translateX = React.useMemo(ofInterpolatedTranslateX, [
@@ -101,6 +115,16 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
       photoSize$.value.height,
       viewSize$.value.height,
     ]);
+
+    const [pinchGestureState$, emitPinchGestureState] =
+      useEventObservable<HandlerStateChangeEvent<PinchGestureHandlerEventPayload>>();
+    useSubscriber(
+      pinchGestureState$.pipe(
+        filter(byActiveGestureStates),
+        map(event => event.nativeEvent.scale),
+      ),
+      React.useCallback(updateScaleValue, []),
+    );
 
     const [tapGestureState$, emitTapGestureState] =
       useEventObservable<HandlerStateChangeEvent<TapGestureHandlerEventPayload>>();
@@ -122,6 +146,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
 
     const tapGestureHandlerRef = React.useRef();
     const panGestureHandlerRef = React.useRef();
+    const pinchGestureHandlerRef = React.useRef();
 
     return (
       <View onLayout={emitLayoutChange} ref={forwardedRef} {...props}>
@@ -130,36 +155,43 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
           numberOfTaps={2}
           onHandlerStateChange={emitTapGestureState}
           ref={tapGestureHandlerRef}
-          simultaneousHandlers={panGestureHandlerRef}
         >
           <Animated.View>
-            <PanGestureHandler
-              enabled={panGestureEnabled$.value}
-              maxPointers={1}
-              onGestureEvent={onPanGestureEvent}
-              onHandlerStateChange={emitPanGestureState}
-              ref={panGestureHandlerRef}
-              simultaneousHandlers={tapGestureHandlerRef}
+            <PinchGestureHandler
+              onGestureEvent={onPinchGestureEvent}
+              onHandlerStateChange={emitPinchGestureState}
+              ref={pinchGestureHandlerRef}
             >
-              <Animated.View
-                style={[
-                  { height: photoSize.current.y, width: photoSize.current.x },
-                  { transform: [{ translateX }, { translateY }] },
-                ]}
-              >
-                {photo && (
-                  <OCVImage
-                    effects={['grayscale']}
-                    onLoadStart={emitLoadStart}
-                    onPostProcessEnd={emitPostProcessEnd}
-                    resizeMode="contain"
-                    showOriginalImage
-                    source={photo}
-                    style={tw`flex-1`}
-                  />
-                )}
+              <Animated.View>
+                <PanGestureHandler
+                  enabled={panGestureEnabled$.value}
+                  maxPointers={1}
+                  onGestureEvent={onPanGestureEvent}
+                  onHandlerStateChange={emitPanGestureState}
+                  ref={panGestureHandlerRef}
+                  simultaneousHandlers={[pinchGestureHandlerRef, tapGestureHandlerRef]}
+                >
+                  <Animated.View
+                    style={[
+                      { height: photoSize.current.y, width: photoSize.current.x },
+                      { transform: [{ scale }, { translateX }, { translateY }] },
+                    ]}
+                  >
+                    {photo && (
+                      <OCVImage
+                        effects={['grayscale']}
+                        onLoadStart={emitLoadStart}
+                        onPostProcessEnd={emitPostProcessEnd}
+                        resizeMode="contain"
+                        showOriginalImage
+                        source={photo}
+                        style={tw`flex-1`}
+                      />
+                    )}
+                  </Animated.View>
+                </PanGestureHandler>
               </Animated.View>
-            </PanGestureHandler>
+            </PinchGestureHandler>
           </Animated.View>
         </TapGestureHandler>
         {showActivityIndicator$.value && (
@@ -194,7 +226,13 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
           });
     }
 
-    function update2DTranslation(
+    function updateScaleValue(value: number) {
+      lastScale.current *= value;
+      baseScale.current.setValue(lastScale.current);
+      pinchScale.current.setValue(1);
+    }
+
+    function updateTranslateValueXY(
       args: [
         { translationX: number; translationY: number },
         { height: number; width: number },
