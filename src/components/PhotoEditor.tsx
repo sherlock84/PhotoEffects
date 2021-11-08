@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  ActivityIndicator,
-  Animated,
-  LayoutChangeEvent,
-  LayoutRectangle,
-  StyleProp,
-  View,
-  ViewProps,
-  ViewStyle,
-} from 'react-native';
+import { ActivityIndicator, Animated, LayoutChangeEvent, LayoutRectangle, View, ViewProps } from 'react-native';
 import type {
   GestureEvent,
   HandlerStateChangeEvent,
@@ -38,10 +29,12 @@ export interface PhotoEditorProps extends ViewProps {
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
   ({ initialScale = 'FitToScreen', onLayout, photo, ...props }, forwardedRef) => {
     const offset = React.useRef({ x: 0, y: 0 });
+    const photoSize = React.useRef(new Animated.ValueXY({ x: 0, y: 0 }));
     const translation = React.useRef(new Animated.ValueXY({ x: 0, y: 0 }));
-    const onPanGestureEvent = useAnimatedEvent<GestureEvent<PanGestureHandlerEventPayload>>([
-      { nativeEvent: { translationX: translation.current.x, translationY: translation.current.y } },
-    ]);
+    const onPanGestureEvent = useAnimatedEvent<GestureEvent<PanGestureHandlerEventPayload>>(
+      [{ nativeEvent: { translationX: translation.current.x, translationY: translation.current.y } }],
+      { useNativeDriver: false },
+    );
 
     const tw = useTailwind();
     const photo$ = useValueObservable(photo);
@@ -72,9 +65,19 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
       ),
       photoSize$,
     );
-
-    const style$ = useStateBehavior<StyleProp<ViewStyle>>({ opacity: 0 });
-    useObserver(photoSize$.pipe(map(style => [style, { opacity: 1 }])), style$);
+    useSubscriber(
+      photoSize$,
+      React.useCallback(
+        ({ height, width }) => {
+          Animated.timing(photoSize.current, {
+            toValue: { x: width, y: height },
+            duration: 300,
+            useNativeDriver: false,
+          }).start();
+        },
+        [photoSize],
+      ),
+    );
 
     const [panGestureState$, emitPanGestureState] =
       useEventObservable<HandlerStateChangeEvent<PanGestureHandlerEventPayload>>();
@@ -110,6 +113,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
           if (photoScale === 'FitToScreen') {
             translation.current.setOffset({ x: 0, y: 0 });
             translation.current.setValue({ x: 0, y: 0 });
+            offset.current.x = offset.current.y = 0;
           }
         }),
       ),
@@ -137,7 +141,12 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
               ref={panGestureHandlerRef}
               simultaneousHandlers={tapGestureHandlerRef}
             >
-              <Animated.View style={[style$.value, { transform: [{ translateX }, { translateY }] }]}>
+              <Animated.View
+                style={[
+                  { height: photoSize.current.y, width: photoSize.current.x },
+                  { transform: [{ translateX }, { translateY }] },
+                ]}
+              >
                 {photo && (
                   <OCVImage
                     effects={['grayscale']}
@@ -146,7 +155,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
                     resizeMode="contain"
                     showOriginalImage
                     source={photo}
-                    style={photoSize$.value}
+                    style={tw`flex-1`}
                   />
                 )}
               </Animated.View>
@@ -198,7 +207,8 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
         { height: photoHeight, width: photoWidth },
       ] = args;
 
-      offset.current = { x: offset.current.x + translationX, y: offset.current.y + translationY };
+      offset.current.x += translationX;
+      offset.current.y += translationY;
       if (offset.current.x > 0) {
         offset.current.x = 0;
       } else if (offset.current.x < viewWidth - photoWidth) {
