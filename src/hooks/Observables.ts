@@ -35,6 +35,11 @@ export function useEventObservable<EventArgs>(...eventHandlers: ((event: EventAr
     return () => subscription.unsubscribe();
   }, [eventHandlers]);
 
+  React.useEffect(() => {
+    const subject = subjectRef.current;
+    return () => subject.complete();
+  }, []);
+
   return [observable, emitEvent] as const;
 }
 
