@@ -25,8 +25,9 @@
 {
     if (self.imageOrientation == UIImageOrientationUp) return self;
     
-    UIGraphicsBeginImageContextWithOptions(self.size, NO, self.scale);
-    [self drawInRect:(CGRect){0, 0, self.size}];
+    BOOL isOpaque = CGColorSpaceGetNumberOfComponents(CGImageGetColorSpace(self.CGImage)) <= 3;
+    UIGraphicsBeginImageContextWithOptions(self.size, isOpaque, self.scale);
+    [self drawInRect:CGRectMake(0, 0, self.size.width, self.size.height)];
     UIImage *normalizedImage = UIGraphicsGetImageFromCurrentImageContext();
     UIGraphicsEndImageContext();
     return normalizedImage;
