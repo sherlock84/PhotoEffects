@@ -10,6 +10,7 @@
 #import <React/RCTBridge.h>
 #import <React/RCTImageView.h>
 #import <React/UIView+React.h>
+#import <UIKit/UIKit.h>
 
 @interface RCTImageView (React)
 - (void)updateWithImage:(UIImage *)image;
