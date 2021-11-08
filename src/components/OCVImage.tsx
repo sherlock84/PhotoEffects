@@ -1,6 +1,6 @@
 import React from 'react';
 import { Image, ImageProps } from 'react-native';
-import { catchError, combineLatestWith, defer, EMPTY, iif, switchMap, tap } from 'rxjs';
+import { catchError, combineLatestWith, defer, switchMap, tap } from 'rxjs';
 import { getLogger, useEventObservable, useObserver, useReactTag, useValueObservable } from '../hooks';
 import OpenCV, { OpenCVEffect } from '../native/OpenCV';
 
@@ -13,14 +13,14 @@ export interface OCVImageProps extends ImageProps {
 const logger = getLogger('OCVImage');
 
 const OCVImage: React.FC<OCVImageProps> = ({
-  onLoadEnd = doNothing,
-  onPostProcessEnd = doNothing,
-  onPostProcessStart = doNothing,
+  onLoadEnd = () => undefined,
+  onPostProcessEnd = () => undefined,
+  onPostProcessStart = () => undefined,
   ...props
 }) => {
   const [reactTagRef, imageRef] = useReactTag<Image>();
   const [onLoadEnd$, emitLoadEnd] = useEventObservable<void>(onLoadEnd);
-  const effects$ = useValueObservable(props.effects || []);
+  const effects$ = useValueObservable(props.effects);
 
   React.useEffect(() => {
     const reactTag = reactTagRef.current;
@@ -33,21 +33,17 @@ const OCVImage: React.FC<OCVImageProps> = ({
 
   useObserver(
     onLoadEnd$.pipe(
-      tap(onPostProcessStart),
       combineLatestWith(effects$),
+      tap(onPostProcessStart),
       switchMap(([, effects]) =>
-        iif(
-          () => !!reactTagRef.current,
-          defer(() => OpenCV.applyEffects(effects || [], reactTagRef.current!)),
-          EMPTY,
-        ).pipe(
-          tap(onPostProcessEnd),
+        defer(() => OpenCV.applyEffects(effects || [], reactTagRef.current!)).pipe(
           catchError((error, caught) => {
             logger.error('An error occurred while post-processing image.', error);
             return caught;
           }),
         ),
       ),
+      tap(onPostProcessEnd),
     ),
   );
 
@@ -55,5 +51,3 @@ const OCVImage: React.FC<OCVImageProps> = ({
 };
 
 export default React.memo(OCVImage);
-
-function doNothing() {}
