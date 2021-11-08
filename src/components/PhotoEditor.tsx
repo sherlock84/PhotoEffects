@@ -82,7 +82,6 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     useSubscriber(
       panGestureState$.pipe(
         filter(event => event.nativeEvent.oldState === State.ACTIVE),
-        tap(debugPanGestureHandlerEvent),
         map(event => event.nativeEvent),
         withLatestFrom(viewSize$, photoSize$),
       ),
@@ -106,7 +105,6 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     useObserver(
       tapGestureState$.pipe(
         filter(event => event.nativeEvent.oldState === State.ACTIVE),
-        tap(debugTapGestureHandlerEvent),
         withLatestFrom(photoScale$),
         map(([, photoScale]) => (photoScale === 'FitToScreen' ? 1 : 'FitToScreen')),
         tap(photoScale => {
@@ -217,18 +215,6 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
 );
 
 export default React.memo(PhotoEditor);
-
-function debugPanGestureHandlerEvent(event: HandlerStateChangeEvent<PanGestureHandlerEventPayload>) {
-  logger.debug(
-    'Pan gesture detected. ',
-    `translationX = ${event.nativeEvent.translationX}`,
-    `translationY = ${event.nativeEvent.translationY}`,
-  );
-}
-
-function debugTapGestureHandlerEvent() {
-  logger.debug('Double-tap gesture detected.');
-}
 
 function toViewSize(layoutEvent: LayoutChangeEvent) {
   return {
