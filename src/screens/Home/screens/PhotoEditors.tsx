@@ -52,11 +52,7 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
       ),
     );
 
-    if (!photo$.value) {
-      return null;
-    }
-
-    return photo$.value && <PhotoEditor photo={photo$.value} style={tw`flex-1`} />;
+    return <PhotoEditor photo={photo$.value} style={tw`flex-1`} />;
   };
 }
 

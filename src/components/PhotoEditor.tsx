@@ -16,15 +16,15 @@ import type {
   TapGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
 import { PanGestureHandler, State, TapGestureHandler } from 'react-native-gesture-handler';
-import { combineLatestWith, filter, map, mapTo, of, tap, withLatestFrom } from 'rxjs';
+import { combineLatestWith, filter, map, mapTo, tap, withLatestFrom } from 'rxjs';
 import {
-  getLogger,
   useAnimatedEvent,
   useEventObservable,
   useObserver,
   useStateBehavior,
   useSubscriber,
   useTailwind,
+  useValueObservable,
 } from '../hooks';
 import OCVImage from '../native/OCVImage';
 
@@ -32,10 +32,8 @@ export type PhotoScale = 'FitToScreen' | number;
 
 export interface PhotoEditorProps extends ViewProps {
   initialScale?: PhotoScale;
-  photo: Photo;
+  photo?: Photo | null;
 }
-
-const logger = getLogger('PhotoEditor');
 
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
   ({ initialScale = 'FitToScreen', onLayout, photo, ...props }, forwardedRef) => {
@@ -46,8 +44,9 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     ]);
 
     const tw = useTailwind();
+    const photo$ = useValueObservable(photo);
     const photoScale$ = useStateBehavior(initialScale);
-    const showActivityIndicator$ = useStateBehavior(false);
+    const showActivityIndicator$ = useStateBehavior(true);
 
     const [loadStart$, emitLoadStart] = useEventObservable<void>();
     const [postProcessEnd$, emitPostProcessEnd] = useEventObservable<void>();
@@ -55,7 +54,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     useObserver(postProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
 
     const viewSize$ = useStateBehavior({ height: 0, width: 0 });
-    const photoSize$ = useStateBehavior({ height: photo.height || 0, width: photo.width || 0 });
+    const photoSize$ = useStateBehavior({ height: photo?.height || 0, width: photo?.width || 0 });
     const panGestureEnabled$ = useStateBehavior(true);
     useObserver(
       viewSize$.pipe(combineLatestWith(photoSize$), map(toTrueIfPhotoSizeIsGreaterThanViewSize)),
@@ -68,7 +67,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     useObserver(
       layoutChange$.pipe(
         map(event => event.nativeEvent.layout),
-        combineLatestWith(of(photo), photoScale$),
+        combineLatestWith(photo$, photoScale$),
         map(toImageSize),
       ),
       photoSize$,
@@ -81,7 +80,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
       useEventObservable<HandlerStateChangeEvent<PanGestureHandlerEventPayload>>();
     useSubscriber(
       panGestureState$.pipe(
-        filter(event => event.nativeEvent.oldState === State.ACTIVE),
+        filter(byActiveGestureStates),
         map(event => event.nativeEvent),
         withLatestFrom(viewSize$, photoSize$),
       ),
@@ -104,7 +103,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
       useEventObservable<HandlerStateChangeEvent<TapGestureHandlerEventPayload>>();
     useObserver(
       tapGestureState$.pipe(
-        filter(event => event.nativeEvent.oldState === State.ACTIVE),
+        filter(byActiveGestureStates),
         withLatestFrom(photoScale$),
         map(([, photoScale]) => (photoScale === 'FitToScreen' ? 1 : 'FitToScreen')),
         tap(photoScale => {
@@ -139,15 +138,17 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
               simultaneousHandlers={tapGestureHandlerRef}
             >
               <Animated.View style={[style$.value, { transform: [{ translateX }, { translateY }] }]}>
-                <OCVImage
-                  effects={['grayscale']}
-                  onLoadStart={emitLoadStart}
-                  onPostProcessEnd={emitPostProcessEnd}
-                  resizeMode="contain"
-                  showOriginalImage
-                  source={{ uri: photo.uri, height: photo.height, width: photo.width }}
-                  style={photoSize$.value}
-                />
+                {photo && (
+                  <OCVImage
+                    effects={['grayscale']}
+                    onLoadStart={emitLoadStart}
+                    onPostProcessEnd={emitPostProcessEnd}
+                    resizeMode="contain"
+                    showOriginalImage
+                    source={photo}
+                    style={photoSize$.value}
+                  />
+                )}
               </Animated.View>
             </PanGestureHandler>
           </Animated.View>
@@ -218,6 +219,10 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
 
 export default React.memo(PhotoEditor);
 
+function byActiveGestureStates<T>(event: HandlerStateChangeEvent<T>) {
+  return event.nativeEvent.oldState === State.ACTIVE;
+}
+
 function toViewSize(layoutEvent: LayoutChangeEvent) {
   return {
     height: layoutEvent.nativeEvent.layout.height,
@@ -225,15 +230,9 @@ function toViewSize(layoutEvent: LayoutChangeEvent) {
   };
 }
 
-function toImageSize(args: [LayoutRectangle, Photo, PhotoScale | undefined]) {
-  const [{ height: viewHeight, width: viewWidth }, { height = 0, width = 0 }, scale = 1] = args;
-  logger.debug(
-    'toImageSize',
-    `view size = ${viewWidth}x${viewHeight}`,
-    `photo size = ${width}x${height}`,
-    `scale = ${scale}`,
-  );
-
+function toImageSize(args: [LayoutRectangle, Photo | null | undefined, PhotoScale | undefined]) {
+  const [{ height: viewHeight, width: viewWidth }, photo, scale = 1] = args;
+  const { height = 0, width = 0 } = photo || {};
   switch (scale) {
     case 'FitToScreen':
       return { height: viewHeight, width: viewWidth };
