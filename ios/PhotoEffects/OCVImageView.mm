@@ -11,8 +11,25 @@
 #import <React/RCTImageView.h>
 #import <React/UIView+React.h>
 
-@interface RCTImageView ()
+@interface RCTImageView (React)
 - (void)updateWithImage:(UIImage *)image;
+@end
+
+@interface UIImage (Normalization)
+- (UIImage *)normalizedImage;
+@end
+
+@implementation UIImage (Normalization)
+- (UIImage *)normalizedImage
+{
+    if (self.imageOrientation == UIImageOrientationUp) return self;
+    
+    UIGraphicsBeginImageContextWithOptions(self.size, NO, self.scale);
+    [self drawInRect:(CGRect){0, 0, self.size}];
+    UIImage *normalizedImage = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+    return normalizedImage;
+}
 @end
 
 @interface OCVImageView ()
@@ -32,13 +49,17 @@
         return;
     }
     
+    if (_showOriginalImage) {
+        [super updateWithImage:image];
+    }
+    
     if (_onPostProcessStart)
     {
         _onPostProcessStart(nil);
     }
     
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0), ^{
-        Mat *mat = [[Mat alloc] initWithUIImage:image
+        Mat *mat = [[Mat alloc] initWithUIImage:[image normalizedImage]
                                      alphaExist:CGColorSpaceGetNumberOfComponents(CGImageGetColorSpace(image.CGImage)) > 3];
         
         for (id effect in self->_effects) {

@@ -7,6 +7,7 @@ export interface OCVImageProps extends ImageProps {
   effects?: Array<OCVImageEffect>;
   onPostProcessEnd?: () => void;
   onPostProcessStart?: () => void;
+  showOriginalImage?: boolean;
 }
 
 const OCVImageView = requireNativeComponent<OCVImageProps>('OCVImageView');

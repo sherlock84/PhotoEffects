@@ -49,10 +49,10 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     const photoScale$ = useStateBehavior(initialScale);
     const showActivityIndicator$ = useStateBehavior(false);
 
-    const [onPostProcessEnd$, emitPostProcessEnd] = useEventObservable<void>();
-    const [onPostProcessStart$, emitPostProcessStart] = useEventObservable<void>();
-    useObserver(onPostProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
-    useObserver(onPostProcessStart$.pipe(mapTo(true)), showActivityIndicator$);
+    const [loadStart$, emitLoadStart] = useEventObservable<void>();
+    const [postProcessEnd$, emitPostProcessEnd] = useEventObservable<void>();
+    useObserver(loadStart$.pipe(mapTo(true)), showActivityIndicator$);
+    useObserver(postProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
 
     const viewSize$ = useStateBehavior({ height: 0, width: 0 });
     const photoSize$ = useStateBehavior({ height: photo.height || 0, width: photo.width || 0 });
@@ -141,9 +141,10 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
               <Animated.View style={[style$.value, { transform: [{ translateX }, { translateY }] }]}>
                 <OCVImage
                   effects={['grayscale']}
+                  onLoadStart={emitLoadStart}
                   onPostProcessEnd={emitPostProcessEnd}
-                  onPostProcessStart={emitPostProcessStart}
                   resizeMode="contain"
+                  showOriginalImage
                   source={{ uri: photo.uri, height: photo.height, width: photo.width }}
                   style={photoSize$.value}
                 />
