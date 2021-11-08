@@ -14,7 +14,8 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		28A0C551272FFC88005B6915 /* opencv2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28A0C550272FFC87005B6915 /* opencv2.framework */; };
 		28A0C552272FFC88005B6915 /* opencv2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28A0C550272FFC87005B6915 /* opencv2.framework */; };
-		28A0C55D27301AE8005B6915 /* RNTOpenCV.mm in Sources */ = {isa = PBXBuildFile; fileRef = 28A0C55C27301AE8005B6915 /* RNTOpenCV.mm */; };
+		28DF3B4E2738D46800FCA61E /* OCVImageViewManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 28DF3B4D2738D46800FCA61E /* OCVImageViewManager.m */; };
+		28DF3B512738D50700FCA61E /* OCVImageView.mm in Sources */ = {isa = PBXBuildFile; fileRef = 28DF3B502738D50700FCA61E /* OCVImageView.mm */; };
 		28FCEC732727B2F5003660F3 /* RNTLaunchScreen.m in Sources */ = {isa = PBXBuildFile; fileRef = 28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		A38C7B0BCE281B022AAADD3C /* libPods-PhotoEffects.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D439B048F5BF831CB82A4906 /* libPods-PhotoEffects.a */; };
@@ -43,8 +44,10 @@
 		1EDACA6FF2D66001A93CB8EB /* libPods-PhotoEffects-PhotoEffectsTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PhotoEffects-PhotoEffectsTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		28A0C550272FFC87005B6915 /* opencv2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = opencv2.framework; sourceTree = "<group>"; };
 		28A0C553272FFD49005B6915 /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Local.xcconfig; path = PhotoEffects/Local.xcconfig; sourceTree = "<group>"; };
-		28A0C55B27301AC7005B6915 /* RNTOpenCV.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = RNTOpenCV.h; path = PhotoEffects/RNTOpenCV.h; sourceTree = "<group>"; };
-		28A0C55C27301AE8005B6915 /* RNTOpenCV.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = RNTOpenCV.mm; path = PhotoEffects/RNTOpenCV.mm; sourceTree = "<group>"; };
+		28DF3B4C2738D44500FCA61E /* OCVImageViewManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OCVImageViewManager.h; path = PhotoEffects/OCVImageViewManager.h; sourceTree = "<group>"; };
+		28DF3B4D2738D46800FCA61E /* OCVImageViewManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OCVImageViewManager.m; path = PhotoEffects/OCVImageViewManager.m; sourceTree = "<group>"; };
+		28DF3B4F2738D4CF00FCA61E /* OCVImageView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OCVImageView.h; path = PhotoEffects/OCVImageView.h; sourceTree = "<group>"; };
+		28DF3B502738D50700FCA61E /* OCVImageView.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = OCVImageView.mm; path = PhotoEffects/OCVImageView.mm; sourceTree = "<group>"; };
 		28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = RNTLaunchScreen.m; path = PhotoEffects/RNTLaunchScreen.m; sourceTree = "<group>"; };
 		28FCEC722727B2F5003660F3 /* RNTLaunchScreen.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = RNTLaunchScreen.h; path = PhotoEffects/RNTLaunchScreen.h; sourceTree = "<group>"; };
 		28FCEC782727CBDA003660F3 /* Ionicons.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = Ionicons.ttf; path = "../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf"; sourceTree = "<group>"; };
@@ -99,10 +102,12 @@
 		13B07FAE1A68108700A75B9A /* PhotoEffects */ = {
 			isa = PBXGroup;
 			children = (
+				28DF3B4F2738D4CF00FCA61E /* OCVImageView.h */,
+				28DF3B502738D50700FCA61E /* OCVImageView.mm */,
+				28DF3B4C2738D44500FCA61E /* OCVImageViewManager.h */,
+				28DF3B4D2738D46800FCA61E /* OCVImageViewManager.m */,
 				28FCEC722727B2F5003660F3 /* RNTLaunchScreen.h */,
 				28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */,
-				28A0C55B27301AC7005B6915 /* RNTOpenCV.h */,
-				28A0C55C27301AE8005B6915 /* RNTOpenCV.mm */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.m */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -440,8 +445,9 @@
 			files = (
 				28FCEC732727B2F5003660F3 /* RNTLaunchScreen.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
-				28A0C55D27301AE8005B6915 /* RNTOpenCV.mm in Sources */,
+				28DF3B4E2738D46800FCA61E /* OCVImageViewManager.m in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
+				28DF3B512738D50700FCA61E /* OCVImageView.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

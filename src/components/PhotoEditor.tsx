@@ -26,7 +26,7 @@ import {
   useSubscriber,
   useTailwind,
 } from '../hooks';
-import OCVImage from './OCVImage';
+import OCVImage from '../native/OCVImage';
 
 export type PhotoScale = 'FitToScreen' | number;
 
@@ -47,7 +47,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
 
     const tw = useTailwind();
     const photoScale$ = useStateBehavior(initialScale);
-    const showActivityIndicator$ = useStateBehavior(true);
+    const showActivityIndicator$ = useStateBehavior(false);
 
     const [onPostProcessEnd$, emitPostProcessEnd] = useEventObservable<void>();
     const [onPostProcessStart$, emitPostProcessStart] = useEventObservable<void>();
@@ -140,6 +140,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
             >
               <Animated.View style={[style$.value, { transform: [{ translateX }, { translateY }] }]}>
                 <OCVImage
+                  effects={['grayscale']}
                   onPostProcessEnd={emitPostProcessEnd}
                   onPostProcessStart={emitPostProcessStart}
                   resizeMode="contain"

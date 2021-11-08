@@ -1,0 +1,85 @@
+#import <opencv2/opencv.hpp>
+#import <opencv2/Core.h>
+#import <opencv2/Imgcodecs.h>
+#import <opencv2/Imgproc.h>
+#import <opencv2/Mat.h>
+#import <opencv2/Mat+Converters.h>
+
+#import "OCVImageView.h"
+#import <CoreGraphics/CoreGraphics.h>
+#import <React/RCTBridge.h>
+#import <React/RCTImageView.h>
+#import <React/UIView+React.h>
+
+@interface RCTImageView ()
+- (void)updateWithImage:(UIImage *)image;
+@end
+
+@interface OCVImageView ()
+
+@property (nonatomic, copy) RCTDirectEventBlock onPostProcessEnd;
+@property (nonatomic, copy) RCTDirectEventBlock onPostProcessStart;
+
+@end
+
+@implementation OCVImageView
+
+- (void)updateWithImage:(UIImage *)image
+{
+    if (!_effects)
+    {
+        [super updateWithImage:image];
+        return;
+    }
+    
+    if (_onPostProcessStart)
+    {
+        _onPostProcessStart(nil);
+    }
+    
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0), ^{
+        Mat *mat = [[Mat alloc] initWithUIImage:image
+                                     alphaExist:CGColorSpaceGetNumberOfComponents(CGImageGetColorSpace(image.CGImage)) > 3];
+        
+        for (id effect in self->_effects) {
+            if ([effect isKindOfClass:[NSString class]])
+            {
+                NSString *effectName = [(NSString *)effect stringByAppendingString:@":"];
+                SEL selector = NSSelectorFromString(effectName);
+                IMP method = [self methodForSelector:selector];
+                Mat * (*applyEffects)(id, SEL, Mat *) = (Mat * (*) (id, SEL, Mat *))method;
+                mat = applyEffects(self, selector, mat);
+            }
+            else
+            {
+                NSDictionary *effectInfo = (NSDictionary *)effect;
+                NSString *effectName = [[effectInfo valueForKey:@"name"] stringByAppendingString:@":withOptions:"];
+                NSDictionary *options = [effectInfo valueForKey:@"options"];
+                SEL selector = NSSelectorFromString(effectName);
+                IMP method = [self methodForSelector:selector];
+                Mat * (*applyEffects)(id, SEL, Mat *, NSDictionary *) = (Mat * (*) (id, SEL, Mat *, NSDictionary *))method;
+                mat = applyEffects(self, selector, mat, options);
+            }
+        }
+        
+        UIImage *result = [mat toUIImage];
+        
+        RCTExecuteOnMainQueue(^{
+            [super updateWithImage:result];
+            
+            if (self->_onPostProcessEnd)
+            {
+                self->_onPostProcessEnd(nil);
+            }
+        });
+    });
+}
+
+- (Mat *)grayscale:(Mat *)mat
+{
+    Mat *result = [[Mat alloc] initWithSize:mat.size type:CV_8UC1];
+    [Imgproc cvtColor:mat dst:result code:COLOR_BGR2GRAY];
+    return result;
+}
+
+@end
