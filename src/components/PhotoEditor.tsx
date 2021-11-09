@@ -91,16 +91,6 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     ),
     scale$,
   );
-  // useObserver(
-  //   pinchGestureState$.pipe(
-  //     filter(byActiveGestureStates),
-  //     map(event => ({
-  //       x: event.nativeEvent.focalX + translate$.value.x,
-  //       y: event.nativeEvent.focalY + translate$.value.y,
-  //     })),
-  //   ),
-  //   translate$,
-  // );
 
   const tw = useTailwind();
   const showActivityIndicator$ = useStateBehavior(true);
@@ -130,15 +120,19 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
       { position: 'absolute' as const, left: 0, top: 0, height: photoHeight, width: photoWidth },
       {
         transform: [
-          { translateX: pinchFocalValueXY.current.x },
-          { translateY: pinchFocalValueXY.current.y },
-          { translateX: Animated.divide(Animated.multiply(photoWidth, Animated.add(scaleValue.current, -1)), 2) },
-          { translateY: Animated.divide(Animated.multiply(photoHeight, Animated.add(scaleValue.current, -1)), 2) },
-          { scale: scaleValue.current },
-          { translateX: -viewSize$.value.width / 2 },
-          { translateY: -viewSize$.value.height / 2 },
+          { translateX: Animated.multiply(-1, translateValueXY.current.x) },
+          { translateY: Animated.multiply(-1, translateValueXY.current.y) },
+          { translateX: -photoWidth / 2 },
+          { translateY: -photoHeight / 2 },
           { translateX: Animated.multiply(-1, pinchFocalValueXY.current.x) },
           { translateY: Animated.multiply(-1, pinchFocalValueXY.current.y) },
+          { scale: scaleValue.current },
+          { translateX: Animated.divide(pinchFocalValueXY.current.x, scaleValue.current) },
+          { translateY: Animated.divide(pinchFocalValueXY.current.y, scaleValue.current) },
+          { translateX: Animated.divide(viewSize$.value.width / 2, scaleValue.current) },
+          { translateY: Animated.divide(viewSize$.value.height / 2, scaleValue.current) },
+          { translateX: Animated.divide(translateValueXY.current.x, scaleValue.current) },
+          { translateY: Animated.divide(translateValueXY.current.y, scaleValue.current) },
           { translateX: translateValueXY.current.x },
           { translateY: translateValueXY.current.y },
         ],
@@ -148,55 +142,53 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
   );
 
   return (
-    <View onLayout={emitLayoutChange} ref={forwardedRef} {...props}>
-      <TapGestureHandler
-        minPointers={1}
-        numberOfTaps={2}
-        onHandlerStateChange={emitTapGestureState}
-        ref={tapGestureHandlerRef}
-      >
-        <Animated.View>
-          <PinchGestureHandler
-            onGestureEvent={onPinchGestureEvent}
-            onHandlerStateChange={emitPinchGestureState}
-            ref={pinchGestureHandlerRef}
-          >
-            <Animated.View>
-              <PanGestureHandler
-                maxPointers={1}
-                onGestureEvent={onPanGestureEvent}
-                onHandlerStateChange={emitPanGestureState}
-                ref={panGestureHandlerRef}
-                simultaneousHandlers={[pinchGestureHandlerRef, tapGestureHandlerRef]}
-              >
-                <Animated.View style={style}>
-                  {photo && (
-                    <OCVImage
-                      effects={['grayscale']}
-                      onLoadStart={emitLoadStart}
-                      onPostProcessEnd={emitPostProcessEnd}
-                      resizeMode="contain"
-                      showOriginalImage
-                      source={photo}
-                      style={tw`flex-1`}
-                    />
-                  )}
-                </Animated.View>
-              </PanGestureHandler>
-            </Animated.View>
-          </PinchGestureHandler>
-        </Animated.View>
-      </TapGestureHandler>
-      {showActivityIndicator$.value && (
-        <View style={tw`absolute inset-0 items-center justify-center`}>
-          <ActivityIndicator
-            color={tw.prefixMatch('dark') ? 'black' : 'white'}
-            size="large"
-            style={tw`rounded-lg p-2 dark:bg-white/25 bg-black/25`}
-          />
-        </View>
-      )}
-    </View>
+    <TapGestureHandler
+      minPointers={1}
+      numberOfTaps={2}
+      onHandlerStateChange={emitTapGestureState}
+      ref={tapGestureHandlerRef}
+    >
+      <Animated.View onLayout={emitLayoutChange} ref={forwardedRef} {...props}>
+        <PinchGestureHandler
+          onGestureEvent={onPinchGestureEvent}
+          onHandlerStateChange={emitPinchGestureState}
+          ref={pinchGestureHandlerRef}
+        >
+          <Animated.View>
+            <PanGestureHandler
+              maxPointers={1}
+              onGestureEvent={onPanGestureEvent}
+              onHandlerStateChange={emitPanGestureState}
+              ref={panGestureHandlerRef}
+              simultaneousHandlers={[pinchGestureHandlerRef, tapGestureHandlerRef]}
+            >
+              <Animated.View style={style}>
+                {photo && (
+                  <OCVImage
+                    effects={['grayscale']}
+                    onLoadStart={emitLoadStart}
+                    onPostProcessEnd={emitPostProcessEnd}
+                    resizeMode="contain"
+                    showOriginalImage
+                    source={photo}
+                    style={tw`flex-1`}
+                  />
+                )}
+              </Animated.View>
+            </PanGestureHandler>
+          </Animated.View>
+        </PinchGestureHandler>
+        {showActivityIndicator$.value && (
+          <View style={tw`absolute inset-0 items-center justify-center`}>
+            <ActivityIndicator
+              color={tw.prefixMatch('dark') ? 'black' : 'white'}
+              size="large"
+              style={tw`rounded-lg p-2 dark:bg-white/25 bg-black/25`}
+            />
+          </View>
+        )}
+      </Animated.View>
+    </TapGestureHandler>
   );
 });
 
