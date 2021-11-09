@@ -7,7 +7,6 @@ import PhotoEditor from '../../../components/PhotoEditor';
 import {
   getLogger,
   useMountedObservable,
-  useObserver,
   useShowAlertErrorCatcher,
   useStateBehavior,
   useSubscriber,
@@ -24,13 +23,13 @@ function PhotoEditorScreenBy(photoPromiseFactory: () => Promise<Photo[] | undefi
     const { t } = useTranslation();
     const navigation$ = useValueObservable(useNavigation<HomeNavigations>());
     const mounted$ = useMountedObservable();
-    const photo$ = useStateBehavior<Photo | null>();
+    const photo$ = useStateBehavior<Photo | null>(null);
     const showAlert = useShowAlertErrorCatcher(
       useNavigateToPhotoListIfNoPhotoSelectedAction(navigation$),
       useErrorCodeWithTranslation(t),
       useErrorMessageWithTranslation(t),
     );
-    useObserver(
+    useSubscriber(
       mounted$.pipe(
         switchMapTo(defer(photoPromiseFactory).pipe(catchError(showAlert))),
         tap(debugSelectedPhotos),

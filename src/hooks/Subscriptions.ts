@@ -1,31 +1,20 @@
 import React from 'react';
-import { Observable, PartialObserver, share, Subscription } from 'rxjs';
+import type { Observable, Observer } from 'rxjs';
+import { share, Subscription } from 'rxjs';
 
-export function useObserver<T>(observable: Observable<T>, ...observers: PartialObserver<T>[]) {
-  const observableRef = React.useRef(observable.pipe(share()));
-
-  React.useLayoutEffect(() => {
-    const subscription = new Subscription();
-    observers
-      .filter(observer => !!observer)
-      .forEach(observer => subscription.add(observableRef.current.subscribe(observer)));
-    return () => subscription.unsubscribe();
-  }, [observers]);
-
-  React.useEffect(() => {
-    const subscription = observableRef.current.subscribe();
-    return () => subscription.unsubscribe();
-  }, []);
-}
-
-export function useSubscriber<T>(observable: Observable<T>, ...subscribers: ((value: T) => void)[]) {
+export function useSubscriber<T>(observable: Observable<T>, ...subscribers: ((value: T) => void)[]): void;
+export function useSubscriber<T>(observable: Observable<T>, ...subscribers: Partial<Observer<T>>[]): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  ...subscribers: (((value: T) => void) | Partial<Observer<T>>)[]
+) {
   const observableRef = React.useRef(observable.pipe(share()));
 
   React.useLayoutEffect(() => {
     const subscription = new Subscription();
     subscribers
       .filter(subscriber => !!subscriber)
-      .forEach(subscriber => subscription.add(observableRef.current.subscribe(subscriber)));
+      .forEach(subscriber => subscription.add(observableRef.current.subscribe(subscriber as any)));
     return () => subscription.unsubscribe();
   }, [subscribers]);
 

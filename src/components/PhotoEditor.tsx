@@ -16,7 +16,6 @@ import {
   useAnimatedEvent,
   useBehaviorSubject,
   useEventObservable,
-  useObserver,
   useStateBehavior,
   useSubscriber,
   useTailwind,
@@ -44,9 +43,8 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     [{ nativeEvent: { translationX: translateValueXY.current.x, translationY: translateValueXY.current.y } }],
     { useNativeDriver: true },
   );
-  const [panGestureState$, emitPanGestureState] =
-    useEventObservable<HandlerStateChangeEvent<PanGestureHandlerEventPayload>>();
-  useObserver(
+  const [panGestureState$, emitPanGestureState] = useEventObservable<PanGestureEvent>();
+  useSubscriber(
     panGestureState$.pipe(
       filter(byActiveGestureStates),
       map(event => ({
@@ -73,9 +71,8 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     [{ nativeEvent: { scale: pinchScaleValue.current } }],
     { useNativeDriver: true },
   );
-  const [pinchGestureState$, emitPinchGestureState] =
-    useEventObservable<HandlerStateChangeEvent<PinchGestureHandlerEventPayload>>();
-  useObserver(
+  const [pinchGestureState$, emitPinchGestureState] = useEventObservable<PinchGestureEvent>();
+  useSubscriber(
     pinchGestureState$.pipe(
       filter(byActiveGestureStates),
       map(event => event.nativeEvent.scale * scale$.value),
@@ -88,17 +85,16 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
 
   const [loadStart$, emitLoadStart] = useEventObservable<void>();
   const [postProcessEnd$, emitPostProcessEnd] = useEventObservable<void>();
-  useObserver(loadStart$.pipe(mapTo(true)), showActivityIndicator$);
-  useObserver(postProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
+  useSubscriber(loadStart$.pipe(mapTo(true)), showActivityIndicator$);
+  useSubscriber(postProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
 
   const viewSize$ = useBehaviorSubject({ height: 0, width: 0 });
   const [layoutChange$, emitLayoutChange] = useEventObservable(
     React.useCallback<Required<ViewProps>['onLayout']>(event => onLayout?.(event), [onLayout]),
   );
-  useObserver(layoutChange$.pipe(map(toViewSize)), viewSize$);
+  useSubscriber(layoutChange$.pipe(map(toViewSize)), viewSize$);
 
-  const [tapGestureState$, emitTapGestureState] =
-    useEventObservable<HandlerStateChangeEvent<TapGestureHandlerEventPayload>>();
+  const [tapGestureState$, emitTapGestureState] = useEventObservable<TapGestureEvent>();
   useSubscriber(
     tapGestureState$.pipe(filter(byActiveGestureStates)),
     React.useCallback(() => {
@@ -194,3 +190,7 @@ function toViewSize(layoutEvent: LayoutChangeEvent) {
     width: layoutEvent.nativeEvent.layout.width,
   };
 }
+
+type PanGestureEvent = HandlerStateChangeEvent<PanGestureHandlerEventPayload>;
+type PinchGestureEvent = HandlerStateChangeEvent<PinchGestureHandlerEventPayload>;
+type TapGestureEvent = HandlerStateChangeEvent<TapGestureHandlerEventPayload>;
