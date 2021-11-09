@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActivityIndicator, Animated, LayoutChangeEvent, View, ViewProps } from 'react-native';
+import { ActivityIndicator, Animated, LayoutChangeEvent, TransformsStyle, View, ViewProps } from 'react-native';
 import {
   GestureEvent,
   HandlerStateChangeEvent,
@@ -23,6 +23,7 @@ import {
 import OCVImage from '../native/OCVImage';
 
 export type PhotoScale = 'FitToScreen' | number;
+const { divide: div, multiply: mul, Value, ValueXY } = Animated;
 
 export interface PhotoEditorProps extends ViewProps {
   photo?: Photo | null;
@@ -31,16 +32,16 @@ export interface PhotoEditorProps extends ViewProps {
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo, ...props }, forwardedRef) => {
   /**** Pan gesture handling ****/
   const translate$ = useBehaviorSubject({ x: 0, y: 0 });
-  const translateValueXY = React.useRef(new Animated.ValueXY({ x: 0, y: 0 }));
+  const translateXY = React.useRef(new ValueXY({ x: 0, y: 0 }));
   useSubscriber(
     translate$,
     React.useCallback(translate => {
-      translateValueXY.current.setOffset(translate);
-      translateValueXY.current.setValue({ x: 0, y: 0 });
+      translateXY.current.setOffset(translate);
+      translateXY.current.setValue({ x: 0, y: 0 });
     }, []),
   );
   const onPanGestureEvent = useAnimatedEvent<GestureEvent<PanGestureHandlerEventPayload>>(
-    [{ nativeEvent: { translationX: translateValueXY.current.x, translationY: translateValueXY.current.y } }],
+    [{ nativeEvent: { translationX: translateXY.current.x, translationY: translateXY.current.y } }],
     { useNativeDriver: true },
   );
   const [panGestureState$, emitPanGestureState] = useEventObservable<PanGestureEvent>();
@@ -57,18 +58,18 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
 
   /**** Pinch gesture handling ****/
   const scale$ = useBehaviorSubject(1);
-  const baseScaleValue = React.useRef(new Animated.Value(1));
-  const pinchScaleValue = React.useRef(new Animated.Value(1));
+  const baseScale = React.useRef(new Value(1));
+  const pinchScale = React.useRef(new Value(1));
   useSubscriber(
     scale$,
     React.useCallback(value => {
-      baseScaleValue.current.setValue(value);
-      pinchScaleValue.current.setValue(1);
+      baseScale.current.setValue(value);
+      pinchScale.current.setValue(1);
     }, []),
   );
-  const scaleValue = React.useRef(Animated.multiply(baseScaleValue.current, pinchScaleValue.current));
+  const scaleValue = React.useRef(mul(baseScale.current, pinchScale.current));
   const onPinchGestureEvent = useAnimatedEvent<GestureEvent<PinchGestureHandlerEventPayload>>(
-    [{ nativeEvent: { scale: pinchScaleValue.current } }],
+    [{ nativeEvent: { scale: pinchScale.current } }],
     { useNativeDriver: true },
   );
   const [pinchGestureState$, emitPinchGestureState] = useEventObservable<PinchGestureEvent>();
@@ -89,8 +90,8 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
   useSubscriber(postProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
 
   const viewSize$ = useBehaviorSubject({ height: 0, width: 0 });
-  const [layoutChange$, emitLayoutChange] = useEventObservable(
-    React.useCallback<Required<ViewProps>['onLayout']>(event => onLayout?.(event), [onLayout]),
+  const [layoutChange$, emitLayoutChange] = useEventObservable<LayoutChangeEvent>(
+    React.useCallback(event => onLayout?.(event), [onLayout]),
   );
   useSubscriber(layoutChange$.pipe(map(toViewSize)), viewSize$);
 
@@ -109,23 +110,20 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
 
   const photoHeight = React.useMemo(() => photo?.height || 0, [photo]);
   const photoWidth = React.useMemo(() => photo?.width || 0, [photo]);
-  const style = React.useMemo(
-    () => [
-      { position: 'absolute' as const, left: 0, top: 0, height: photoHeight, width: photoWidth },
-      {
-        transform: [
-          { translateX: -photoWidth / 2 },
-          { translateY: -photoHeight / 2 },
-          { scale: scaleValue.current },
-          { translateX: Animated.divide(viewSize$.value.width / 2, scaleValue.current) },
-          { translateY: Animated.divide(viewSize$.value.height / 2, scaleValue.current) },
-          { translateX: translateValueXY.current.x },
-          { translateY: translateValueXY.current.y },
-        ],
-      },
-    ],
-    [photoHeight, photoWidth, viewSize$.value],
-  );
+  const style = [
+    { position: 'absolute' as const, left: 0, top: 0, height: photoHeight, width: photoWidth },
+    {
+      transform: computeTransform(
+        photoWidth,
+        photoHeight,
+        viewSize$.value.width,
+        viewSize$.value.height,
+        scaleValue.current,
+        translateXY.current.x,
+        translateXY.current.y,
+      ),
+    },
+  ];
 
   return (
     <TapGestureHandler
@@ -182,6 +180,26 @@ export default React.memo(PhotoEditor);
 
 function byActiveGestureStates<T>(event: HandlerStateChangeEvent<T>) {
   return event.nativeEvent.oldState === State.ACTIVE;
+}
+
+function computeTransform(
+  photoWidth: number,
+  photoHeight: number,
+  viewWidth: number,
+  viewHeight: number,
+  scale: Animated.Value | Animated.AnimatedInterpolation,
+  translateX: Animated.Value | Animated.AnimatedInterpolation,
+  translateY: Animated.Value | Animated.AnimatedInterpolation,
+): Animated.WithAnimatedValue<TransformsStyle['transform']> {
+  return [
+    { translateX: -photoWidth / 2 },
+    { translateY: -photoHeight / 2 },
+    { scale },
+    { translateX: div(viewWidth / 2, scale) },
+    { translateY: div(viewHeight / 2, scale) },
+    { translateX },
+    { translateY },
+  ];
 }
 
 function toViewSize(layoutEvent: LayoutChangeEvent) {
