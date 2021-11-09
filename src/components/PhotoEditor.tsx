@@ -66,21 +66,11 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     React.useCallback(value => {
       baseScaleValue.current.setValue(value);
       pinchScaleValue.current.setValue(1);
-      pinchFocalValueXY.current.setValue({ x: 0, y: 0 });
     }, []),
   );
   const scaleValue = React.useRef(Animated.multiply(baseScaleValue.current, pinchScaleValue.current));
-  const pinchFocalValueXY = React.useRef(new Animated.ValueXY({ x: 0, y: 0 }));
   const onPinchGestureEvent = useAnimatedEvent<GestureEvent<PinchGestureHandlerEventPayload>>(
-    [
-      {
-        nativeEvent: {
-          scale: pinchScaleValue.current,
-          focalX: pinchFocalValueXY.current.x,
-          focalY: pinchFocalValueXY.current.y,
-        },
-      },
-    ],
+    [{ nativeEvent: { scale: pinchScaleValue.current } }],
     { useNativeDriver: true },
   );
   const [pinchGestureState$, emitPinchGestureState] =
