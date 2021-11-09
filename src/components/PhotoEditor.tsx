@@ -66,6 +66,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     React.useCallback(value => {
       baseScaleValue.current.setValue(value);
       pinchScaleValue.current.setValue(1);
+      pinchFocalValueXY.current.setValue({ x: 0, y: 0 });
     }, []),
   );
   const scaleValue = React.useRef(Animated.multiply(baseScaleValue.current, pinchScaleValue.current));
@@ -108,6 +109,13 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
 
   const [tapGestureState$, emitTapGestureState] =
     useEventObservable<HandlerStateChangeEvent<TapGestureHandlerEventPayload>>();
+  useSubscriber(
+    tapGestureState$.pipe(filter(byActiveGestureStates)),
+    React.useCallback(() => {
+      translate$.next({ x: 0, y: 0 });
+      scale$.next(1);
+    }, [scale$, translate$]),
+  );
 
   const tapGestureHandlerRef = React.useRef();
   const panGestureHandlerRef = React.useRef();
@@ -124,11 +132,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
           { translateY: Animated.multiply(-1, translateValueXY.current.y) },
           { translateX: -photoWidth / 2 },
           { translateY: -photoHeight / 2 },
-          { translateX: Animated.multiply(-1, pinchFocalValueXY.current.x) },
-          { translateY: Animated.multiply(-1, pinchFocalValueXY.current.y) },
           { scale: scaleValue.current },
-          { translateX: Animated.divide(pinchFocalValueXY.current.x, scaleValue.current) },
-          { translateY: Animated.divide(pinchFocalValueXY.current.y, scaleValue.current) },
           { translateX: Animated.divide(viewSize$.value.width / 2, scaleValue.current) },
           { translateY: Animated.divide(viewSize$.value.height / 2, scaleValue.current) },
           { translateX: Animated.divide(translateValueXY.current.x, scaleValue.current) },
@@ -160,7 +164,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
               onGestureEvent={onPanGestureEvent}
               onHandlerStateChange={emitPanGestureState}
               ref={panGestureHandlerRef}
-              simultaneousHandlers={[pinchGestureHandlerRef, tapGestureHandlerRef]}
+              simultaneousHandlers={pinchGestureHandlerRef}
             >
               <Animated.View style={style}>
                 {photo && (
