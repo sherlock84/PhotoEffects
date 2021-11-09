@@ -22,6 +22,11 @@ export function useUnmountedObservable() {
   return observable;
 }
 
+export function useBehaviorSubject<Value>(value: Value) {
+  const behaviorSubjectRef = React.useRef(new BehaviorSubject(value));
+  return behaviorSubjectRef.current;
+}
+
 export function useEventObservable<EventArgs>(...eventHandlers: ((event: EventArgs) => any)[]) {
   const subjectRef = React.useRef(new Subject<EventArgs>());
   const emitEvent = React.useCallback((event: EventArgs) => subjectRef.current.next(event), []);
