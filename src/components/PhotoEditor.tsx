@@ -70,19 +70,19 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
 
   /// Pinch gesture handling ///
   const scale$ = useBehaviorSubject(1);
-  const baseScale = React.useRef(new Value(1));
-  const pinchScale = React.useRef(new Value(1));
+  const scaleBase = React.useRef(new Value(1));
+  const scalePinch = React.useRef(new Value(1));
+  const scale = React.useRef(mul(scaleBase.current, scalePinch.current));
   const focalXY = React.useRef(new ValueXY());
   useSubscriber(
     scale$,
     React.useCallback(value => {
-      baseScale.current.setValue(value);
-      pinchScale.current.setValue(1);
+      scaleBase.current.setValue(value);
+      scalePinch.current.setValue(1);
     }, []),
   );
-  const scaleValue = React.useRef(mul(baseScale.current, pinchScale.current));
   const onPinchGestureEvent = useAnimatedEvent<GestureEvent<PinchGestureHandlerEventPayload>>(
-    [{ nativeEvent: { focalX: focalXY.current.x, focalY: focalXY.current.y, scale: pinchScale.current } }],
+    [{ nativeEvent: { focalX: focalXY.current.x, focalY: focalXY.current.y, scale: scalePinch.current } }],
     { useNativeDriver: true },
   );
   const [pinchGestureState$, emitPinchGestureState] = useEventObservable<PinchGestureEvent>();
@@ -137,7 +137,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
         viewSize$.value.height,
         focalXY.current.x,
         focalXY.current.y,
-        scaleValue.current,
+        scale.current,
         translateXY.current.x,
         translateXY.current.y,
       ),
