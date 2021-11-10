@@ -207,11 +207,11 @@ function computeTransform(
   photoHeight: number,
   viewWidth: number,
   viewHeight: number,
-  focalX: Animated.Value | Animated.AnimatedInterpolation,
-  focalY: Animated.Value | Animated.AnimatedInterpolation,
-  scale: Animated.Value | Animated.AnimatedInterpolation,
-  translateX: Animated.Value | Animated.AnimatedInterpolation,
-  translateY: Animated.Value | Animated.AnimatedInterpolation,
+  focalX: number | Animated.Value | Animated.AnimatedInterpolation,
+  focalY: number | Animated.Value | Animated.AnimatedInterpolation,
+  scale: number | Animated.Value | Animated.AnimatedInterpolation,
+  translateX: number | Animated.Value | Animated.AnimatedInterpolation,
+  translateY: number | Animated.Value | Animated.AnimatedInterpolation,
 ): Animated.WithAnimatedValue<TransformsStyle['transform']> {
   const halfVW = viewWidth / 2;
   const halfVH = viewHeight / 2;
