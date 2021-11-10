@@ -2,6 +2,8 @@ import React from 'react';
 import type { Observable, Observer } from 'rxjs';
 import { share, Subscription } from 'rxjs';
 
+export function useSubscriber<T>(observable: Observable<T>, subscriber: (value: T) => void): void;
+export function useSubscriber<T>(observable: Observable<T>, subscriber: Partial<Observer<T>>): void;
 export function useSubscriber<T>(observable: Observable<T>, ...subscribers: ((value: T) => void)[]): void;
 export function useSubscriber<T>(observable: Observable<T>, ...subscribers: Partial<Observer<T>>[]): void;
 export function useSubscriber<T>(
