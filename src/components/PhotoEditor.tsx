@@ -30,7 +30,7 @@ export interface PhotoEditorProps extends ViewProps {
 }
 
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo, ...props }, forwardedRef) => {
-  const viewSize$ = useBehaviorSubject({ height: 0, width: 0 });
+  const viewSize$ = useStateBehavior({ height: 0, width: 0 });
   const [layoutChange$, emitLayoutChange] = useEventObservable<LayoutChangeEvent>(
     React.useCallback(event => onLayout?.(event), [onLayout]),
   );
@@ -119,10 +119,16 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
   const panGestureHandlerRef = React.useRef();
   const pinchGestureHandlerRef = React.useRef();
 
-  const photoHeight = React.useMemo(() => photo?.height || 0, [photo]);
-  const photoWidth = React.useMemo(() => photo?.width || 0, [photo]);
+  const photoHeight = photo?.height || 0;
+  const photoWidth = photo?.width || 0;
   const style = [
-    { position: 'absolute' as const, left: 0, top: 0, height: photoHeight, width: photoWidth },
+    {
+      position: 'absolute' as const,
+      left: (viewSize$.value.width - photoWidth) / 2,
+      top: (viewSize$.value.height - photoHeight) / 2,
+      height: photoHeight,
+      width: photoWidth,
+    },
     {
       transform: computeTransform(
         photoWidth,
@@ -210,15 +216,11 @@ function computeTransform(
   const halfVW = viewWidth / 2;
   const halfVH = viewHeight / 2;
   return [
-    { translateX: -photoWidth / 2 },
-    { translateY: -photoHeight / 2 },
     { translateX: mul(-1, sub(halfVW, focalX)) },
     { translateY: mul(-1, sub(halfVH, focalY)) },
     { scale },
     { translateX: mul(1, sub(halfVW, focalX)) },
     { translateY: mul(1, sub(halfVH, focalY)) },
-    { translateX: div(halfVW, scale) },
-    { translateY: div(halfVH, scale) },
     { translateX },
     { translateY },
   ];
