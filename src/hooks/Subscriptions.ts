@@ -4,8 +4,74 @@ import { share, Subscription } from 'rxjs';
 
 export function useSubscriber<T>(observable: Observable<T>, subscriber: (value: T) => void): void;
 export function useSubscriber<T>(observable: Observable<T>, subscriber: Partial<Observer<T>>): void;
-export function useSubscriber<T>(observable: Observable<T>, ...subscribers: ((value: T) => void)[]): void;
-export function useSubscriber<T>(observable: Observable<T>, ...subscribers: Partial<Observer<T>>[]): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  s1: ((value: T) => void) | Partial<Observer<T>>,
+  s2: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  s1: ((value: T) => void) | Partial<Observer<T>>,
+  s2: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s3: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  s1: ((value: T) => void) | Partial<Observer<T>>,
+  s2: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s3: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s4: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  s1: ((value: T) => void) | Partial<Observer<T>>,
+  s2: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s3: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s4: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s5: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  s1: ((value: T) => void) | Partial<Observer<T>>,
+  s2: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s3: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s4: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s5: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s6: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  s1: ((value: T) => void) | Partial<Observer<T>>,
+  s2: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s3: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s4: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s5: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s6: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s7: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  s1: ((value: T) => void) | Partial<Observer<T>>,
+  s2: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s3: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s4: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s5: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s6: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s7: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s8: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+): void;
+export function useSubscriber<T>(
+  observable: Observable<T>,
+  s1: ((value: T) => void) | Partial<Observer<T>>,
+  s2: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s3: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s4: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s5: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s6: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s7: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s8: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+  s9: typeof s1 | (typeof s1 extends Function ? Partial<Observer<T>> : typeof s1),
+): void;
 export function useSubscriber<T>(
   observable: Observable<T>,
   ...subscribers: (((value: T) => void) | Partial<Observer<T>>)[]
