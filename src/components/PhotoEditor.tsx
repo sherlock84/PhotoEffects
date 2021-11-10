@@ -23,14 +23,14 @@ import {
 import OCVImage from '../native/OCVImage';
 
 export type PhotoScale = 'FitToScreen' | number;
-const { divide: div, multiply: mul, subtract: sub, Value, ValueXY } = Animated;
+const { multiply: mul, subtract: sub, Value, ValueXY } = Animated;
 
 export interface PhotoEditorProps extends ViewProps {
   photo?: Photo | null;
 }
 
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo, ...props }, forwardedRef) => {
-  const viewSize$ = useStateBehavior({ height: 0, width: 0 });
+  const viewSize$ = useBehaviorSubject({ height: 0, width: 0 });
   const [layoutChange$, emitLayoutChange] = useEventObservable<LayoutChangeEvent>(
     React.useCallback(event => onLayout?.(event), [onLayout]),
   );
@@ -72,7 +72,6 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
   const scale$ = useBehaviorSubject(1);
   const scaleBase = React.useRef(new Value(1));
   const scalePinch = React.useRef(new Value(1));
-  const scale = React.useRef(mul(scaleBase.current, scalePinch.current));
   const focalXY = React.useRef(new ValueXY());
   useSubscriber(
     scale$,
@@ -131,13 +130,12 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     },
     {
       transform: computeTransform(
-        photoWidth,
-        photoHeight,
         viewSize$.value.width,
         viewSize$.value.height,
         focalXY.current.x,
         focalXY.current.y,
-        scale.current,
+        scaleBase.current,
+        scalePinch.current,
         translateXY.current.x,
         translateXY.current.y,
       ),
@@ -203,13 +201,12 @@ function byActiveGestureStates<T>(event: HandlerStateChangeEvent<T>) {
 }
 
 function computeTransform(
-  photoWidth: number,
-  photoHeight: number,
   viewWidth: number,
   viewHeight: number,
   focalX: number | Animated.Value | Animated.AnimatedInterpolation,
   focalY: number | Animated.Value | Animated.AnimatedInterpolation,
-  scale: number | Animated.Value | Animated.AnimatedInterpolation,
+  scaleBase: number | Animated.Value | Animated.AnimatedInterpolation,
+  scalePinch: number | Animated.Value | Animated.AnimatedInterpolation,
   translateX: number | Animated.Value | Animated.AnimatedInterpolation,
   translateY: number | Animated.Value | Animated.AnimatedInterpolation,
 ): Animated.WithAnimatedValue<TransformsStyle['transform']> {
@@ -218,9 +215,10 @@ function computeTransform(
   return [
     { translateX: mul(-1, sub(halfVW, focalX)) },
     { translateY: mul(-1, sub(halfVH, focalY)) },
-    { scale },
+    { scale: scalePinch },
     { translateX: mul(1, sub(halfVW, focalX)) },
     { translateY: mul(1, sub(halfVH, focalY)) },
+    { scale: scaleBase },
     { translateX },
     { translateY },
   ];
