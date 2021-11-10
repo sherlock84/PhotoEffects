@@ -11,7 +11,7 @@ import {
   TapGestureHandler,
   TapGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
-import { filter, map, mapTo } from 'rxjs';
+import { filter, map, mapTo, mergeWith } from 'rxjs';
 import {
   useAnimatedEvent,
   useBehaviorSubject,
@@ -23,14 +23,26 @@ import {
 import OCVImage from '../native/OCVImage';
 
 export type PhotoScale = 'FitToScreen' | number;
-const { divide: div, multiply: mul, Value, ValueXY } = Animated;
+const { divide: div, multiply: mul, subtract: sub, Value, ValueXY } = Animated;
 
 export interface PhotoEditorProps extends ViewProps {
   photo?: Photo | null;
 }
 
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo, ...props }, forwardedRef) => {
-  /**** Pan gesture handling ****/
+  const viewSize$ = useBehaviorSubject({ height: 0, width: 0 });
+  const [layoutChange$, emitLayoutChange] = useEventObservable<LayoutChangeEvent>(
+    React.useCallback(event => onLayout?.(event), [onLayout]),
+  );
+  useSubscriber(
+    layoutChange$.pipe(map(toViewSize)),
+    viewSize$,
+    React.useCallback(({ width, height }) => {
+      focalXY.current.setValue({ x: width / 2, y: height / 2 });
+    }, []),
+  );
+
+  /// Pan gesture handling ///
   const translate$ = useBehaviorSubject({ x: 0, y: 0 });
   const translateXY = React.useRef(new ValueXY({ x: 0, y: 0 }));
   useSubscriber(
@@ -56,10 +68,11 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     translate$,
   );
 
-  /**** Pinch gesture handling ****/
+  /// Pinch gesture handling ///
   const scale$ = useBehaviorSubject(1);
   const baseScale = React.useRef(new Value(1));
   const pinchScale = React.useRef(new Value(1));
+  const focalXY = React.useRef(new ValueXY());
   useSubscriber(
     scale$,
     React.useCallback(value => {
@@ -69,7 +82,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
   );
   const scaleValue = React.useRef(mul(baseScale.current, pinchScale.current));
   const onPinchGestureEvent = useAnimatedEvent<GestureEvent<PinchGestureHandlerEventPayload>>(
-    [{ nativeEvent: { scale: pinchScale.current } }],
+    [{ nativeEvent: { focalX: focalXY.current.x, focalY: focalXY.current.y, scale: pinchScale.current } }],
     { useNativeDriver: true },
   );
   const [pinchGestureState$, emitPinchGestureState] = useEventObservable<PinchGestureEvent>();
@@ -81,28 +94,26 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     scale$,
   );
 
-  const tw = useTailwind();
-  const showActivityIndicator$ = useStateBehavior(true);
-
-  const [loadStart$, emitLoadStart] = useEventObservable<void>();
-  const [postProcessEnd$, emitPostProcessEnd] = useEventObservable<void>();
-  useSubscriber(loadStart$.pipe(mapTo(true)), showActivityIndicator$);
-  useSubscriber(postProcessEnd$.pipe(mapTo(false)), showActivityIndicator$);
-
-  const viewSize$ = useBehaviorSubject({ height: 0, width: 0 });
-  const [layoutChange$, emitLayoutChange] = useEventObservable<LayoutChangeEvent>(
-    React.useCallback(event => onLayout?.(event), [onLayout]),
-  );
-  useSubscriber(layoutChange$.pipe(map(toViewSize)), viewSize$);
-
+  /// Tap gesture handling ///
   const [tapGestureState$, emitTapGestureState] = useEventObservable<TapGestureEvent>();
   useSubscriber(
     tapGestureState$.pipe(filter(byActiveGestureStates)),
     React.useCallback(() => {
       translate$.next({ x: 0, y: 0 });
       scale$.next(1);
-    }, [scale$, translate$]),
+      focalXY.current.setValue({ x: viewSize$.value.width / 2, y: viewSize$.value.height / 2 });
+    }, [scale$, translate$, viewSize$]),
   );
+
+  const tw = useTailwind();
+  const showActivityIndicator$ = useStateBehavior(false);
+
+  const [loadStart$, emitLoadStart] = useEventObservable<void>();
+  const [loadEnd$, emitLoadEnd] = useEventObservable<void>();
+  const [postProcessStart$, emitPostProcessStart] = useEventObservable<void>();
+  const [postProcessEnd$, emitPostProcessEnd] = useEventObservable<void>();
+  useSubscriber(loadStart$.pipe(mergeWith(postProcessStart$), mapTo(true)), showActivityIndicator$);
+  useSubscriber(loadEnd$.pipe(mergeWith(postProcessEnd$), mapTo(false)), showActivityIndicator$);
 
   const tapGestureHandlerRef = React.useRef();
   const panGestureHandlerRef = React.useRef();
@@ -118,6 +129,8 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
         photoHeight,
         viewSize$.value.width,
         viewSize$.value.height,
+        focalXY.current.x,
+        focalXY.current.y,
         scaleValue.current,
         translateXY.current.x,
         translateXY.current.y,
@@ -144,14 +157,15 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
               onGestureEvent={onPanGestureEvent}
               onHandlerStateChange={emitPanGestureState}
               ref={panGestureHandlerRef}
-              simultaneousHandlers={pinchGestureHandlerRef}
+              simultaneousHandlers={tapGestureHandlerRef}
             >
               <Animated.View style={style}>
                 {photo && (
                   <OCVImage
-                    effects={['grayscale']}
+                    onLoadEnd={emitLoadEnd}
                     onLoadStart={emitLoadStart}
                     onPostProcessEnd={emitPostProcessEnd}
+                    onPostProcessStart={emitPostProcessStart}
                     resizeMode="contain"
                     showOriginalImage
                     source={photo}
@@ -187,16 +201,24 @@ function computeTransform(
   photoHeight: number,
   viewWidth: number,
   viewHeight: number,
+  focalX: Animated.Value | Animated.AnimatedInterpolation,
+  focalY: Animated.Value | Animated.AnimatedInterpolation,
   scale: Animated.Value | Animated.AnimatedInterpolation,
   translateX: Animated.Value | Animated.AnimatedInterpolation,
   translateY: Animated.Value | Animated.AnimatedInterpolation,
 ): Animated.WithAnimatedValue<TransformsStyle['transform']> {
+  const halfVW = viewWidth / 2;
+  const halfVH = viewHeight / 2;
   return [
     { translateX: -photoWidth / 2 },
     { translateY: -photoHeight / 2 },
+    { translateX: mul(-1, sub(halfVW, focalX)) },
+    { translateY: mul(-1, sub(halfVH, focalY)) },
     { scale },
-    { translateX: div(viewWidth / 2, scale) },
-    { translateY: div(viewHeight / 2, scale) },
+    { translateX: mul(1, sub(halfVW, focalX)) },
+    { translateY: mul(1, sub(halfVH, focalY)) },
+    { translateX: div(halfVW, scale) },
+    { translateY: div(halfVH, scale) },
     { translateX },
     { translateY },
   ];
