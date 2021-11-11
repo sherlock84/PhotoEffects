@@ -1,6 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, View, ViewProps } from 'react-native';
-import { Button } from 'react-native-elements';
+import { Button, ButtonProps } from 'react-native-elements';
 import { map, mapTo, mergeWith } from 'rxjs';
 import { useEventObservable, useStateBehavior, useSubscriber, useTailwind } from '../hooks';
 import OCVImage from '../native/OCVImage';
@@ -50,18 +50,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
         )}
       </GestureAwareView>
       <BottomToolBar>
-        <Button
-          buttonStyle={tw`w-12 h-12`}
-          containerStyle={tw`dark:bg-black/60 bg-white/60 border dark:border-white/20 border-black/20 rounded-full`}
-          icon={{
-            name: 'refresh-outline',
-            color: tw.prefixMatch('dark') ? tw.color('white/80') : tw.color('black/80'),
-            size: 24,
-            type: 'ionicon',
-          }}
-          onPress={resetView}
-          type="clear"
-        />
+        <ToolBarButton iconName="refresh-outline" onPress={resetView} type="clear" />
       </BottomToolBar>
       {showActivityIndicator$.value && (
         <View style={tw`absolute inset-0 items-center justify-center`}>
@@ -101,5 +90,27 @@ const BottomToolBar: React.FC<React.PropsWithChildren<ViewProps>> = ({
     >
       {children}
     </View>
+  );
+};
+
+const ToolBarButton: React.FC<Omit<ButtonProps, 'icon'> & { iconName?: string; iconType?: string }> = ({
+  iconName,
+  iconType = 'ionicon',
+  ...props
+}) => {
+  const tw = useTailwind();
+  return (
+    <Button
+      buttonStyle={tw`w-12 h-12`}
+      containerStyle={tw`dark:bg-black/60 bg-white/60 border dark:border-white/20 border-black/20 rounded-full`}
+      icon={{
+        name: iconName,
+        color: tw.prefixMatch('dark') ? tw.color('white/80') : tw.color('black/80'),
+        size: 24,
+        type: iconType,
+      }}
+      type="clear"
+      {...props}
+    />
   );
 };
