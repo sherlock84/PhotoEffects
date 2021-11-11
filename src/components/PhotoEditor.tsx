@@ -32,7 +32,8 @@ import {
 import OCVImage from '../native/OCVImage';
 
 export type PhotoScale = 'FitToScreen' | number;
-const { multiply: mul, subtract: sub, timing, Value, ValueXY } = Animated;
+
+const { multiply: mul, subtract: sub, parallel, timing, Value, ValueXY } = Animated;
 
 export interface PhotoEditorProps extends ViewProps {
   photo?: Photo | null;
@@ -151,14 +152,26 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
 
   const [resetView$, emitResetView] = useEventObservable<GestureResponderEvent>();
   useSubscriber(
-    resetView$.pipe(withLatestFrom(translate$, scale$, viewSize$)),
+    resetView$.pipe(withLatestFrom(viewSize$)),
     React.useCallback(
-      ([, { x, y }, currentScale, { height, width }]) => {
-        focalXY.current.setValue({ x: width / 2, y: height / 2 });
-        timing(translateXY.current, { useNativeDriver: true, toValue: { x: -x, y: -y } }).start(() =>
-          translate$.next({ x: 0, y: 0 }),
-        );
-        timing(scalePinch.current, { useNativeDriver: true, toValue: 1 / currentScale }).start(() => scale$.next(1));
+      ([, { height, width }]) => {
+        translateXY.current.flattenOffset();
+        parallel([
+          timing(translateXY.current.x, {
+            useNativeDriver: true,
+            toValue: 0,
+          }),
+          timing(translateXY.current.y, {
+            useNativeDriver: true,
+            toValue: 0,
+          }),
+          timing(scaleBase.current, { useNativeDriver: true, toValue: 1 }),
+          timing(scalePinch.current, { useNativeDriver: true, toValue: 1 }),
+          timing(focalXY.current, { useNativeDriver: true, toValue: { x: width / 2, y: height / 2 } }),
+        ]).start(() => {
+          translate$.next({ x: 0, y: 0 });
+          scale$.next(1);
+        });
       },
       [scale$, translate$],
     ),
