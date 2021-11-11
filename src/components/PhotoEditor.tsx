@@ -52,8 +52,13 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
       <BottomToolBar>
         <Button
           buttonStyle={tw`w-12 h-12`}
-          containerStyle={tw`dark:bg-dark bg-white bg-opacity-60 border border-opacity-20 dark:border-white border-black rounded-full`}
-          icon={{ name: 'refresh-outline', size: 24, type: 'ionicon' }}
+          containerStyle={tw`dark:bg-black/60 bg-white/60 border dark:border-white/20 border-black/20 rounded-full`}
+          icon={{
+            name: 'refresh-outline',
+            color: tw.prefixMatch('dark') ? tw.color('white/80') : tw.color('black/80'),
+            size: 24,
+            type: 'ionicon',
+          }}
           onPress={resetView}
           type="clear"
         />
