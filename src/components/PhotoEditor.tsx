@@ -97,6 +97,23 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
   const [pinchGestureState$, emitPinchGestureState] = useEventObservable<PinchGestureEvent>();
   useSubscriber(
     pinchGestureState$.pipe(
+      filter(event => event.nativeEvent.oldState === State.ACTIVE && event.nativeEvent.state === State.END),
+      withLatestFrom(translate$, viewSize$.pipe(map(({ height, width }) => ({ x: width / 2, y: height / 2 }))), scale$),
+      // prettier-ignore
+      map(([
+        { nativeEvent: { focalX, focalY, scale } },
+        { x: translateX, y: translateY },
+        { x: originX, y: originY },
+        currentScale,
+      ]) => ({
+        x: translateX - ((originX - focalX) * (1 - scale)) / (scale * currentScale),
+        y: translateY - ((originY - focalY) * (1 - scale)) / (scale * currentScale),
+      })),
+    ),
+    translate$,
+  );
+  useSubscriber(
+    pinchGestureState$.pipe(
       filter(byActiveGestureStates),
       map(event => event.nativeEvent.scale * scale$.value),
     ),
