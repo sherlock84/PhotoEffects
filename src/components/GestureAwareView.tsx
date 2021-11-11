@@ -9,14 +9,14 @@ import {
   TapGestureHandler,
 } from 'react-native-gesture-handler';
 
-export interface ViewportWithGesturesProps extends ViewProps {
+export interface GestureAwareViewProps extends ViewProps {
   objectHeight?: number;
   objectWidth?: number;
 }
 
 const { event, multiply: mul, parallel, subtract: sub, timing, Value, ValueXY } = Animated;
 
-class GestureAwareView extends React.PureComponent<ViewportWithGesturesProps> {
+class GestureAwareView extends React.PureComponent<GestureAwareViewProps> {
   private readonly _focalXY = new ValueXY();
   private readonly _scaleBase = new Value(1);
   private readonly _scalePinch = new Value(1);
@@ -26,7 +26,7 @@ class GestureAwareView extends React.PureComponent<ViewportWithGesturesProps> {
   private _viewportHeight = 0;
   private _viewportWidth = 0;
 
-  constructor(props: ViewportWithGesturesProps) {
+  constructor(props: GestureAwareViewProps) {
     super(props);
   }
 
