@@ -1,5 +1,14 @@
 import React from 'react';
-import { ActivityIndicator, Animated, LayoutChangeEvent, TransformsStyle, View, ViewProps } from 'react-native';
+import {
+  ActivityIndicator,
+  Animated,
+  GestureResponderEvent,
+  LayoutChangeEvent,
+  TransformsStyle,
+  View,
+  ViewProps,
+} from 'react-native';
+import { Button } from 'react-native-elements';
 import {
   GestureEvent,
   HandlerStateChangeEvent,
@@ -11,7 +20,7 @@ import {
   TapGestureHandler,
   TapGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
-import { filter, map, mapTo, mergeWith } from 'rxjs';
+import { filter, map, mapTo, mergeWith, withLatestFrom } from 'rxjs';
 import {
   useAnimatedEvent,
   useBehaviorSubject,
@@ -23,7 +32,7 @@ import {
 import OCVImage from '../native/OCVImage';
 
 export type PhotoScale = 'FitToScreen' | number;
-const { multiply: mul, subtract: sub, Value, ValueXY } = Animated;
+const { multiply: mul, subtract: sub, timing, Value, ValueXY } = Animated;
 
 export interface PhotoEditorProps extends ViewProps {
   photo?: Photo | null;
@@ -94,15 +103,9 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
   );
 
   /// Tap gesture handling ///
-  const [tapGestureState$, emitTapGestureState] = useEventObservable<TapGestureEvent>();
-  useSubscriber(
-    tapGestureState$.pipe(filter(byActiveGestureStates)),
-    React.useCallback(() => {
-      translate$.next({ x: 0, y: 0 });
-      scale$.next(1);
-      focalXY.current.setValue({ x: viewSize$.value.width / 2, y: viewSize$.value.height / 2 });
-    }, [scale$, translate$, viewSize$]),
-  );
+  const [, emitTapGestureState] = useEventObservable<TapGestureEvent>();
+
+  /// Other functionalities ///
 
   const tw = useTailwind();
   const showActivityIndicator$ = useStateBehavior(false);
@@ -142,55 +145,91 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ onLayout, photo,
     },
   ];
 
+  const actionBarAutoWidth$ = useStateBehavior(0);
+  const [actionBarLayout$, emitActionBarLayout] = useEventObservable<LayoutChangeEvent>();
+  useSubscriber(actionBarLayout$.pipe(map(event => event.nativeEvent.layout.width)), actionBarAutoWidth$);
+
+  const [resetView$, emitResetView] = useEventObservable<GestureResponderEvent>();
+  useSubscriber(
+    resetView$.pipe(withLatestFrom(translate$, scale$, viewSize$)),
+    React.useCallback(
+      ([, { x, y }, currentScale, { height, width }]) => {
+        focalXY.current.setValue({ x: width / 2, y: height / 2 });
+        timing(translateXY.current, { useNativeDriver: true, toValue: { x: -x, y: -y } }).start(() =>
+          translate$.next({ x: 0, y: 0 }),
+        );
+        timing(scalePinch.current, { useNativeDriver: true, toValue: 1 / currentScale }).start(() => scale$.next(1));
+      },
+      [scale$, translate$],
+    ),
+  );
+
   return (
-    <TapGestureHandler
-      minPointers={1}
-      numberOfTaps={2}
-      onHandlerStateChange={emitTapGestureState}
-      ref={tapGestureHandlerRef}
-    >
-      <Animated.View onLayout={emitLayoutChange} ref={forwardedRef} {...props}>
-        <PinchGestureHandler
-          onGestureEvent={onPinchGestureEvent}
-          onHandlerStateChange={emitPinchGestureState}
-          ref={pinchGestureHandlerRef}
-        >
-          <Animated.View>
-            <PanGestureHandler
-              maxPointers={1}
-              onGestureEvent={onPanGestureEvent}
-              onHandlerStateChange={emitPanGestureState}
-              ref={panGestureHandlerRef}
-              simultaneousHandlers={tapGestureHandlerRef}
-            >
-              <Animated.View style={style}>
-                {photo && (
-                  <OCVImage
-                    onLoadEnd={emitLoadEnd}
-                    onLoadStart={emitLoadStart}
-                    onPostProcessEnd={emitPostProcessEnd}
-                    onPostProcessStart={emitPostProcessStart}
-                    resizeMode="contain"
-                    showOriginalImage
-                    source={photo}
-                    style={tw`flex-1`}
-                  />
-                )}
-              </Animated.View>
-            </PanGestureHandler>
-          </Animated.View>
-        </PinchGestureHandler>
-        {showActivityIndicator$.value && (
-          <View style={tw`absolute inset-0 items-center justify-center`}>
-            <ActivityIndicator
-              color={tw.prefixMatch('dark') ? 'black' : 'white'}
-              size="large"
-              style={tw`rounded-lg p-2 dark:bg-white/25 bg-black/25`}
-            />
-          </View>
-        )}
-      </Animated.View>
-    </TapGestureHandler>
+    <View style={tw`flex-1`}>
+      <TapGestureHandler
+        minPointers={1}
+        numberOfTaps={2}
+        onHandlerStateChange={emitTapGestureState}
+        ref={tapGestureHandlerRef}
+      >
+        <Animated.View onLayout={emitLayoutChange} ref={forwardedRef} {...props}>
+          <PinchGestureHandler
+            onGestureEvent={onPinchGestureEvent}
+            onHandlerStateChange={emitPinchGestureState}
+            ref={pinchGestureHandlerRef}
+          >
+            <Animated.View>
+              <PanGestureHandler
+                maxPointers={1}
+                onGestureEvent={onPanGestureEvent}
+                onHandlerStateChange={emitPanGestureState}
+                ref={panGestureHandlerRef}
+                simultaneousHandlers={tapGestureHandlerRef}
+              >
+                <Animated.View style={style}>
+                  {photo && (
+                    <OCVImage
+                      onLoadEnd={emitLoadEnd}
+                      onLoadStart={emitLoadStart}
+                      onPostProcessEnd={emitPostProcessEnd}
+                      onPostProcessStart={emitPostProcessStart}
+                      resizeMode="contain"
+                      showOriginalImage
+                      source={photo}
+                      style={tw`flex-1`}
+                    />
+                  )}
+                </Animated.View>
+              </PanGestureHandler>
+            </Animated.View>
+          </PinchGestureHandler>
+        </Animated.View>
+      </TapGestureHandler>
+      <View
+        onLayout={emitActionBarLayout}
+        style={[
+          tw`absolute bottom-0 left-1/2 mb-4 flex-row items-center justify-center`,
+          { transform: [{ translateX: -actionBarAutoWidth$.value / 2 }] },
+        ]}
+      >
+        <Button
+          buttonStyle={tw`w-12 h-12`}
+          containerStyle={tw`dark:bg-dark bg-white bg-opacity-60 border border-opacity-20 dark:border-white border-black rounded-full`}
+          icon={{ name: 'refresh-outline', size: 24, type: 'ionicon' }}
+          onPress={emitResetView}
+          type="clear"
+        />
+      </View>
+      {showActivityIndicator$.value && (
+        <View style={tw`absolute inset-0 items-center justify-center`}>
+          <ActivityIndicator
+            color={tw.prefixMatch('dark') ? 'black' : 'white'}
+            size="large"
+            style={tw`rounded-lg p-2 dark:bg-white/25 bg-black/25`}
+          />
+        </View>
+      )}
+    </View>
   );
 });
 
