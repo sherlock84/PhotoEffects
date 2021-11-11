@@ -7,6 +7,7 @@ import {
   PinchGestureHandlerStateChangeEvent,
   State,
   TapGestureHandler,
+  TapGestureHandlerStateChangeEvent,
 } from 'react-native-gesture-handler';
 
 export interface GestureAwareViewProps extends ViewProps {
@@ -31,10 +32,10 @@ class GestureAwareView extends React.PureComponent<GestureAwareViewProps> {
   }
 
   panAndZoomTo(x: number, y: number, zoomFactor: number, animated = true, duration = 300) {
-    const deltaX = this._originX - x;
-    const deltaY = this._originY - y;
+    const translationX = this.translate.x + (this._originX - x) / this.scale;
+    const translationY = this.translate.y + (this._originY - y) / this.scale;
     if (!animated) {
-      this.translate = { x: deltaX, y: deltaY };
+      this.translate = { x: translationX, y: translationY };
       this.scale *= zoomFactor;
       this._focalXY.setValue({ x, y });
       return;
@@ -42,20 +43,26 @@ class GestureAwareView extends React.PureComponent<GestureAwareViewProps> {
 
     this._translateXY.flattenOffset();
     parallel([
-      timing(this._translateXY.x, { duration, useNativeDriver: true, toValue: deltaX }),
-      timing(this._translateXY.y, { duration, useNativeDriver: true, toValue: deltaY }),
+      timing(this._translateXY.x, { duration, useNativeDriver: true, toValue: translationX }),
+      timing(this._translateXY.y, { duration, useNativeDriver: true, toValue: translationY }),
       timing(this._scaleBase, { duration, useNativeDriver: true, toValue: this.scale * zoomFactor }),
       timing(this._scalePinch, { duration, useNativeDriver: true, toValue: 1 }),
       timing(this._focalXY, { duration, useNativeDriver: true, toValue: { x, y } }),
     ]).start(() => {
-      this.translate = { x: deltaX, y: deltaY };
+      this.translate = { x: translationX, y: translationY };
       this.scale *= zoomFactor;
       this._focalXY.setValue({ x, y });
     });
   }
 
   resetViewport(animated = true, duration = 300) {
-    this.panAndZoomTo(this._originX, this._originY, 1 / this.scale, animated, duration);
+    this.panAndZoomTo(
+      this._originX + this.translate.x * this.scale,
+      this._originY + this.translate.y * this.scale,
+      1 / this.scale,
+      animated,
+      duration,
+    );
   }
 
   render() {
@@ -85,7 +92,7 @@ class GestureAwareView extends React.PureComponent<GestureAwareViewProps> {
     const { onLayout, ...props } = this.props;
 
     return (
-      <TapGestureHandler minPointers={1} numberOfTaps={2}>
+      <TapGestureHandler minPointers={1} numberOfTaps={2} onHandlerStateChange={this._handleTapGestureStateChange}>
         <Animated.View onLayout={this._handleLayoutChange} {...props}>
           <PinchGestureHandler
             onGestureEvent={this._handlePinchGestureEvent}
@@ -181,6 +188,12 @@ class GestureAwareView extends React.PureComponent<GestureAwareViewProps> {
         };
       }
       this.scale *= scale;
+    }
+  };
+
+  private readonly _handleTapGestureStateChange = (e: TapGestureHandlerStateChangeEvent) => {
+    if (e.nativeEvent.state === State.END && e.nativeEvent.oldState === State.ACTIVE) {
+      this.panAndZoomTo(e.nativeEvent.x, e.nativeEvent.y, 1.25);
     }
   };
 }
