@@ -1,10 +1,12 @@
 import React from 'react';
-import { ActivityIndicator, View, ViewProps } from 'react-native';
-import { Button, ButtonProps } from 'react-native-elements';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Modal, View, ViewProps } from 'react-native';
+import { Button, ButtonProps, ListItem } from 'react-native-elements';
 import { map, mapTo, mergeWith } from 'rxjs';
 import { useEventObservable, useStateBehavior, useSubscriber, useTailwind } from '../hooks';
 import OCVImage from '../native/OCVImage';
 import PanZoomView from './PanZoomView';
+import PhotoEffectList from './PhotoEffectList';
 
 export type PhotoScale = 'FitToScreen' | number;
 
@@ -13,8 +15,10 @@ export interface PhotoEditorProps extends ViewProps {
 }
 
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ...props }, forwardedRef) => {
+  const { t } = useTranslation();
   const tw = useTailwind();
   const showActivityIndicator$ = useStateBehavior(false);
+  const showEffectList$ = useStateBehavior(false);
 
   const [loadStart$, emitLoadStart] = useEventObservable<void>();
   const [loadEnd$, emitLoadEnd] = useEventObservable<void>();
@@ -27,6 +31,9 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
   const resetView = React.useCallback(() => {
     panZoomView.current?.resetViewport();
   }, []);
+
+  const hideEffectList = React.useCallback(() => showEffectList$.next(false), [showEffectList$]);
+  const showEffectList = React.useCallback(() => showEffectList$.next(true), [showEffectList$]);
 
   return (
     <View ref={forwardedRef} style={[tw`flex-1`, style]} {...props}>
@@ -44,8 +51,18 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
           />
         )}
       </PanZoomView>
+      <Modal animationType="slide" presentationStyle="formSheet" visible={showEffectList$.value}>
+        <ListItem containerStyle={tw`dark:bg-black bg-white`} hasTVPreferredFocus={false} tvParallaxProperties>
+          <ListItem.Content>
+            <ListItem.Title style={tw`ml-2 font-bold dark:text-white text-black`}>{t('ManageEffects')}</ListItem.Title>
+          </ListItem.Content>
+          <Button onPress={hideEffectList} title={t('Done')} type="clear" />
+        </ListItem>
+        <PhotoEffectList style={tw`flex-1 dark:bg-black/90 bg-black/5 p-5`} />
+      </Modal>
       <BottomToolBar>
         <ToolBarButton iconName="refresh-outline" onPress={resetView} />
+        <ToolBarButton iconName="list-outline" onPress={showEffectList} />
       </BottomToolBar>
       {showActivityIndicator$.value && (
         <View style={tw`absolute inset-0 items-center justify-center`}>
@@ -97,7 +114,7 @@ const ToolBarButton: React.FC<Omit<ButtonProps, 'icon'> & { iconName?: string; i
   return (
     <Button
       buttonStyle={tw`w-12 h-12`}
-      containerStyle={tw`dark:bg-black/60 bg-white/60 border dark:border-white/20 border-black/20 rounded-full`}
+      containerStyle={tw`mx-1 dark:bg-black/60 bg-white/60 border dark:border-white/20 border-black/20 rounded-full`}
       icon={{
         name: iconName,
         color: tw.prefixMatch('dark') ? tw.color('white/80') : tw.color('black/80'),

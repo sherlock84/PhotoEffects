@@ -15,6 +15,10 @@ declare global {
     options?: OCVIntrisicImageEffects[this['name']];
   }
 
+  interface PhotoEffectSection {
+    headerKey: 'Available' | 'InUse';
+  }
+
   type PhotoEffectOptions<Options> = {
     [Option in keyof Options]?: PhotoEffectOption<Option>;
   };

@@ -1,4 +1,5 @@
 {
+  "Available": "Available",
   "CameraUnavailable": "Cannot Access Camera",
   "CameraUnavailableErrorMessage": "The device seems not having a camera or you have not allowed the app to access it. Please double check your device settings and try again.",
   "Done": "Done",
@@ -7,6 +8,9 @@
   "GenericErrorMessage": "An unexpected error has occurred. If you cannot continue, please try restarting the app. We are sorry for your inconvenience.",
   "GenericErrorTitle": "Unknown Error",
   "Home": "Home",
+  "InUse": "In Use",
+  "ManageEffects": "Manage Effects",
+  "NoEffectsInUse": "No effects in use.",
   "NotImplemented": "Oops! This feature is not yet available in this version. We are sorry for your inconvenience.",
   "OK": "OK",
   "PhotoList": "Photos",
