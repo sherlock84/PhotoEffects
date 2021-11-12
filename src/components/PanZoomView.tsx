@@ -10,14 +10,25 @@ import {
   TapGestureHandlerStateChangeEvent,
 } from 'react-native-gesture-handler';
 
-export interface GestureAwareViewProps extends ViewProps {
+export interface PanZoomViewProps extends ViewProps {
+  disableDoubleTapZoom?: boolean;
+  disablePan?: boolean;
+  disableZoom?: boolean;
+  doubleTapZoomFactor?: number;
   objectHeight?: number;
   objectWidth?: number;
 }
 
 const { event, multiply: mul, parallel, subtract: sub, timing, Value, ValueXY } = Animated;
 
-class PanZoomView extends React.PureComponent<GestureAwareViewProps> {
+class PanZoomView extends React.PureComponent<PanZoomViewProps> {
+  static defaultProps: PanZoomViewProps = {
+    disableDoubleTapZoom: false,
+    disablePan: false,
+    disableZoom: false,
+    doubleTapZoomFactor: 1.25,
+  };
+
   private readonly _focalXY = new ValueXY();
   private readonly _scaleBase = new Value(1);
   private readonly _scalePinch = new Value(1);
@@ -27,7 +38,7 @@ class PanZoomView extends React.PureComponent<GestureAwareViewProps> {
   private _viewportHeight = 0;
   private _viewportWidth = 0;
 
-  constructor(props: GestureAwareViewProps) {
+  constructor(props: PanZoomViewProps) {
     super(props);
   }
 
@@ -165,7 +176,7 @@ class PanZoomView extends React.PureComponent<GestureAwareViewProps> {
   );
 
   private readonly _handlePanGestureStateChange = (e: PanGestureHandlerStateChangeEvent) => {
-    if (e.nativeEvent.oldState === State.ACTIVE) {
+    if (e.nativeEvent.oldState === State.ACTIVE && !this.props.disablePan) {
       this.translate = {
         x: this._translate.x + e.nativeEvent.translationX,
         y: this._translate.y + e.nativeEvent.translationY,
@@ -179,7 +190,7 @@ class PanZoomView extends React.PureComponent<GestureAwareViewProps> {
   );
 
   private readonly _handlePinchGestureStateChange = (e: PinchGestureHandlerStateChangeEvent) => {
-    if (e.nativeEvent.oldState === State.ACTIVE) {
+    if (e.nativeEvent.oldState === State.ACTIVE && !this.props.disableZoom) {
       const { focalX, focalY, scale } = e.nativeEvent;
       if (e.nativeEvent.state === State.END) {
         this.translate = {
@@ -192,8 +203,8 @@ class PanZoomView extends React.PureComponent<GestureAwareViewProps> {
   };
 
   private readonly _handleTapGestureStateChange = (e: TapGestureHandlerStateChangeEvent) => {
-    if (e.nativeEvent.state === State.END && e.nativeEvent.oldState === State.ACTIVE) {
-      this.panAndZoomTo(e.nativeEvent.x, e.nativeEvent.y, 1.25);
+    if (e.nativeEvent.oldState === State.ACTIVE && !this.props.disableDoubleTapZoom) {
+      this.panAndZoomTo(e.nativeEvent.x, e.nativeEvent.y, this.props.doubleTapZoomFactor || 1.25);
     }
   };
 }

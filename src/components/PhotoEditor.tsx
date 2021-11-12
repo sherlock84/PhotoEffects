@@ -23,14 +23,14 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
   useSubscriber(loadStart$.pipe(mergeWith(postProcessStart$), mapTo(true)), showActivityIndicator$);
   useSubscriber(loadEnd$.pipe(mergeWith(postProcessEnd$), mapTo(false)), showActivityIndicator$);
 
-  const gestureAwareView = React.useRef<PanZoomView>(null);
+  const panZoomView = React.useRef<PanZoomView>(null);
   const resetView = React.useCallback(() => {
-    gestureAwareView.current?.resetViewport();
+    panZoomView.current?.resetViewport();
   }, []);
 
   return (
     <View ref={forwardedRef} style={[tw`flex-1`, style]} {...props}>
-      <PanZoomView objectHeight={photo?.height} objectWidth={photo?.width} ref={gestureAwareView} style={tw`flex-1`}>
+      <PanZoomView objectHeight={photo?.height} objectWidth={photo?.width} ref={panZoomView} style={tw`flex-1`}>
         {photo && (
           <OCVImage
             onLoadEnd={emitLoadEnd}
