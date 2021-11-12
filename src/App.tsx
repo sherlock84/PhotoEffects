@@ -3,9 +3,11 @@ import React from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { StatusBar, useColorScheme } from 'react-native';
 import { gestureHandlerRootHOC } from 'react-native-gesture-handler';
+import { Provider } from 'react-redux';
 import i18n from './i18n';
 import LaunchScreen from './native/LaunchScreen';
 import AppNavigator from './screens';
+import store from './store';
 
 const App = () => {
   const navigationTheme = useNavigationTheme();
@@ -16,12 +18,14 @@ const App = () => {
   }, []);
 
   return (
-    <I18nextProvider i18n={i18n}>
-      <StatusBar animated barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NavigationContainer theme={navigationTheme}>
-        <AppNavigator />
-      </NavigationContainer>
-    </I18nextProvider>
+    <Provider store={store}>
+      <I18nextProvider i18n={i18n}>
+        <StatusBar animated barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
+        <NavigationContainer theme={navigationTheme}>
+          <AppNavigator />
+        </NavigationContainer>
+      </I18nextProvider>
+    </Provider>
   );
 };
 

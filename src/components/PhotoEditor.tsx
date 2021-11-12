@@ -5,6 +5,8 @@ import { Button, ButtonProps, ListItem } from 'react-native-elements';
 import { map, mapTo, mergeWith } from 'rxjs';
 import { useEventObservable, useStateBehavior, useSubscriber, useTailwind } from '../hooks';
 import OCVImage from '../native/OCVImage';
+import { useAppDispatch, useAppSelector } from '../store';
+import { addEffect, selectEffects, selectNativeEffects, updateEffect } from '../store/PhotoEditor';
 import PanZoomView from './PanZoomView';
 import PhotoEffectList from './PhotoEffectList';
 
@@ -32,14 +34,23 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
     panZoomView.current?.resetViewport();
   }, []);
 
+  const dispatch = useAppDispatch();
+  const effects = useAppSelector(selectEffects);
+  const nativeEffects = useAppSelector(selectNativeEffects);
   const hideEffectList = React.useCallback(() => showEffectList$.next(false), [showEffectList$]);
   const showEffectList = React.useCallback(() => showEffectList$.next(true), [showEffectList$]);
+  const dispatchAddEffect = React.useCallback((effect: PhotoEffect) => dispatch(addEffect({ effect })), [dispatch]);
+  const dispatchUpdateEffect = React.useCallback(
+    (effect: Partial<PhotoEffect>, index: number) => dispatch(updateEffect({ effect, index })),
+    [dispatch],
+  );
 
   return (
     <View ref={forwardedRef} style={[tw`flex-1`, style]} {...props}>
       <PanZoomView objectHeight={photo?.height} objectWidth={photo?.width} ref={panZoomView} style={tw`flex-1`}>
         {photo && (
           <OCVImage
+            effects={nativeEffects}
             onLoadEnd={emitLoadEnd}
             onLoadStart={emitLoadStart}
             onPostProcessEnd={emitPostProcessEnd}
@@ -61,7 +72,12 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
           <Button onPress={hideEffectList} title={t('Done')} type="clear" />
         </ListItem>
         <SafeAreaView style={tw`flex-1 dark:bg-black/90 bg-black/5`}>
-          <PhotoEffectList style={tw`flex-1 mx-5 mb-5`} />
+          <PhotoEffectList
+            onItemAdded={dispatchAddEffect}
+            onItemChange={dispatchUpdateEffect}
+            style={tw`flex-1 mx-5 mb-5`}
+            value={effects}
+          />
         </SafeAreaView>
       </Modal>
       <BottomToolBar>

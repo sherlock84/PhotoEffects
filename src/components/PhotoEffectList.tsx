@@ -1,4 +1,3 @@
-import produce, { current } from 'immer';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Switch, Text, View, ViewProps } from 'react-native';
@@ -7,55 +6,39 @@ import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { useTailwind } from '../hooks';
 
 export interface EffectListProps extends ViewProps {
-  onChange?: (value: PhotoEffect[]) => void;
+  onItemAdded?: (value: PhotoEffect) => void;
+  onItemChange?: (value: Partial<PhotoEffect>, index: number) => void;
+  onItemRemoved?: (value: PhotoEffect, index: number) => void;
   value?: PhotoEffect[];
 }
 
-const EffectList: React.FC<EffectListProps> = ({ value = [], ...props }) => {
-  const [effectsInUse, setEffectsInUse] = React.useState(value);
-  const handleItemAdd = React.useCallback((item: PhotoEffect) => {
-    setEffectsInUse(effects =>
-      produce(effects, state => {
-        state.push({ ...item, enabled: true });
-      }),
-    );
-  }, []);
-  const handleItemChange = React.useCallback((values: Partial<PhotoEffect>, index: number) => {
-    setEffectsInUse(effects =>
-      produce(effects, state => {
-        const currentState = current(state);
-        state[index] = { ...currentState[index], ...values };
-      }),
-    );
-  }, []);
-  return (
-    <ScrollView>
-      <View {...props}>
-        <InUseSectionHeader isEmpty={effectsInUse.length === 0} />
-        {effectsInUse.map((item, index) => (
-          <PhotoEffectListItem
-            isFirst={index === 0}
-            isLast={index === effectsInUse.length - 1}
-            key={index}
-            onChange={() => handleItemChange(item, index)}
-            showSwitch
-            {...item}
-          />
-        ))}
-        <AvailableSectionHeader />
-        {availableEffects.map((item, index) => (
-          <PhotoEffectListItem
-            isFirst={index === 0}
-            isLast={index === availableEffects.length - 1}
-            key={index}
-            onPress={() => handleItemAdd(item)}
-            {...item}
-          />
-        ))}
-      </View>
-    </ScrollView>
-  );
-};
+const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, value = [], ...props }) => (
+  <ScrollView>
+    <View {...props}>
+      <InUseSectionHeader isEmpty={value.length === 0} />
+      {value.map((item, index) => (
+        <PhotoEffectListItem
+          isFirst={index === 0}
+          isLast={index === value.length - 1}
+          key={index}
+          onChange={values => onItemChange?.(values, index)}
+          showSwitch
+          {...item}
+        />
+      ))}
+      <AvailableSectionHeader />
+      {availableEffects.map((item, index) => (
+        <PhotoEffectListItem
+          isFirst={index === 0}
+          isLast={index === availableEffects.length - 1}
+          key={index}
+          onPress={() => onItemAdded?.(item)}
+          {...item}
+        />
+      ))}
+    </View>
+  </ScrollView>
+);
 
 export default React.memo(EffectList);
 
@@ -93,7 +76,9 @@ const PhotoEffectListItem: React.FC<
           <ListItem.Subtitle style={tw`dark:text-white text-black`}>{t(descriptionKey)}</ListItem.Subtitle>
         )}
       </ListItem.Content>
-      {options && options.valueAsString && <Text>{options.valueAsString}</Text>}
+      {options && options.valuePreviewAsText && (
+        <Text style={tw`dark:text-white/50 text-black/50`}>{options.valuePreviewAsText}</Text>
+      )}
       {configurable && <ListItem.Chevron tvParallaxProperties />}
     </ListItem>
   );

@@ -3,6 +3,7 @@ import { ImageProps, requireNativeComponent } from 'react-native';
 
 export type OCVIntrisicImageEffects = {
   grayscale: never;
+  rotate: RotateOptions;
 };
 
 export type OCVImageEffect = {
@@ -20,13 +21,17 @@ export interface OCVImageProps extends ImageProps {
 
 const OCVImageView = requireNativeComponent<OCVImageProps>('OCVImageView');
 
-const OCVImage: React.FC<OCVImageProps> = ({ source, ...props }) => {
+const OCVImage: React.FC<OCVImageProps> = ({ effects = [], source, ...props }) => {
   const sourceAsArray = React.useMemo(
     () => (typeof source === 'number' ? source : !Array.isArray(source) ? [source] : source),
     [source],
   );
 
-  return <OCVImageView source={sourceAsArray} {...props} />;
+  return <OCVImageView effects={effects} source={sourceAsArray} {...props} />;
 };
 
 export default React.memo(OCVImage);
+
+export interface RotateOptions {
+  angle?: number;
+}
