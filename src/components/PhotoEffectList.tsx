@@ -1,66 +1,78 @@
+import produce, { current } from 'immer';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  SectionList,
-  SectionListData,
-  SectionListProps,
-  SectionListRenderItemInfo,
-  Switch,
-  Text,
-  View,
-} from 'react-native';
+import { Switch, Text, View, ViewProps } from 'react-native';
 import { ListItem, ListItemProps } from 'react-native-elements';
-import { TouchableOpacity } from 'react-native-gesture-handler';
+import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
 import { useTailwind } from '../hooks';
 
-export interface EffectListProps extends Omit<SectionListProps<PhotoEffect, PhotoEffectSection>, 'sections'> {
+export interface EffectListProps extends ViewProps {
   onChange?: (value: PhotoEffect[]) => void;
   value?: PhotoEffect[];
 }
 
 const EffectList: React.FC<EffectListProps> = ({ value = [], ...props }) => {
-  const [selectedEffects] = React.useState(value);
-  const sections = React.useMemo(
-    () => [{ headerKey: 'InUse' as const, data: selectedEffects }, availableEffects],
-    [selectedEffects],
-  );
+  const [effectsInUse, setEffectsInUse] = React.useState(value);
+  const handleItemAdd = React.useCallback((item: PhotoEffect) => {
+    setEffectsInUse(effects =>
+      produce(effects, state => {
+        state.push({ ...item, enabled: true });
+      }),
+    );
+  }, []);
+  const handleItemChange = React.useCallback((values: Partial<PhotoEffect>, index: number) => {
+    setEffectsInUse(effects =>
+      produce(effects, state => {
+        const currentState = current(state);
+        state[index] = { ...currentState[index], ...values };
+      }),
+    );
+  }, []);
   return (
-    <SectionList<PhotoEffect, PhotoEffectSection>
-      renderItem={renderItem}
-      renderSectionHeader={renderSectionHeader}
-      sections={sections}
-      {...props}
-    />
+    <ScrollView>
+      <View {...props}>
+        <InUseSectionHeader isEmpty={effectsInUse.length === 0} />
+        {effectsInUse.map((item, index) => (
+          <PhotoEffectListItem
+            isFirst={index === 0}
+            isLast={index === effectsInUse.length - 1}
+            key={index}
+            onChange={() => handleItemChange(item, index)}
+            showSwitch
+            {...item}
+          />
+        ))}
+        <AvailableSectionHeader />
+        {availableEffects.map((item, index) => (
+          <PhotoEffectListItem
+            isFirst={index === 0}
+            isLast={index === availableEffects.length - 1}
+            key={index}
+            onPress={() => handleItemAdd(item)}
+            {...item}
+          />
+        ))}
+      </View>
+    </ScrollView>
   );
 };
 
-export default EffectList;
+export default React.memo(EffectList);
 
-const availableEffects: SectionListData<PhotoEffect, PhotoEffectSection> = {
-  headerKey: 'Available' as const,
-  data: [{ configurable: false, name: 'grayscale' }],
-};
-
-const EmptySection: React.FC = () => {
-  const { t } = useTranslation();
-  const tw = useTailwind();
-  return (
-    <View style={tw`p-4 bg-transparent`}>
-      <Text style={tw`dark:text-white/50 text-black/50`}>{t('NoEffectsInUse')}</Text>
-    </View>
-  );
-};
+const availableEffects: Array<PhotoEffect> = [{ configurable: false, name: 'grayscale' }];
 
 const PhotoEffectListItem: React.FC<
   PhotoEffect &
     ListItemProps & {
       isFirst?: boolean;
       isLast?: boolean;
+      onChange?: (values: Partial<PhotoEffect>) => void;
       showSwitch?: boolean;
     }
-> = ({ configurable, descriptionKey, enabled, isFirst, isLast, name, options, showSwitch, ...props }) => {
+> = ({ configurable, descriptionKey, enabled, isFirst, isLast, name, onChange, options, showSwitch, ...props }) => {
   const { t } = useTranslation('effects');
   const tw = useTailwind();
+  const handleSwitchChange = React.useCallback((value: boolean) => onChange?.({ enabled: value }), [onChange]);
   return (
     <ListItem
       activeOpacity={0.8}
@@ -74,7 +86,7 @@ const PhotoEffectListItem: React.FC<
       tvParallaxProperties
       {...props}
     >
-      {showSwitch && <Switch value={enabled || false} />}
+      {showSwitch && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
       <ListItem.Content>
         <ListItem.Title style={tw`dark:text-white text-black`}>{t(name)}</ListItem.Title>
         {descriptionKey && (
@@ -87,39 +99,43 @@ const PhotoEffectListItem: React.FC<
   );
 };
 
-const PhotoListSectionHeader: React.FC<{ headerKey: 'InUse' | 'Available'; isEmpty: boolean }> = ({
-  headerKey,
-  isEmpty,
-}) => {
+const InUseSectionHeader: React.FC<{ isEmpty: boolean }> = ({ isEmpty }) => {
   const { t } = useTranslation();
   const tw = useTailwind();
   return (
-    <View>
+    <>
       <ListItem containerStyle={tw`-ml-2 bg-transparent`} hasTVPreferredFocus={false} tvParallaxProperties>
         <ListItem.Content>
-          <ListItem.Title style={tw`dark:text-white text-black`}>{t(headerKey)}</ListItem.Title>
+          <ListItem.Title style={tw`dark:text-white/90 text-black/90`}>{t('InUse')}</ListItem.Title>
         </ListItem.Content>
       </ListItem>
-      {isEmpty && <EmptySection />}
-    </View>
+      {!isEmpty && (
+        <View style={tw`px-2 pb-4 bg-transparent`}>
+          <Text style={tw`dark:text-white/50 text-black/50`}>{t('InUseEffectListHelperText')}</Text>
+        </View>
+      )}
+      {isEmpty && (
+        <View style={tw`p-4 bg-transparent`}>
+          <Text style={tw`dark:text-white/50 text-black/50`}>{t('NoEffectsInUse')}</Text>
+        </View>
+      )}
+    </>
   );
 };
 
-function renderItem({
-  index,
-  item,
-  section: { data, headerKey },
-}: SectionListRenderItemInfo<PhotoEffect, PhotoEffectSection>) {
+const AvailableSectionHeader: React.FC = () => {
+  const { t } = useTranslation();
+  const tw = useTailwind();
   return (
-    <PhotoEffectListItem
-      isFirst={index === 0}
-      isLast={index === data.length - 1}
-      showSwitch={headerKey === 'InUse'}
-      {...item}
-    />
+    <>
+      <ListItem containerStyle={tw`-ml-2 bg-transparent`} hasTVPreferredFocus={false} tvParallaxProperties>
+        <ListItem.Content>
+          <ListItem.Title style={tw`dark:text-white/90 text-black/90`}>{t('Available')}</ListItem.Title>
+        </ListItem.Content>
+      </ListItem>
+      <View style={tw`px-2 pb-4 bg-transparent`}>
+        <Text style={tw`dark:text-white/50 text-black/50`}>{t('AvailableEffectListHelperText')}</Text>
+      </View>
+    </>
   );
-}
-
-function renderSectionHeader(info: { section: SectionListData<PhotoEffect, PhotoEffectSection> }) {
-  return <PhotoListSectionHeader headerKey={info.section.headerKey} isEmpty={info.section.data.length === 0} />;
-}
+};

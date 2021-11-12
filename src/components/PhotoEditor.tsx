@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Modal, View, ViewProps } from 'react-native';
+import { ActivityIndicator, Modal, SafeAreaView, View, ViewProps } from 'react-native';
 import { Button, ButtonProps, ListItem } from 'react-native-elements';
 import { map, mapTo, mergeWith } from 'rxjs';
 import { useEventObservable, useStateBehavior, useSubscriber, useTailwind } from '../hooks';
@@ -54,11 +54,15 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
       <Modal animationType="slide" presentationStyle="formSheet" visible={showEffectList$.value}>
         <ListItem containerStyle={tw`dark:bg-black bg-white`} hasTVPreferredFocus={false} tvParallaxProperties>
           <ListItem.Content>
-            <ListItem.Title style={tw`ml-2 font-bold dark:text-white text-black`}>{t('ManageEffects')}</ListItem.Title>
+            <ListItem.Title style={tw`ml-2 font-bold dark:text-white/90 text-black/90`}>
+              {t('ManageEffects')}
+            </ListItem.Title>
           </ListItem.Content>
           <Button onPress={hideEffectList} title={t('Done')} type="clear" />
         </ListItem>
-        <PhotoEffectList style={tw`flex-1 dark:bg-black/90 bg-black/5 p-5`} />
+        <SafeAreaView style={tw`flex-1 dark:bg-black/90 bg-black/5`}>
+          <PhotoEffectList style={tw`flex-1 mx-5 mb-5`} />
+        </SafeAreaView>
       </Modal>
       <BottomToolBar>
         <ToolBarButton iconName="refresh-outline" onPress={resetView} />

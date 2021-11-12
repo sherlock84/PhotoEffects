@@ -1,5 +1,6 @@
 {
   "Available": "Available",
+  "AvailableEffectListHelperText": "Tap on an item below to add an effect to the photo.",
   "CameraUnavailable": "Cannot Access Camera",
   "CameraUnavailableErrorMessage": "The device seems not having a camera or you have not allowed the app to access it. Please double check your device settings and try again.",
   "Done": "Done",
@@ -9,6 +10,7 @@
   "GenericErrorTitle": "Unknown Error",
   "Home": "Home",
   "InUse": "In Use",
+  "InUseEffectListHelperText": "To remove an effect, swipe to the right on it and tap on Delete. To enable or disable an effect, tap on the switch at the start of the effect. You can also tap on an effect to change its settings.",
   "ManageEffects": "Manage Effects",
   "NoEffectsInUse": "No effects in use.",
   "NotImplemented": "Oops! This feature is not yet available in this version. We are sorry for your inconvenience.",
