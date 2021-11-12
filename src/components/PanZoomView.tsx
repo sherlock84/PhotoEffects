@@ -17,7 +17,7 @@ export interface GestureAwareViewProps extends ViewProps {
 
 const { event, multiply: mul, parallel, subtract: sub, timing, Value, ValueXY } = Animated;
 
-class GestureAwareView extends React.PureComponent<GestureAwareViewProps> {
+class PanZoomView extends React.PureComponent<GestureAwareViewProps> {
   private readonly _focalXY = new ValueXY();
   private readonly _scaleBase = new Value(1);
   private readonly _scalePinch = new Value(1);
@@ -198,4 +198,4 @@ class GestureAwareView extends React.PureComponent<GestureAwareViewProps> {
   };
 }
 
-export default GestureAwareView;
+export default PanZoomView;

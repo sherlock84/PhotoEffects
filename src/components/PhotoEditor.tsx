@@ -4,7 +4,7 @@ import { Button, ButtonProps } from 'react-native-elements';
 import { map, mapTo, mergeWith } from 'rxjs';
 import { useEventObservable, useStateBehavior, useSubscriber, useTailwind } from '../hooks';
 import OCVImage from '../native/OCVImage';
-import GestureAwareView from './GestureAwareView';
+import PanZoomView from './PanZoomView';
 
 export type PhotoScale = 'FitToScreen' | number;
 
@@ -23,19 +23,14 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
   useSubscriber(loadStart$.pipe(mergeWith(postProcessStart$), mapTo(true)), showActivityIndicator$);
   useSubscriber(loadEnd$.pipe(mergeWith(postProcessEnd$), mapTo(false)), showActivityIndicator$);
 
-  const gestureAwareView = React.useRef<GestureAwareView>(null);
+  const gestureAwareView = React.useRef<PanZoomView>(null);
   const resetView = React.useCallback(() => {
     gestureAwareView.current?.resetViewport();
   }, []);
 
   return (
     <View ref={forwardedRef} style={[tw`flex-1`, style]} {...props}>
-      <GestureAwareView
-        objectHeight={photo?.height}
-        objectWidth={photo?.width}
-        ref={gestureAwareView}
-        style={tw`flex-1`}
-      >
+      <PanZoomView objectHeight={photo?.height} objectWidth={photo?.width} ref={gestureAwareView} style={tw`flex-1`}>
         {photo && (
           <OCVImage
             onLoadEnd={emitLoadEnd}
@@ -48,7 +43,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
             style={tw`flex-1`}
           />
         )}
-      </GestureAwareView>
+      </PanZoomView>
       <BottomToolBar>
         <ToolBarButton iconName="refresh-outline" onPress={resetView} />
       </BottomToolBar>
