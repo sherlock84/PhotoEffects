@@ -13,6 +13,7 @@
 #import <UIKit/UIKit.h>
 
 @interface RCTImageView (React)
+- (void)setImage:(UIImage *)image;
 - (void)updateWithImage:(UIImage *)image;
 @end
 
@@ -42,10 +43,31 @@
 @end
 
 @implementation OCVImageView
+{
+    UIImage *_originalImage;
+}
+
+- (void)setEffects:(NSArray *)effects
+{
+    if (_effects != effects)
+    {
+        _effects = effects;
+        [self updateWithImage:_originalImage];
+    }
+}
+
+- (void)setImage:(UIImage *)image
+{
+    image = image ?: self.defaultImage;
+    if (_originalImage != image) {
+        _originalImage = image;
+    }
+    [super setImage:image];
+}
 
 - (void)updateWithImage:(UIImage *)image
 {
-    if (!_effects)
+    if (!_effects || !image)
     {
         [super updateWithImage:image];
         return;
