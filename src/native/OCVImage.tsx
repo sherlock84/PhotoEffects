@@ -1,7 +1,15 @@
 import React from 'react';
 import { ImageProps, requireNativeComponent } from 'react-native';
 
-export interface OCVImageEffect {}
+export type OCVIntrisicImageEffects = {
+  grayscale: never;
+};
+
+export type OCVImageEffect = {
+  [K in keyof OCVIntrisicImageEffects]: OCVIntrisicImageEffects[K] extends never
+    ? K
+    : { name: K; options?: OCVIntrisicImageEffects[K] };
+}[keyof OCVIntrisicImageEffects];
 
 export interface OCVImageProps extends ImageProps {
   effects?: Array<OCVImageEffect>;
