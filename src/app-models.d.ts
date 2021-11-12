@@ -9,10 +9,13 @@ declare global {
   interface Photo extends Asset {}
 
   interface PhotoEffect {
+    configurable?: boolean;
     descriptionKey?: string;
     enabled?: boolean;
     name: keyof OCVIntrisicImageEffects;
-    options?: OCVIntrisicImageEffects[this['name']];
+    options?: OCVIntrisicImageEffects[this['name']] extends never
+      ? { valueAsString: undefined }
+      : PhotoEffectOptions<OCVIntrisicImageEffects[this['name']]>;
   }
 
   interface PhotoEffectSection {
