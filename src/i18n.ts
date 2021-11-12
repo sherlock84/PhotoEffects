@@ -1,7 +1,9 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from './locales/en/translation.json';
-import vi from './locales/vi/translation.json';
+import effectsEN from './locales/en/effects.json';
+import translationEN from './locales/en/translation.json';
+import effectsVI from './locales/vi/effects.json';
+import translationVI from './locales/vi/translation.json';
 
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
@@ -13,8 +15,8 @@ if (!i18n.isInitialized) {
       escapeValue: false,
     },
     resources: {
-      en: { translation: en },
-      vi: { translation: vi },
+      en: { effects: effectsEN, translation: translationEN },
+      vi: { effects: effectsVI, translation: translationVI },
     },
   });
 }

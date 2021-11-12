@@ -1,6 +1,7 @@
 {
   "CameraUnavailable": "Cannot Access Camera",
   "CameraUnavailableErrorMessage": "The device seems not having a camera or you have not allowed the app to access it. Please double check your device settings and try again.",
+  "Done": "Done",
   "EditPhoto": "Edit Photo",
   "EmptyList": "There is nothing to display.",
   "GenericErrorMessage": "An unexpected error has occurred. If you cannot continue, please try restarting the app. We are sorry for your inconvenience.",
