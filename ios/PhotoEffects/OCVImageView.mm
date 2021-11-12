@@ -122,6 +122,11 @@
 
 - (Mat *)grayscale:(Mat *)mat
 {
+    if ([mat channels] == 1)
+    {
+        return mat;
+    }
+    
     Mat *result = [[Mat alloc] initWithSize:mat.size type:CV_8UC1];
     [Imgproc cvtColor:mat dst:result code:COLOR_BGR2GRAY];
     return result;
