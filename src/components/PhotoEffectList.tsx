@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Switch, Text, View, ViewProps } from 'react-native';
+import { GestureResponderEvent, Switch, Text, View, ViewProps } from 'react-native';
 import { ListItem, ListItemProps } from 'react-native-elements';
-import { ScrollView, TouchableOpacity } from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native-gesture-handler';
 import { useTailwind } from '../hooks';
 
 export interface EffectListProps extends ViewProps {
@@ -12,33 +12,38 @@ export interface EffectListProps extends ViewProps {
   value?: PhotoEffect[];
 }
 
-const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, value = [], ...props }) => (
-  <ScrollView>
-    <View {...props}>
-      <InUseSectionHeader isEmpty={value.length === 0} />
-      {value.map((item, index) => (
-        <PhotoEffectListItem
-          isFirst={index === 0}
-          isLast={index === value.length - 1}
-          key={index}
-          onChange={values => onItemChange?.(values, index)}
-          showSwitch
-          {...item}
-        />
-      ))}
-      <AvailableSectionHeader />
-      {availableEffects.map((item, index) => (
-        <PhotoEffectListItem
-          isFirst={index === 0}
-          isLast={index === availableEffects.length - 1}
-          key={index}
-          onPress={() => onItemAdded?.(item)}
-          {...item}
-        />
-      ))}
-    </View>
-  </ScrollView>
-);
+const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, value = [], ...props }) => {
+  const tw = useTailwind();
+  return (
+    <ScrollView>
+      <View {...props}>
+        <InUseSectionHeader isEmpty={value.length === 0} />
+        <View style={tw`dark:bg-black bg-white dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
+          {value.map((item, index) => (
+            <PhotoEffectListItem
+              key={index}
+              bottomDivider={index < value.length - 1}
+              onChange={values => onItemChange?.(values, index)}
+              showSwitch
+              {...item}
+            />
+          ))}
+        </View>
+        <AvailableSectionHeader />
+        <View style={tw`dark:bg-black bg-white dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
+          {availableEffects.map((item, index) => (
+            <PhotoEffectListItem
+              key={index}
+              bottomDivider={index < availableEffects.length - 1}
+              onPress={() => onItemAdded?.(item)}
+              {...item}
+            />
+          ))}
+        </View>
+      </View>
+    </ScrollView>
+  );
+};
 
 export default React.memo(EffectList);
 
@@ -47,26 +52,20 @@ const availableEffects: Array<PhotoEffect> = [{ configurable: false, name: 'gray
 const PhotoEffectListItem: React.FC<
   PhotoEffect &
     ListItemProps & {
-      isFirst?: boolean;
-      isLast?: boolean;
       onChange?: (values: Partial<PhotoEffect>) => void;
+      onPress?: (event: GestureResponderEvent) => void;
       showSwitch?: boolean;
     }
-> = ({ configurable, descriptionKey, enabled, isFirst, isLast, name, onChange, options, showSwitch, ...props }) => {
+> = ({ bottomDivider, configurable, descriptionKey, enabled, name, onChange, options, showSwitch, ...props }) => {
   const { t } = useTranslation('effects');
   const tw = useTailwind();
   const handleSwitchChange = React.useCallback((value: boolean) => onChange?.({ enabled: value }), [onChange]);
   return (
     <ListItem
-      activeOpacity={0.8}
-      Component={TouchableOpacity}
-      containerStyle={tw.style(
-        'dark:bg-black bg-white dark:border-white/10 border-black/10 border-b border-l border-r',
-        { 'border-t rounded-tl-lg rounded-tr-lg': isFirst || false },
-        { 'rounded-bl-lg rounded-br-lg': isLast || false },
-      )}
+      containerStyle={tw.style('bg-transparent dark:border-white/10 border-black/10', bottomDivider && 'border-b')}
       hasTVPreferredFocus={false}
       tvParallaxProperties
+      underlayColor={tw.prefixMatch('dark') ? tw.color('bg-white/30') : tw.color('bg-black/30')}
       {...props}
     >
       {showSwitch && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
