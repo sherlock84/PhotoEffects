@@ -13,23 +13,29 @@ declare global {
     descriptionKey?: string;
     enabled?: boolean;
     name: keyof OCVIntrisicImageEffects;
-    options?: OCVIntrisicImageEffects[this['name']] extends never
-      ? { valueAsString: undefined }
-      : PhotoEffectOptions<OCVIntrisicImageEffects[this['name']]>;
+    options?: PhotoEffectOptions<OCVIntrisicImageEffects[this['name']]>;
   }
 
   interface PhotoEffectSection {
     headerKey: 'Available' | 'InUse';
   }
 
-  type PhotoEffectOptions<Options> = {
-    [Option in keyof Options]?: PhotoEffectOption<Option>;
-  };
+  type PhotoEffectOptions<Options> = Options extends never
+    ? never
+    : { [Option in keyof Options]?: PhotoEffectOption<Option> } & { valuePreviewAsText?: string };
 
   interface PhotoEffectOption<Option> {
     descriptionKey?: string;
     name: Option;
     valueAsString?: string;
+  }
+
+  interface PhotoEditorState {
+    effects: PhotoEffect[];
+  }
+
+  interface RootState {
+    photoEditor: PhotoEditorState;
   }
 }
 
