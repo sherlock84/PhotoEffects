@@ -3,6 +3,7 @@
   "AvailableEffectListHelperText": "Tap on an item below to add an effect to the photo.",
   "CameraUnavailable": "Cannot Access Camera",
   "CameraUnavailableErrorMessage": "The device seems not having a camera or you have not allowed the app to access it. Please double check your device settings and try again.",
+  "Delete": "Delete",
   "Done": "Done",
   "EditPhoto": "Edit Photo",
   "EmptyList": "There is nothing to display.",

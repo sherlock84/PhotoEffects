@@ -13,6 +13,7 @@ export interface EffectListProps extends ScrollViewProps {
 }
 
 const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onItemRemoved, value = [], ...props }) => {
+  const { t } = useTranslation();
   const tw = useTailwind();
   return (
     <ScrollView {...props}>
@@ -23,6 +24,7 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onIt
             <PhotoEffectListItem
               key={item.id}
               bottomDivider={index < value.length - 1}
+              deleteButtonLabel={t('Delete')}
               removable
               showSwitch
               onChange={values => onItemChange?.(values, index)}
@@ -54,6 +56,7 @@ const availableEffects: Array<PhotoEffect> = [{ id: 'grayscale', configurable: f
 const PhotoEffectListItem: React.FC<
   PhotoEffect &
     ListItemProps & {
+      deleteButtonLabel?: string;
       onChange?: (values: Partial<PhotoEffect>) => void;
       onPress?: (event: GestureResponderEvent) => void;
       onRemove?: () => void;
@@ -63,6 +66,7 @@ const PhotoEffectListItem: React.FC<
 > = ({
   bottomDivider,
   configurable,
+  deleteButtonLabel,
   descriptionKey,
   enabled,
   name,
@@ -91,7 +95,7 @@ const PhotoEffectListItem: React.FC<
         <Button
           buttonStyle={tw`min-h-full`}
           containerStyle={tw`bg-red-600 rounded-none`}
-          title={t('Delete')}
+          title={deleteButtonLabel}
           titleStyle={tw`text-white`}
           type="clear"
           onPress={onRemove}
