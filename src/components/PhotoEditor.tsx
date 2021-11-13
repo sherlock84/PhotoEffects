@@ -1,13 +1,13 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Modal, SafeAreaView, View, ViewProps } from 'react-native';
+import { ActivityIndicator, Modal, SafeAreaView, StyleSheet, View, ViewProps } from 'react-native';
 import { Button, ButtonProps, ListItem } from 'react-native-elements';
 import { map, mapTo, mergeWith } from 'rxjs';
 import { useEventObservable, useStateBehavior, useSubscriber, useTailwind } from '../hooks';
 import OCVImage from '../native/OCVImage';
 import { useAppDispatch, useAppSelector } from '../store';
 import { addEffect, selectEffects, selectNativeEffects, updateEffect } from '../store/PhotoEditor';
-import PanZoomView from './PanZoomView';
+import PanZoomView, { PanZoomViewHandle } from './PanZoomView';
 import PhotoEffectList from './PhotoEffectList';
 
 export type PhotoScale = 'FitToScreen' | number;
@@ -29,9 +29,9 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
   useSubscriber(loadStart$.pipe(mergeWith(postProcessStart$), mapTo(true)), showActivityIndicator$);
   useSubscriber(loadEnd$.pipe(mergeWith(postProcessEnd$), mapTo(false)), showActivityIndicator$);
 
-  const panZoomView = React.useRef<PanZoomView>(null);
+  const panZoomView = React.useRef<PanZoomViewHandle>(null);
   const resetView = React.useCallback(() => {
-    panZoomView.current?.resetViewport();
+    panZoomView.current?.resetView();
   }, []);
 
   const dispatch = useAppDispatch();
@@ -47,7 +47,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
 
   return (
     <View ref={forwardedRef} style={[tw`flex-1`, style]} {...props}>
-      <PanZoomView objectHeight={photo?.height} objectWidth={photo?.width} ref={panZoomView} style={tw`flex-1`}>
+      <PanZoomView ref={panZoomView} objectHeight={photo?.height} objectWidth={photo?.width} style={tw`flex-1`}>
         {photo && (
           <OCVImage
             effects={nativeEffects}
@@ -58,7 +58,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
             resizeMode="contain"
             showOriginalImage
             source={photo}
-            style={tw`flex-1`}
+            style={StyleSheet.absoluteFill}
           />
         )}
       </PanZoomView>
