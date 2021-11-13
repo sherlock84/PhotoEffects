@@ -6,7 +6,14 @@ import { map, mapTo, mergeWith } from 'rxjs';
 import { useEventObservable, useStateBehavior, useSubscriber, useTailwind } from '../hooks';
 import OCVImage from '../native/OCVImage';
 import { useAppDispatch, useAppSelector } from '../store';
-import { addEffect, removeEffect, selectEffects, selectNativeEffects, updateEffect } from '../store/PhotoEditor';
+import {
+  addEffect,
+  clearViewState,
+  removeEffect,
+  selectEffects,
+  selectNativeEffects,
+  updateEffect,
+} from '../store/PhotoEditor';
 import PanZoomView, { PanZoomViewHandle } from './PanZoomView';
 import PhotoEffectList from './PhotoEffectList';
 
@@ -43,6 +50,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
     const hideEffectList = React.useCallback(() => showEffectList$.next(false), [showEffectList$]);
     const showEffectList = React.useCallback(() => showEffectList$.next(true), [showEffectList$]);
     const dispatchAddEffect = React.useCallback((effect: PhotoEffect) => dispatch(addEffect({ effect })), [dispatch]);
+    const dispatchClearViewState = React.useCallback(() => dispatch(clearViewState()), [dispatch]);
     const dispatchRemoveEffect = React.useCallback(
       (effect: PhotoEffect, index: number) => dispatch(removeEffect({ effect, index })),
       [dispatch],
@@ -51,6 +59,10 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
       (effect: Partial<PhotoEffect>, index: number) => dispatch(updateEffect({ effect, index })),
       [dispatch],
     );
+
+    React.useEffect(() => {
+      dispatchClearViewState();
+    }, [dispatchClearViewState]);
 
     return (
       <View ref={forwardedRef} style={[tw`flex-1`, style]} {...props}>

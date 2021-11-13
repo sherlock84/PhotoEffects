@@ -14,6 +14,7 @@ import { OCVImageEffect } from '../native/OCVImage';
 
 interface PhotoEditorCaseReducers extends SliceCaseReducers<PhotoEditorState> {
   addEffect: CaseReducer<PhotoEditorState, PayloadAction<{ effect: PhotoEffect }>>;
+  clearViewState: CaseReducer<PhotoEditorState>;
   removeEffect: CaseReducer<PhotoEditorState, PayloadAction<{ effect: PhotoEffect; index: number }>>;
   updateEffect: CaseReducer<PhotoEditorState, PayloadAction<{ effect: Partial<PhotoEffect>; index: number }>>;
 }
@@ -29,6 +30,9 @@ const photoEditor = createSlice<PhotoEditorState, PhotoEditorCaseReducers>({
     addEffect(state, { payload: { effect } }) {
       state.effects.push({ enabled: true, ...effect });
     },
+    clearViewState(state) {
+      state.effects = [];
+    },
     removeEffect(state, { payload: { index } }) {
       state.effects.splice(index, 1);
     },
@@ -40,7 +44,7 @@ const photoEditor = createSlice<PhotoEditorState, PhotoEditorCaseReducers>({
 });
 
 export default photoEditor.reducer;
-export const { addEffect, removeEffect, updateEffect } = photoEditor.actions;
+export const { addEffect, clearViewState, removeEffect, updateEffect } = photoEditor.actions;
 
 export const photoEditorEpic: Epic<AnyAction, AnyAction, RootState> = () => EMPTY;
 
