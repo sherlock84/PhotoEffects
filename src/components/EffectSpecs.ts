@@ -1,3 +1,5 @@
+import { BorderTypes } from '../native/OCVImage';
+
 const effectSpecs: Array<PhotoEffectSpec> = [
   {
     configurable: true,
@@ -5,7 +7,7 @@ const effectSpecs: Array<PhotoEffectSpec> = [
     defaultOptions: {
       anchorPointX: -1,
       anchorPointY: -1,
-      borderType: 4,
+      borderType: BorderTypes.BORDER_DEFAULT,
       kernelSizeHeight: 3,
       kernelSizeWidth: 3,
       numberOfPasses: 1,
