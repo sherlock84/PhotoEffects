@@ -27,7 +27,7 @@ export function useBehaviorSubject<Value>(value: Value) {
   return behaviorSubjectRef.current;
 }
 
-export function useEventObservable<EventArgs>(...eventHandlers: ((event: EventArgs) => any)[]) {
+export function useEventObservable<EventArgs>(...eventHandlers: (((event: EventArgs) => any) | undefined)[]) {
   const subjectRef = React.useRef(new Subject<EventArgs>());
   const emitEvent = React.useCallback((event: EventArgs) => subjectRef.current.next(event), []);
   const observable = React.useMemo(() => subjectRef.current.asObservable(), []);
