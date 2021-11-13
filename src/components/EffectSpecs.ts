@@ -8,6 +8,7 @@ const effectSpecs: Array<PhotoEffectSpec> = [
       borderType: 4,
       kernelSizeHeight: 3,
       kernelSizeWidth: 3,
+      numberOfPasses: 1,
     },
   },
   { configurable: false, name: 'flip' },
