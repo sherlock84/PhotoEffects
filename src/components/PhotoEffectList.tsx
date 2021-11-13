@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { GestureResponderEvent, Switch, Text, View, ViewProps } from 'react-native';
-import { ListItem, ListItemProps } from 'react-native-elements';
+import { Button, ListItem, ListItemProps } from 'react-native-elements';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useTailwind } from '../hooks';
 
@@ -12,7 +12,7 @@ export interface EffectListProps extends ViewProps {
   value?: PhotoEffect[];
 }
 
-const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, value = [], ...props }) => {
+const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onItemRemoved, value = [], ...props }) => {
   const tw = useTailwind();
   return (
     <ScrollView>
@@ -23,8 +23,10 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, valu
             <PhotoEffectListItem
               key={index}
               bottomDivider={index < value.length - 1}
-              onChange={values => onItemChange?.(values, index)}
+              removable
               showSwitch
+              onChange={values => onItemChange?.(values, index)}
+              onRemove={() => onItemRemoved?.(item, index)}
               {...item}
             />
           ))}
@@ -54,18 +56,50 @@ const PhotoEffectListItem: React.FC<
     ListItemProps & {
       onChange?: (values: Partial<PhotoEffect>) => void;
       onPress?: (event: GestureResponderEvent) => void;
+      onRemove?: () => void;
+      removable?: boolean;
       showSwitch?: boolean;
     }
-> = ({ bottomDivider, configurable, descriptionKey, enabled, name, onChange, options, showSwitch, ...props }) => {
+> = ({
+  bottomDivider,
+  configurable,
+  descriptionKey,
+  enabled,
+  name,
+  onChange,
+  onPress,
+  onRemove,
+  options,
+  removable,
+  showSwitch,
+  ...props
+}) => {
   const { t } = useTranslation('effects');
   const tw = useTailwind();
+  const handlePress = React.useCallback((event: GestureResponderEvent) => onPress?.(event), [onPress]);
   const handleSwitchChange = React.useCallback((value: boolean) => onChange?.({ enabled: value }), [onChange]);
+  const ListItemComponent = removable ? ListItem.Swipeable : ListItem;
   return (
-    <ListItem
-      containerStyle={tw.style('bg-transparent dark:border-white/10 border-black/10', bottomDivider && 'border-b')}
+    <ListItemComponent
+      activeOpacity={0.9}
+      containerStyle={tw.style(
+        'dark:bg-black bg-white dark:border-white/10 border-black/10',
+        bottomDivider && 'border-b',
+      )}
       hasTVPreferredFocus={false}
+      leftContent={
+        <Button
+          buttonStyle={tw`min-h-full`}
+          containerStyle={tw`bg-red-600 rounded-none`}
+          title={t('Delete')}
+          titleStyle={tw`text-white`}
+          type="clear"
+          onPress={onRemove}
+        />
+      }
       tvParallaxProperties
-      underlayColor={tw.prefixMatch('dark') ? tw.color('bg-white/30') : tw.color('bg-black/30')}
+      underlayColor={tw.prefixMatch('dark') ? tw.color('bg-white') : tw.color('bg-black')}
+      onPress={handlePress}
       {...props}
     >
       {showSwitch && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
@@ -79,7 +113,7 @@ const PhotoEffectListItem: React.FC<
         <Text style={tw`dark:text-white/50 text-black/50`}>{options.valuePreviewAsText}</Text>
       )}
       {configurable && <ListItem.Chevron tvParallaxProperties />}
-    </ListItem>
+    </ListItemComponent>
   );
 };
 
