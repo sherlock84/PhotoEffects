@@ -99,7 +99,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(
               onItemAdded={dispatchAddEffect}
               onItemChange={dispatchUpdateEffect}
               onItemRemoved={dispatchRemoveEffect}
-              style={tw`flex-1 mx-5 mb-5 bg-transparent`}
+              style={tw`flex-1 px-5 mb-5 bg-transparent`}
               value={effects}
             />
           </SafeAreaView>
