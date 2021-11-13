@@ -51,12 +51,5 @@ export const photoEditorEpic: Epic<AnyAction, AnyAction, RootState> = () => EMPT
 const selectSlice: Selector<RootState, PhotoEditorState> = state => state.photoEditor;
 export const selectEffects = createSelector(selectSlice, state => state.effects);
 export const selectNativeEffects = createSelector(selectEffects, effects =>
-  effects
-    .filter(effect => effect.enabled)
-    .map<OCVImageEffect>(({ name }) => {
-      switch (name) {
-        default:
-          return name;
-      }
-    }),
+  effects.filter(effect => effect.enabled).map(({ name, options }) => ({ name, options } as OCVImageEffect)),
 );

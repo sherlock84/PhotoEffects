@@ -1,17 +1,34 @@
 import React from 'react';
-import { ImageProps, requireNativeComponent } from 'react-native';
+import { ImageProps, NativeModules, requireNativeComponent } from 'react-native';
+
+export type OCVImageViewManagerType = {
+  BorderTypes: {
+    BORDER_CONSTANT: number;
+    BORDER_DEFAULT: number;
+    BORDER_ISOLATED: number;
+    BORDER_REFLECT: number;
+    BORDER_REFLECT101: number;
+    BORDER_REFLECT_101: number;
+    BORDER_REPLICATE: number;
+    BORDER_WRAP: number;
+    BORDER_TRANSPARENT: number;
+  };
+};
+
+const { OCVImageViewManager } = NativeModules as { OCVImageViewManager: OCVImageViewManagerType };
+
+export const { BorderTypes } = OCVImageViewManager;
 
 export type OCVIntrisicImageEffects = {
-  flip: never;
-  fliph: never;
-  flipv: never;
-  grayscale: never;
+  blur: BlurOptions;
+  flip: undefined;
+  fliph: undefined;
+  flipv: undefined;
+  grayscale: undefined;
 };
 
 export type OCVImageEffect = {
-  [K in keyof OCVIntrisicImageEffects]: OCVIntrisicImageEffects[K] extends never
-    ? K
-    : { name: K; options?: OCVIntrisicImageEffects[K] };
+  [K in keyof OCVIntrisicImageEffects]: { name: K; options?: OCVIntrisicImageEffects[K] };
 }[keyof OCVIntrisicImageEffects];
 
 export interface OCVImageProps extends ImageProps {
@@ -33,3 +50,16 @@ const OCVImage: React.FC<OCVImageProps> = ({ effects = [], source, ...props }) =
 };
 
 export default React.memo(OCVImage);
+
+export type BorderType = {
+  [K in keyof typeof BorderTypes]: typeof BorderTypes[K];
+}[keyof typeof BorderTypes];
+
+export interface BlurOptions {
+  anchorPointX?: number;
+  anchorPointY?: number;
+  borderType?: BorderType;
+  kernelSizeHeight?: number;
+  kernelSizeWidth?: number;
+  numberOfPasses?: number;
+}

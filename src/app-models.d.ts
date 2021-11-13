@@ -8,28 +8,25 @@ declare global {
    */
   interface Photo extends Asset {}
 
-  interface PhotoEffect {
-    id: string;
+  interface PhotoEffectSpec {
     configurable?: boolean;
+    defaultOptions?: OCVIntrisicImageEffects[this['name']];
     descriptionKey?: string;
-    enabled?: boolean;
     name: keyof OCVIntrisicImageEffects;
-    options?: PhotoEffectOptions<OCVIntrisicImageEffects[this['name']]>;
+    optionHelperKeys?: PhotoEffectOptionSpecs<OCVIntrisicImageEffects[this['name']]>;
+  }
+
+  interface PhotoEffect extends PhotoEffectSpec {
+    id: string;
+    enabled?: boolean;
+    options?: OCVIntrisicImageEffects[this['name']];
   }
 
   interface PhotoEffectSection {
     headerKey: 'Available' | 'InUse';
   }
 
-  type PhotoEffectOptions<Options> = Options extends never
-    ? never
-    : { [Option in keyof Options]?: PhotoEffectOption<Option> } & { valuePreviewAsText?: string };
-
-  interface PhotoEffectOption<Option> {
-    descriptionKey?: string;
-    name: Option;
-    valueAsString?: string;
-  }
+  type PhotoEffectOptionSpecs<Options> = Options extends never ? never : Record<keyof Options, string>;
 
   interface PhotoEditorState {
     effects: PhotoEffect[];

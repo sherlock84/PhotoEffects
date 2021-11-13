@@ -3,9 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { GestureResponderEvent, ScrollViewProps, Switch, Text, View } from 'react-native';
 import { Button, ListItem, ListItemProps } from 'react-native-elements';
 import { ScrollView } from 'react-native-gesture-handler';
-import availableEffects from '../effects.json';
 import { useTailwind } from '../hooks';
-import { OCVIntrisicImageEffects } from '../native/OCVImage';
+import availableEffects from './EffectSpecs';
 
 export interface EffectListProps extends ScrollViewProps {
   onItemAdded?: (value: PhotoEffect) => void;
@@ -27,8 +26,8 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onIt
               key={item.id}
               bottomDivider={index < value.length - 1}
               deleteButtonLabel={t('Delete')}
+              editable
               removable
-              showSwitch
               onChange={values => onItemChange?.(values, index)}
               onRemove={() => onItemRemoved?.(item, index)}
               {...item}
@@ -38,14 +37,11 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onIt
       )}
       <AvailableSectionHeader />
       <View style={tw`dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
-        {availableEffects.map(({ name, ...item }, index) => (
+        {availableEffects.map((item, index) => (
           <PhotoEffectListItem
-            key={`${name}-${index}`}
+            key={index}
             bottomDivider={index < availableEffects.length - 1}
-            name={name as keyof OCVIntrisicImageEffects}
-            onPress={() =>
-              onItemAdded?.({ ...item, id: `${name}-${Date.now()}`, name: name as keyof OCVIntrisicImageEffects })
-            }
+            onPress={() => onItemAdded?.({ ...item, id: `${item.name}-${Date.now()}`, options: item.defaultOptions })}
             {...item}
           />
         ))}
@@ -60,6 +56,7 @@ const PhotoEffectListItem: React.FC<
   Omit<PhotoEffect, 'id'> &
     ListItemProps & {
       deleteButtonLabel?: string;
+      editable?: boolean;
       onChange?: (values: Partial<PhotoEffect>) => void;
       onPress?: (event: GestureResponderEvent) => void;
       onRemove?: () => void;
@@ -71,6 +68,7 @@ const PhotoEffectListItem: React.FC<
   configurable,
   deleteButtonLabel,
   descriptionKey,
+  editable,
   enabled,
   name,
   onChange,
@@ -78,7 +76,6 @@ const PhotoEffectListItem: React.FC<
   onRemove,
   options,
   removable,
-  showSwitch,
   ...props
 }) => {
   const { t } = useTranslation('effects');
@@ -109,7 +106,7 @@ const PhotoEffectListItem: React.FC<
       onPress={handlePress}
       {...props}
     >
-      {showSwitch && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
+      {editable && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
       <ListItem.Content style={tw`bg-transparent`}>
         <ListItem.Title style={tw`dark:text-white text-black`}>{t(name)}</ListItem.Title>
         {descriptionKey && (
@@ -119,7 +116,7 @@ const PhotoEffectListItem: React.FC<
       {options && (options as any).valuePreviewAsText && (
         <Text style={tw`dark:text-white/50 text-black/50`}>{(options as any).valuePreviewAsText}</Text>
       )}
-      {configurable && <ListItem.Chevron tvParallaxProperties />}
+      {editable && configurable && <ListItem.Chevron tvParallaxProperties />}
     </ListItemComponent>
   );
 };

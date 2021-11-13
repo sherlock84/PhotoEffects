@@ -4,6 +4,8 @@
 #import <opencv2/Imgproc.h>
 #import <opencv2/Mat.h>
 #import <opencv2/Mat+Converters.h>
+#import <opencv2/Point2i.h>
+#import <opencv2/Size2i.h>
 
 #import "OCVImageView.h"
 #import <CoreGraphics/CoreGraphics.h>
@@ -86,43 +88,85 @@
         Mat *mat = [[Mat alloc] initWithUIImage:[image normalizedImage]
                                      alphaExist:CGColorSpaceGetNumberOfComponents(CGImageGetColorSpace(image.CGImage)) > 3];
         
-        for (id effect in self->_effects) {
-            if ([effect isKindOfClass:[NSString class]])
+        try
+        {
+            for (id effect in self->_effects)
             {
-                NSString *effectName = [(NSString *)effect stringByAppendingString:@":"];
-                SEL selector = NSSelectorFromString(effectName);
-                IMP method = [self methodForSelector:selector];
-                Mat * (*applyEffects)(id, SEL, Mat *) = (Mat * (*) (id, SEL, Mat *))method;
-                mat = applyEffects(self, selector, mat);
+                if ([effect isKindOfClass:[NSString class]])
+                {
+                    NSString *effectName = [(NSString *)effect stringByAppendingString:@":"];
+                    SEL selector = NSSelectorFromString(effectName);
+                    IMP method = [self methodForSelector:selector];
+                    Mat * (*applyEffects)(id, SEL, Mat *) = (Mat * (*) (id, SEL, Mat *))method;
+                    mat = applyEffects(self, selector, mat);
+                }
+                else
+                {
+                    NSDictionary *effectInfo = (NSDictionary *)effect;
+                    NSString *effectName = [[effectInfo valueForKey:@"name"] stringByAppendingString:@":withOptions:"];
+                    NSDictionary *options = [effectInfo valueForKey:@"options"];
+                    SEL selector = NSSelectorFromString(effectName);
+                    IMP method = [self methodForSelector:selector];
+                    Mat * (*applyEffects)(id, SEL, Mat *, NSDictionary *) = (Mat * (*) (id, SEL, Mat *, NSDictionary *))method;
+                    mat = applyEffects(self, selector, mat, options);
+                }
             }
-            else
-            {
-                NSDictionary *effectInfo = (NSDictionary *)effect;
-                NSString *effectName = [[effectInfo valueForKey:@"name"] stringByAppendingString:@":withOptions:"];
-                NSDictionary *options = [effectInfo valueForKey:@"options"];
-                SEL selector = NSSelectorFromString(effectName);
-                IMP method = [self methodForSelector:selector];
-                Mat * (*applyEffects)(id, SEL, Mat *, NSDictionary *) = (Mat * (*) (id, SEL, Mat *, NSDictionary *))method;
-                mat = applyEffects(self, selector, mat, options);
-            }
+            
+            UIImage *result = [mat toUIImage];
+            
+            RCTExecuteOnMainQueue(^{
+                [super updateWithImage:result];
+                
+                if (self->_onPostProcessEnd)
+                {
+                    self->_onPostProcessEnd(nil);
+                }
+            });
         }
-        
-        UIImage *result = [mat toUIImage];
-        
-        RCTExecuteOnMainQueue(^{
-            [super updateWithImage:result];
+        catch (cv::Exception exception) {
+            RCTLogError(@"An exception has occurred during post processing the image. Code = %d, Message = %@.",
+                        exception.code, [NSString  stringWithCString:exception.msg.c_str() encoding:[NSString defaultCStringEncoding]]);
             
             if (self->_onPostProcessEnd)
             {
                 self->_onPostProcessEnd(nil);
             }
-        });
+        }
     });
 }
 
 #pragma mark Effects implementation
 
+- (Mat *)blur:(Mat *)mat
+{
+    return [self blur:mat withOptions:nil];
+}
+
+- (Mat *)blur:(Mat *)mat withOptions:(NSDictionary<NSString *, NSValue *> *)options
+{
+    NSNumber *anchorPointX = (NSNumber *)[options valueForKey:@"anchorPointX"] ?: [NSNumber numberWithInt:-1];
+    NSNumber *anchorPointY = (NSNumber *)[options valueForKey:@"anchorPointY"] ?: [NSNumber numberWithInt:-1];
+    NSNumber *borderType = (NSNumber *)[options valueForKey:@"borderType"] ?: @(BORDER_DEFAULT);
+    NSNumber *kernelSizeWidth = (NSNumber *)[options valueForKey:@"kernelSizeWidth"] ?: [NSNumber numberWithInt:3];
+    NSNumber *kernelSizeHeight = (NSNumber *)[options valueForKey:@"kernelSizeHeight"] ?: [NSNumber numberWithInt:3];
+    NSNumber *numberOfPasses = (NSNumber *)[options valueForKey:@"numberOfPasses"] ?: [NSNumber numberWithInt:1];
+    
+    Size2i *ksize = [[Size2i alloc] initWithVals:@[kernelSizeWidth, kernelSizeHeight]];
+    Point2i *anchor = [[Point2i alloc] initWithVals:@[anchorPointX, anchorPointY]];
+    
+    for (int i = 0; i < [numberOfPasses intValue]; i++) {
+        [Imgproc blur:mat dst:mat ksize:ksize anchor:anchor borderType:(BorderTypes)[borderType intValue]];
+    }
+    
+    return mat;
+}
+
 - (Mat *)flip:(Mat *)mat
+{
+    return [self flip:mat withOptions:nil];
+}
+
+- (Mat *)flip:(Mat *)mat withOptions:(NSDictionary *)__unused options
 {
     [Core flip:mat dst:mat flipCode:-1];
     return mat;
@@ -130,17 +174,32 @@
 
 - (Mat *)fliph:(Mat *)mat
 {
+    return [self fliph:mat withOptions:nil];
+}
+
+- (Mat *)fliph:(Mat *)mat withOptions:(NSDictionary *)__unused options
+{
     [Core flip:mat dst:mat flipCode:1];
     return mat;
 }
 
 - (Mat *)flipv:(Mat *)mat
 {
+    return [self flipv:mat withOptions:nil];
+}
+
+- (Mat *)flipv:(Mat *)mat withOptions:(NSDictionary *)__unused options
+{
     [Core flip:mat dst:mat flipCode:0];
     return mat;
 }
 
 - (Mat *)grayscale:(Mat *)mat
+{
+    return [self grayscale:mat withOptions:nil];
+}
+
+- (Mat *)grayscale:(Mat *)mat withOptions:(NSDictionary *)__unused options
 {
     if ([mat channels] > 1)
     {

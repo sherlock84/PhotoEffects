@@ -1,3 +1,5 @@
+#import <opencv2/Core.h>
+
 #import "OCVImageView.h"
 #import "OCVImageViewManager.h"
 
@@ -13,6 +15,28 @@ RCT_EXPORT_VIEW_PROPERTY(showOriginalImage, BOOL)
 - (UIView *)view
 {
     return [[OCVImageView alloc] initWithBridge:self.bridge];
+}
+
+- (NSDictionary *)constantsToExport
+{
+    return @{
+        @"BorderTypes": @{
+            @"BORDER_CONSTANT": @(BORDER_CONSTANT),
+            @"BORDER_DEFAULT": @(BORDER_DEFAULT),
+            @"BORDER_ISOLATED": @(BORDER_ISOLATED),
+            @"BORDER_REFLECT": @(BORDER_REFLECT),
+            @"BORDER_REFLECT101": @(BORDER_REFLECT101),
+            @"BORDER_REFLECT_101": @(BORDER_REFLECT_101),
+            @"BORDER_REPLICATE": @(BORDER_REPLICATE),
+            @"BORDER_WRAP": @(BORDER_WRAP),
+            @"BORDER_TRANSPARENT": @(BORDER_TRANSPARENT),
+        },
+    };
+}
+
++ (BOOL)requiresMainQueueSetup
+{
+    return YES;
 }
 
 @end

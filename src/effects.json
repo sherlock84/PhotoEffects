@@ -1,6 +1,0 @@
-[
-  { "configurable": false, "name": "flip" },
-  { "configurable": false, "name": "fliph" },
-  { "configurable": false, "name": "flipv" },
-  { "configurable": false, "name": "grayscale" }
-]
