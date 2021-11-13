@@ -120,6 +120,26 @@
     });
 }
 
+#pragma mark Effects implementation
+
+- (Mat *)flip:(Mat *)mat
+{
+    [Core flip:mat dst:mat flipCode:-1];
+    return mat;
+}
+
+- (Mat *)fliph:(Mat *)mat
+{
+    [Core flip:mat dst:mat flipCode:1];
+    return mat;
+}
+
+- (Mat *)flipv:(Mat *)mat
+{
+    [Core flip:mat dst:mat flipCode:0];
+    return mat;
+}
+
 - (Mat *)grayscale:(Mat *)mat
 {
     if ([mat channels] > 1)

@@ -53,10 +53,8 @@ export const selectEffects = createSelector(selectSlice, state => state.effects)
 export const selectNativeEffects = createSelector(selectEffects, effects =>
   effects
     .filter(effect => effect.enabled)
-    .map<OCVImageEffect>(({ name, options }) => {
+    .map<OCVImageEffect>(({ name }) => {
       switch (name) {
-        case 'rotate':
-          return { name, options: { angle: Number(options?.angle?.valueAsString) || 0 } };
         default:
           return name;
       }

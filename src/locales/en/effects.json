@@ -1,3 +1,6 @@
 {
+  "flip": "Flip Diagonally",
+  "fliph": "Flip Horizontally",
+  "flipv": "Flip Vertically",
   "grayscale": "Grayscale"
 }

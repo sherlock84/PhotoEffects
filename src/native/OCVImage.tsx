@@ -2,8 +2,10 @@ import React from 'react';
 import { ImageProps, requireNativeComponent } from 'react-native';
 
 export type OCVIntrisicImageEffects = {
+  flip: never;
+  fliph: never;
+  flipv: never;
   grayscale: never;
-  rotate: RotateOptions;
 };
 
 export type OCVImageEffect = {
@@ -31,7 +33,3 @@ const OCVImage: React.FC<OCVImageProps> = ({ effects = [], source, ...props }) =
 };
 
 export default React.memo(OCVImage);
-
-export interface RotateOptions {
-  angle?: number;
-}

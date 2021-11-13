@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { GestureResponderEvent, ScrollViewProps, Switch, Text, View } from 'react-native';
 import { Button, ListItem, ListItemProps } from 'react-native-elements';
 import { ScrollView } from 'react-native-gesture-handler';
+import availableEffects from '../effects.json';
 import { useTailwind } from '../hooks';
+import { OCVIntrisicImageEffects } from '../native/OCVImage';
 
 export interface EffectListProps extends ScrollViewProps {
   onItemAdded?: (value: PhotoEffect) => void;
@@ -36,11 +38,14 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onIt
       )}
       <AvailableSectionHeader />
       <View style={tw`dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
-        {availableEffects.map((item, index) => (
+        {availableEffects.map(({ name, ...item }, index) => (
           <PhotoEffectListItem
-            key={`${item.name}-${index}`}
+            key={`${name}-${index}`}
             bottomDivider={index < availableEffects.length - 1}
-            onPress={() => onItemAdded?.({ ...item, id: `${item.name}-${value.length}` })}
+            name={name as keyof OCVIntrisicImageEffects}
+            onPress={() =>
+              onItemAdded?.({ ...item, id: `${name}-${Date.now()}`, name: name as keyof OCVIntrisicImageEffects })
+            }
             {...item}
           />
         ))}
@@ -51,10 +56,8 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onIt
 
 export default React.memo(EffectList);
 
-const availableEffects: Array<PhotoEffect> = [{ id: 'grayscale', configurable: false, name: 'grayscale' }];
-
 const PhotoEffectListItem: React.FC<
-  PhotoEffect &
+  Omit<PhotoEffect, 'id'> &
     ListItemProps & {
       deleteButtonLabel?: string;
       onChange?: (values: Partial<PhotoEffect>) => void;
@@ -113,8 +116,8 @@ const PhotoEffectListItem: React.FC<
           <ListItem.Subtitle style={tw`dark:text-white text-black`}>{t(descriptionKey)}</ListItem.Subtitle>
         )}
       </ListItem.Content>
-      {options && options.valuePreviewAsText && (
-        <Text style={tw`dark:text-white/50 text-black/50`}>{options.valuePreviewAsText}</Text>
+      {options && (options as any).valuePreviewAsText && (
+        <Text style={tw`dark:text-white/50 text-black/50`}>{(options as any).valuePreviewAsText}</Text>
       )}
       {configurable && <ListItem.Chevron tvParallaxProperties />}
     </ListItemComponent>
