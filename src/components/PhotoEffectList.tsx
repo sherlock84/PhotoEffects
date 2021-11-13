@@ -1,11 +1,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { GestureResponderEvent, Switch, Text, View, ViewProps } from 'react-native';
+import { GestureResponderEvent, ScrollViewProps, Switch, Text, View } from 'react-native';
 import { Button, ListItem, ListItemProps } from 'react-native-elements';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useTailwind } from '../hooks';
 
-export interface EffectListProps extends ViewProps {
+export interface EffectListProps extends ScrollViewProps {
   onItemAdded?: (value: PhotoEffect) => void;
   onItemChange?: (value: Partial<PhotoEffect>, index: number) => void;
   onItemRemoved?: (value: PhotoEffect, index: number) => void;
@@ -15,13 +15,13 @@ export interface EffectListProps extends ViewProps {
 const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onItemRemoved, value = [], ...props }) => {
   const tw = useTailwind();
   return (
-    <ScrollView>
-      <View {...props}>
-        <InUseSectionHeader isEmpty={value.length === 0} />
-        <View style={tw`dark:bg-black bg-white dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
+    <ScrollView {...props}>
+      <InUseSectionHeader isEmpty={value.length === 0} />
+      {value.length > 0 && (
+        <View style={tw`dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
           {value.map((item, index) => (
             <PhotoEffectListItem
-              key={index}
+              key={item.id}
               bottomDivider={index < value.length - 1}
               removable
               showSwitch
@@ -31,17 +31,17 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onIt
             />
           ))}
         </View>
-        <AvailableSectionHeader />
-        <View style={tw`dark:bg-black bg-white dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
-          {availableEffects.map((item, index) => (
-            <PhotoEffectListItem
-              key={index}
-              bottomDivider={index < availableEffects.length - 1}
-              onPress={() => onItemAdded?.(item)}
-              {...item}
-            />
-          ))}
-        </View>
+      )}
+      <AvailableSectionHeader />
+      <View style={tw`dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
+        {availableEffects.map((item, index) => (
+          <PhotoEffectListItem
+            key={`${item.name}-${index}`}
+            bottomDivider={index < availableEffects.length - 1}
+            onPress={() => onItemAdded?.({ ...item, id: `${item.name}-${value.length}` })}
+            {...item}
+          />
+        ))}
       </View>
     </ScrollView>
   );
@@ -49,7 +49,7 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onIt
 
 export default React.memo(EffectList);
 
-const availableEffects: Array<PhotoEffect> = [{ configurable: false, name: 'grayscale' }];
+const availableEffects: Array<PhotoEffect> = [{ id: 'grayscale', configurable: false, name: 'grayscale' }];
 
 const PhotoEffectListItem: React.FC<
   PhotoEffect &
@@ -103,7 +103,7 @@ const PhotoEffectListItem: React.FC<
       {...props}
     >
       {showSwitch && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
-      <ListItem.Content>
+      <ListItem.Content style={tw`bg-transparent`}>
         <ListItem.Title style={tw`dark:text-white text-black`}>{t(name)}</ListItem.Title>
         {descriptionKey && (
           <ListItem.Subtitle style={tw`dark:text-white text-black`}>{t(descriptionKey)}</ListItem.Subtitle>

@@ -9,6 +9,7 @@ declare global {
   interface Photo extends Asset {}
 
   interface PhotoEffect {
+    id: string;
     configurable?: boolean;
     descriptionKey?: string;
     enabled?: boolean;
