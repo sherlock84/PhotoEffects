@@ -76,20 +76,16 @@ const PanZoomView = React.forwardRef<PanZoomViewHandle, PanZoomViewProps>(
     });
 
     const pinchGestureEvent = useAnimatedGestureHandler<PinchGestureHandlerGestureEvent>({
-      onStart(event) {
+      onActive(event) {
         focalX.value = event.focalX;
         focalY.value = event.focalY;
-      },
-      onActive(event) {
         scale.value = event.scale;
       },
       onEnd(event) {
-        translateX.value -= ((centerX.value - focalX.value) * (1 - event.scale)) / (event.scale * scaleBase.value);
-        translateY.value -= ((centerY.value - focalY.value) * (1 - event.scale)) / (event.scale * scaleBase.value);
+        translateX.value -= ((centerX.value - event.focalX) * (1 - event.scale)) / (event.scale * scaleBase.value);
+        translateY.value -= ((centerY.value - event.focalY) * (1 - event.scale)) / (event.scale * scaleBase.value);
         scaleBase.value *= event.scale;
         scale.value = 1;
-        focalX.value = centerX.value;
-        focalY.value = centerY.value;
       },
     });
 
