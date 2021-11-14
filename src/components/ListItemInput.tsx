@@ -1,13 +1,13 @@
 import React from 'react';
-import { TextInput, TextInputProps, View } from 'react-native';
-import { ListItem, ListItemProps } from 'react-native-elements';
+import { View } from 'react-native';
+import { Input, InputProps, ListItem, ListItemProps } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { useTailwind } from '../hooks';
 
 export interface ListItemInputProps extends ListItemProps {
   hasMoreOptions?: boolean;
   helperText?: string;
-  inputProps?: TextInputProps;
+  inputProps?: InputProps;
   label?: string;
 }
 
@@ -32,21 +32,18 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
       underlayColor={tw.prefixMatch('dark') ? tw.color('bg-white/10') : tw.color('bg-black/10')}
       {...props}
     >
-      <ListItem.Content>
-        <View style={tw`flex-row items-baseline`}>
+      <ListItem.Content style={tw`items-stretch`}>
+        <View style={tw`flex-row items-center justify-between`}>
           {label && (
-            <TextInput
-              defaultValue={label}
-              editable={false}
-              style={tw`dark:text-white/80 light:text-black/80 text-base h-[30px]`}
-            />
+            <ListItem.Title style={tw`dark:text-white/80 light:text-black/80 items-center`}>{label}</ListItem.Title>
           )}
-          <TextInput
+          <Input
             clearTextOnFocus={false}
-            style={[
-              inputProps?.style,
-              tw`flex-1 dark:text-white/80 light:text-black/80 ml-5 text-base text-right h-[30px]`,
-            ]}
+            inputContainerStyle={tw`border-b-0`}
+            containerStyle={tw`ml-auto w-1/2 p-0`}
+            inputStyle={[inputProps?.inputStyle, tw`flex-1 dark:text-white/80 light:text-black/80`]}
+            renderErrorMessage={false}
+            textAlign="right"
             {...inputProps}
           />
           {hasMoreOptions && (

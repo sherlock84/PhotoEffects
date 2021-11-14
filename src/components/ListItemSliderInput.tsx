@@ -43,25 +43,22 @@ const ListItemInput: React.FC<ListItemSliderInputProps> = ({
       tvParallaxProperties
       {...props}
     >
-      <View style={tw`flex-1`}>
+      <ListItem.Content style={tw`items-stretch`}>
         <View style={tw`flex-row items-center justify-between`}>
           {label && (
-            <Text {...labelProps} style={[labelProps?.style, tw`dark:text-white/80 light:text-black/80 text-base`]}>
+            <ListItem.Title {...labelProps} style={[labelProps?.style, tw`dark:text-white/80 light:text-black/80`]}>
               {label}
-            </Text>
+            </ListItem.Title>
           )}
           <View style={tw`flex-row w-1/2 items-center`}>
             <Slider
-              style={[inputProps?.style, tw`flex-1 mr-2`]}
+              style={[inputProps?.style, tw`flex-1`]}
               step={1}
               {...inputProps}
               onValueChange={handleValueChange}
             />
             {showValueLabel && (
-              <Text
-                {...valueLabelProps}
-                style={[valueLabelProps?.style, tw`dark:text-white/80 text-black/80 text-base`]}
-              >
+              <Text {...valueLabelProps} style={[valueLabelProps?.style, tw`ml-2 dark:text-white/80 text-black/80`]}>
                 {value}
               </Text>
             )}
@@ -70,7 +67,7 @@ const ListItemInput: React.FC<ListItemSliderInputProps> = ({
         {helperText && (
           <ListItem.Subtitle style={tw`mt-4 text-black/50 dark:text-white/50`}>{helperText}</ListItem.Subtitle>
         )}
-      </View>
+      </ListItem.Content>
     </ListItem>
   );
 };
