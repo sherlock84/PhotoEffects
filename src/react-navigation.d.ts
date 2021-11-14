@@ -21,6 +21,13 @@ declare global {
     NativeStackNavigationProp<HomeRoutes>
   >;
 
+  type ManageEffectsRoutes = {
+    Main: undefined;
+    Options: { effect: PhotoEffect; index: number };
+  };
+
+  type ManageEffectsNavigations = NativeStackNavigationProp<ManageEffectsRoutes>;
+
   type HomeRouteProp<RouteName extends keyof HomeRoutes> = RouteProp<HomeRoutes, RouteName>;
 
   namespace ReactNavigation {

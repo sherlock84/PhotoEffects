@@ -35,7 +35,7 @@ const HomeNavigator: React.FC = () => {
       <Stack.Screen
         name="ManageEffects"
         component={ManageEffectsScreen}
-        options={{ presentation: 'transparentModal', title: t('ManageEffects') }}
+        options={{ headerShown: false, presentation: 'transparentModal', title: t('ManageEffects') }}
       />
     </Stack.Navigator>
   );

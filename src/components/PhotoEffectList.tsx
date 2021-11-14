@@ -9,11 +9,19 @@ import availableEffects from './EffectSpecs';
 export interface EffectListProps extends ScrollViewProps {
   onItemAdded?: (value: PhotoEffect) => void;
   onItemChange?: (value: Partial<PhotoEffect>, index: number) => void;
+  onItemOpen?: (value: PhotoEffect, index: number) => void;
   onItemRemoved?: (value: PhotoEffect, index: number) => void;
   value?: PhotoEffect[];
 }
 
-const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onItemRemoved, value = [], ...props }) => {
+const EffectList: React.FC<EffectListProps> = ({
+  onItemAdded,
+  onItemChange,
+  onItemOpen,
+  onItemRemoved,
+  value = [],
+  ...props
+}) => {
   const { t } = useTranslation();
   const tw = useTailwind();
   return (
@@ -29,6 +37,7 @@ const EffectList: React.FC<EffectListProps> = ({ onItemAdded, onItemChange, onIt
               editable
               removable
               onChange={values => onItemChange?.(values, index)}
+              onPress={() => onItemOpen?.(item, index)}
               onRemove={() => onItemRemoved?.(item, index)}
               {...item}
             />
