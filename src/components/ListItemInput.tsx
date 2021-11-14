@@ -45,7 +45,7 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
             clearTextOnFocus={false}
             style={[
               inputProps?.style,
-              tw`flex-1 dark:text-white/80 light:text-black/80 flex-1 ml-5 text-base text-right h-[30px]`,
+              tw`flex-1 dark:text-white/80 light:text-black/80 ml-5 text-base text-right h-[30px]`,
             ]}
             {...inputProps}
           />
