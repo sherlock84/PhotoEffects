@@ -13,6 +13,7 @@ declare global {
     EditPhotoFromCamera: undefined;
     EditPhotoFromLibrary: undefined;
     EditPhotoFromList: { photo: Photo };
+    ManageEffects: undefined;
   };
 
   type HomeNavigations = CompositeNavigationProp<

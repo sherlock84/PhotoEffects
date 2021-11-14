@@ -1,6 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import ManageEffectsScreen from './screens/ManageEffects';
 import {
   PhotoEditorFromCameraScreen,
   PhotoEditorFromLibraryScreen,
@@ -30,6 +31,11 @@ const HomeNavigator: React.FC = () => {
         name="EditPhotoFromList"
         component={PhotoEditorFromListScreen}
         options={({ route }) => ({ title: t('EditPhoto', { fileName: route.params.photo.fileName }) })}
+      />
+      <Stack.Screen
+        name="ManageEffects"
+        component={ManageEffectsScreen}
+        options={{ presentation: 'transparentModal', title: t('ManageEffects') }}
       />
     </Stack.Navigator>
   );
