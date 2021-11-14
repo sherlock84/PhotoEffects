@@ -30,32 +30,28 @@ const BlurOptionsScreen: React.FC = () => {
 
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'BlurOptions'>>();
   const [_anchorPointX, onAnchorPointXChange, anchorPointX$] = useInputValueObservable(
-    String(
-      typeof params.effect.options?.anchorPointX === 'undefined'
-        ? params.effect.defaultOptions?.anchorPointX
-        : params.effect.options.anchorPointX,
-    ),
+    typeof params.effect.options?.anchorPointX === 'undefined'
+      ? params.effect.defaultOptions?.anchorPointX || -1
+      : params.effect.options.anchorPointX,
   );
   const [_anchorPointY, onAnchorPointYChange, anchorPointY$] = useInputValueObservable(
-    String(
-      typeof params.effect.options?.anchorPointY === 'undefined'
-        ? params.effect.defaultOptions?.anchorPointY
-        : params.effect.options.anchorPointY,
-    ),
+    typeof params.effect.options?.anchorPointY === 'undefined'
+      ? params.effect.defaultOptions?.anchorPointY || -1
+      : params.effect.options.anchorPointY,
   );
   const [_kernelWidth, onKernelWidthChange, kernelWidth$] = useInputValueObservable(
     typeof params.effect.options?.kernelSizeWidth === 'undefined'
-      ? params.effect.defaultOptions?.kernelSizeWidth
+      ? params.effect.defaultOptions?.kernelSizeWidth || 3
       : params.effect.options.kernelSizeWidth,
   );
   const [_kernelHeight, onKernelHeightChange, kernelHeight$] = useInputValueObservable(
     typeof params.effect.options?.kernelSizeHeight === 'undefined'
-      ? params.effect.defaultOptions?.kernelSizeHeight
+      ? params.effect.defaultOptions?.kernelSizeHeight || 3
       : params.effect.options.kernelSizeHeight,
   );
   const [_numberOfPasses, onNumberOfPassesChange, numberOfPasses$] = useInputValueObservable(
     typeof params.effect.options?.numberOfPasses === 'undefined'
-      ? params.effect.defaultOptions?.numberOfPasses
+      ? params.effect.defaultOptions?.numberOfPasses || 1
       : params.effect.options.numberOfPasses,
   );
 
@@ -96,23 +92,29 @@ const BlurOptionsScreen: React.FC = () => {
           .
         </Text>
       </View>
-      <ListItemInput
+      <ListItemSliderInput
         inputProps={{
+          minimumValue: -1 * _kernelWidth,
+          maximumValue: _kernelWidth,
+          step: 1,
           value: _anchorPointX,
-          keyboardType: 'numbers-and-punctuation',
-          onChangeText: onAnchorPointXChange,
+          onValueChange: onAnchorPointXChange,
         }}
         helperText={t('BlurOptionsAnchorPointXHelperText')}
         label={t('BlurOptionsAnchorPointXLabel')}
+        showValueLabel
       />
-      <ListItemInput
+      <ListItemSliderInput
         inputProps={{
-          defaultValue: _anchorPointY,
-          keyboardType: 'numbers-and-punctuation',
-          onChangeText: onAnchorPointYChange,
+          minimumValue: -1 * _kernelHeight,
+          maximumValue: _kernelHeight,
+          step: 1,
+          value: _anchorPointY,
+          onValueChange: onAnchorPointYChange,
         }}
         helperText={t('BlurOptionsAnchorPointYHelperText')}
         label={t('BlurOptionsAnchorPointYLabel')}
+        showValueLabel
       />
       <ListItemInput
         inputProps={{
