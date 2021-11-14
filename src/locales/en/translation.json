@@ -1,7 +1,7 @@
 {
   "Available": "Available",
   "AvailableEffectListHelperText": "Tap on an item below to add an effect to the photo.",
-  "BlurOptionsHelperText": "Blurs an image using the normalized box filter.",
+  "BlurOptionsHelperText": "Blurs an image using the normalized box filter. For more information, please visit ",
   "BlurOptionsAnchorPointXLabel": "Anchor point X",
   "BlurOptionsAnchorPointXHelperText": "Anchor point X. Default value -1 means that the anchor is at the kernel center.",
   "BlurOptionsAnchorPointYLabel": "Anchor point Y",
@@ -30,6 +30,7 @@
   "NoEffectsInUse": "No effects in use.",
   "NotImplemented": "Oops! This feature is not yet available in this version. We are sorry for your inconvenience.",
   "OK": "OK",
+  "OpenCVDocumentation": "OpenCV documentation",
   "PhotoList": "Photos",
   "SelectPhoto": "Select Photo",
   "Settings": "Settings",
