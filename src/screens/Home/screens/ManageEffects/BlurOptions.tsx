@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Platform, PlatformColor, ScrollView, View } from 'react-native';
 import { Text } from 'react-native-elements';
 import ListItemInput from '../../../../components/ListItemInput';
+import ListItemSliderInput from '../../../../components/ListItemSliderInput';
 import { useTailwind } from '../../../../hooks';
 
 // prettier-ignore
@@ -50,20 +51,26 @@ const BlurOptionsScreen: React.FC = () => {
         label={t('BlurOptionsBorderTypeLabel')}
         onPress={() => undefined}
       />
-      <ListItemInput
-        inputProps={{ defaultValue: '3', keyboardType: 'numeric' }}
+      <ListItemSliderInput
+        inputProps={{ value: 3, minimumValue: 3, maximumValue: 9, step: 2 }}
         helperText={t('BlurOptionsKernelWidthHelperText')}
         label={t('BlurOptionsKernelWidthLabel')}
+        showValueLabel
+        valueLabelProps={{ style: tw`w-5 text-right` }}
       />
-      <ListItemInput
-        inputProps={{ defaultValue: '3', keyboardType: 'numeric' }}
+      <ListItemSliderInput
+        inputProps={{ value: 3, minimumValue: 3, maximumValue: 9, step: 2 }}
         helperText={t('BlurOptionsKernelHeightHelperText')}
         label={t('BlurOptionsKernelHeightLabel')}
+        showValueLabel
+        valueLabelProps={{ style: tw`w-5 text-right` }}
       />
-      <ListItemInput
-        inputProps={{ defaultValue: '1', keyboardType: 'numeric' }}
+      <ListItemSliderInput
+        inputProps={{ value: 1, minimumValue: 1, maximumValue: 10 }}
         helperText={t('BlurOptionsNumberOfPassesHelperText')}
         label={t('BlurOptionsNumberOfPassesLabel')}
+        showValueLabel
+        valueLabelProps={{ style: tw`w-5 text-right` }}
       />
     </ScrollView>
   );
