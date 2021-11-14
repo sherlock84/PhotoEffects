@@ -28,6 +28,7 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
       ]}
       hasTVPreferredFocus
       tvParallaxProperties
+      underlayColor={tw.prefixMatch('dark') ? tw.color('bg-white/10') : tw.color('bg-black/10')}
       {...props}
     >
       <ListItem.Content>
