@@ -1,5 +1,6 @@
 import { useNavigation } from '@react-navigation/core';
 import React from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import PhotoEffectList from '../../../../components/PhotoEffectList';
 import { useTailwind } from '../../../../hooks';
 import { useAppDispatch, useAppSelector } from '../../../../store';
@@ -7,6 +8,7 @@ import { addEffect, removeEffect, selectEffects, updateEffect } from '../../../.
 
 const MainScreen: React.FC = () => {
   const tw = useTailwind();
+  const { bottom: safeAreaBottom = 0, left: safeAreaLeft = 0, right: safeAreaRight = 0 } = useSafeAreaInsets();
 
   const navigation = useNavigation<ManageEffectsNavigations>();
   const handleItemOpen = React.useCallback(
@@ -36,7 +38,7 @@ const MainScreen: React.FC = () => {
       onItemChange={dispatchUpdateEffect}
       onItemOpen={handleItemOpen}
       onItemRemoved={dispatchRemoveEffect}
-      style={tw.style('px-5 bg-transparent')}
+      style={tw`px-5 mb-[${safeAreaBottom - 5}] ml-[0${safeAreaLeft}] mr-[0${safeAreaRight}] bg-transparent`}
       value={effects}
     />
   );
