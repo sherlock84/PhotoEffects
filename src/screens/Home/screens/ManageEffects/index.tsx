@@ -43,7 +43,7 @@ const ManageEffectsScreen: React.FC = () => {
       <Stack.Screen
         name="BlurOptionsBorderTypePicker"
         component={BlurOptionsBorderTypePickerScreen}
-        options={({ route }) => ({ title: t('EffectOptions', { name: et(route.params.effect.name) }) })}
+        options={{ title: t('BorderType') }}
       />
     </Stack.Navigator>
   );
