@@ -2,7 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, PlatformColor, ScrollView, View } from 'react-native';
 import { Text } from 'react-native-elements';
-import Input from '../../../../components/Input';
+import ListItemInput from '../../../../components/ListItemInput';
 import { useTailwind } from '../../../../hooks';
 
 // prettier-ignore
@@ -33,41 +33,36 @@ const BlurOptionsScreen: React.FC = () => {
           .
         </Text>
       </View>
-      <Input
-        defaultValue="-1"
+      <ListItemInput
+        inputProps={{ defaultValue: '-1', keyboardType: 'numbers-and-punctuation' }}
         helperText={t('BlurOptionsAnchorPointXHelperText')}
-        keyboardType="numbers-and-punctuation"
         label={t('BlurOptionsAnchorPointXLabel')}
       />
-      <Input
-        defaultValue="-1"
+      <ListItemInput
+        inputProps={{ defaultValue: '-1', keyboardType: 'numbers-and-punctuation' }}
         helperText={t('BlurOptionsAnchorPointYHelperText')}
-        keyboardType="numbers-and-punctuation"
         label={t('BlurOptionsAnchorPointYLabel')}
       />
-      <Input
-        defaultValue="Default"
-        editable={false}
+      <ListItemInput
+        inputProps={{ defaultValue: 'Default', editable: false }}
         hasMoreOptions
         helperText={t('BlurOptionsBorderTypeHelperText')}
         label={t('BlurOptionsBorderTypeLabel')}
+        onPress={() => undefined}
       />
-      <Input
-        defaultValue="3"
+      <ListItemInput
+        inputProps={{ defaultValue: '3', keyboardType: 'numeric' }}
         helperText={t('BlurOptionsKernelWidthHelperText')}
-        keyboardType="numeric"
         label={t('BlurOptionsKernelWidthLabel')}
       />
-      <Input
-        defaultValue="3"
+      <ListItemInput
+        inputProps={{ defaultValue: '3', keyboardType: 'numeric' }}
         helperText={t('BlurOptionsKernelHeightHelperText')}
-        keyboardType="numeric"
         label={t('BlurOptionsKernelHeightLabel')}
       />
-      <Input
-        defaultValue="1"
+      <ListItemInput
+        inputProps={{ defaultValue: '1', keyboardType: 'numeric' }}
         helperText={t('BlurOptionsNumberOfPassesHelperText')}
-        keyboardType="numeric"
         label={t('BlurOptionsNumberOfPassesLabel')}
       />
     </ScrollView>

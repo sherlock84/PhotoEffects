@@ -1,22 +1,34 @@
 import React from 'react';
 import { TextInput, TextInputProps, View } from 'react-native';
-import { ListItem } from 'react-native-elements';
+import { ListItem, ListItemProps } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { useTailwind } from '../hooks';
 
-export interface InputProps extends TextInputProps {
+export interface ListItemInputProps extends ListItemProps {
   hasMoreOptions?: boolean;
   helperText?: string;
+  inputProps?: TextInputProps;
   label?: string;
 }
 
-const Input: React.FC<InputProps> = ({ hasMoreOptions, helperText, label, style, ...props }) => {
+const ListItemInput: React.FC<ListItemInputProps> = ({
+  containerStyle,
+  hasMoreOptions,
+  helperText,
+  inputProps,
+  label,
+  ...props
+}) => {
   const tw = useTailwind();
   return (
     <ListItem
-      containerStyle={tw`items-start bg-transparent border-b border-black/10 dark:border-white/10 p-5`}
+      containerStyle={[
+        containerStyle,
+        tw`items-start bg-transparent border-b border-black/10 dark:border-white/10 p-5`,
+      ]}
       hasTVPreferredFocus
       tvParallaxProperties
+      {...props}
     >
       <ListItem.Content>
         <View style={tw`flex-row items-baseline`}>
@@ -29,8 +41,11 @@ const Input: React.FC<InputProps> = ({ hasMoreOptions, helperText, label, style,
           )}
           <TextInput
             clearTextOnFocus={false}
-            style={[style, tw`flex-1 dark:text-white/80 light:text-black/80 flex-1 ml-5 text-base text-right h-[30px]`]}
-            {...props}
+            style={[
+              inputProps?.style,
+              tw`flex-1 dark:text-white/80 light:text-black/80 flex-1 ml-5 text-base text-right h-[30px]`,
+            ]}
+            {...inputProps}
           />
           {hasMoreOptions && (
             <Icon
@@ -49,4 +64,4 @@ const Input: React.FC<InputProps> = ({ hasMoreOptions, helperText, label, style,
   );
 };
 
-export default React.memo(Input);
+export default React.memo(ListItemInput);
