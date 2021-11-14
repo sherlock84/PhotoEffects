@@ -22,6 +22,7 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
   const tw = useTailwind();
   return (
     <ListItem
+      activeOpacity={0.9}
       containerStyle={[
         containerStyle,
         tw`items-start bg-transparent border-b border-black/10 dark:border-white/10 p-5`,
