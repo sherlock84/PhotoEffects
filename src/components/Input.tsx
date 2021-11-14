@@ -1,14 +1,16 @@
 import React from 'react';
-import { TextInput, TextInputProps } from 'react-native';
+import { TextInput, TextInputProps, View } from 'react-native';
 import { ListItem } from 'react-native-elements';
+import Icon from 'react-native-vector-icons/Ionicons';
 import { useTailwind } from '../hooks';
 
 export interface InputProps extends TextInputProps {
+  hasMoreOptions?: boolean;
   helperText?: string;
   label?: string;
 }
 
-const Input: React.FC<InputProps> = ({ helperText, label, style, ...props }) => {
+const Input: React.FC<InputProps> = ({ hasMoreOptions, helperText, label, style, ...props }) => {
   const tw = useTailwind();
   return (
     <ListItem
@@ -17,24 +19,31 @@ const Input: React.FC<InputProps> = ({ helperText, label, style, ...props }) => 
       tvParallaxProperties
     >
       <ListItem.Content>
-        {label && (
+        <View style={tw`flex-row items-baseline`}>
+          {label && (
+            <TextInput
+              defaultValue={label}
+              editable={false}
+              style={tw`dark:text-white/80 light:text-black/80 text-base h-[30px]`}
+            />
+          )}
           <TextInput
-            defaultValue={label}
-            editable={false}
-            style={tw`dark:text-white/80 light:text-black/80 text-base h-[30px]`}
+            clearTextOnFocus={false}
+            style={[style, tw`flex-1 dark:text-white/80 light:text-black/80 flex-1 ml-5 text-base text-right h-[30px]`]}
+            {...props}
           />
-        )}
+          {hasMoreOptions && (
+            <Icon
+              name="chevron-forward"
+              size={20}
+              color={tw.prefixMatch('dark') ? tw.color('text-white/80') : tw.color('text-black/80')}
+              style={tw`ml-2`}
+            />
+          )}
+        </View>
         {helperText && (
           <ListItem.Subtitle style={tw`mt-4 text-black/50 dark:text-white/50`}>{helperText}</ListItem.Subtitle>
         )}
-        <TextInput
-          clearTextOnFocus={false}
-          style={[
-            style,
-            tw`absolute top-0 right-0 dark:text-white/80 light:text-black/80 flex-1 ml-5 text-base text-right h-[30px]`,
-          ]}
-          {...props}
-        />
       </ListItem.Content>
     </ListItem>
   );

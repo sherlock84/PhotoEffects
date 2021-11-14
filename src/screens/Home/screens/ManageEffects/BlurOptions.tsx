@@ -34,40 +34,41 @@ const BlurOptionsScreen: React.FC = () => {
         </Text>
       </View>
       <Input
+        defaultValue="-1"
         helperText={t('BlurOptionsAnchorPointXHelperText')}
+        keyboardType="numbers-and-punctuation"
         label={t('BlurOptionsAnchorPointXLabel')}
-        defaultValue="-1"
-        keyboardType="numbers-and-punctuation"
       />
       <Input
+        defaultValue="-1"
         helperText={t('BlurOptionsAnchorPointYHelperText')}
-        label={t('BlurOptionsAnchorPointYLabel')}
-        defaultValue="-1"
         keyboardType="numbers-and-punctuation"
+        label={t('BlurOptionsAnchorPointYLabel')}
       />
       <Input
-        helperText={t('BlurOptionsBorderTypeHelperText')}
-        label={t('BlurOptionsBorderTypeLabel')}
         defaultValue="Default"
         editable={false}
+        hasMoreOptions
+        helperText={t('BlurOptionsBorderTypeHelperText')}
+        label={t('BlurOptionsBorderTypeLabel')}
       />
       <Input
+        defaultValue="3"
         helperText={t('BlurOptionsKernelWidthHelperText')}
+        keyboardType="numeric"
         label={t('BlurOptionsKernelWidthLabel')}
-        defaultValue="3"
-        keyboardType="numeric"
       />
       <Input
+        defaultValue="3"
         helperText={t('BlurOptionsKernelHeightHelperText')}
-        label={t('BlurOptionsKernelHeightLabel')}
-        defaultValue="3"
         keyboardType="numeric"
+        label={t('BlurOptionsKernelHeightLabel')}
       />
       <Input
-        helperText={t('BlurOptionsNumberOfPassesHelperText')}
-        label={t('BlurOptionsNumberOfPassesLabel')}
         defaultValue="1"
+        helperText={t('BlurOptionsNumberOfPassesHelperText')}
         keyboardType="numeric"
+        label={t('BlurOptionsNumberOfPassesLabel')}
       />
     </ScrollView>
   );
