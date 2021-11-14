@@ -24,6 +24,7 @@ declare global {
   type ManageEffectsRoutes = {
     Main: undefined;
     BlurOptions: { effect: PhotoEffect; index: number };
+    BlurOptionsBorderTypePicker: { effect: PhotoEffect; index: number };
   };
 
   type ManageEffectsNavigations = NativeStackNavigationProp<ManageEffectsRoutes>;

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from 'react-native-elements';
 import { useTailwind } from '../../../../hooks';
 import BlurOptionsScreen from './BlurOptions';
+import BlurOptionsBorderTypePickerScreen from './BlurOptionsBorderTypePicker';
 import MainScreen from './Main';
 
 const ManageEffectsScreen: React.FC = () => {
@@ -37,6 +38,11 @@ const ManageEffectsScreen: React.FC = () => {
       <Stack.Screen
         name="BlurOptions"
         component={BlurOptionsScreen}
+        options={({ route }) => ({ title: t('EffectOptions', { name: et(route.params.effect.name) }) })}
+      />
+      <Stack.Screen
+        name="BlurOptionsBorderTypePicker"
+        component={BlurOptionsBorderTypePickerScreen}
         options={({ route }) => ({ title: t('EffectOptions', { name: et(route.params.effect.name) }) })}
       />
     </Stack.Navigator>
