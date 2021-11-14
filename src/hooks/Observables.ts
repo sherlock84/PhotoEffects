@@ -48,6 +48,7 @@ export function useEventObservable<EventArgs>(...eventHandlers: (((event: EventA
   return [observable, emitEvent] as const;
 }
 
+export function useInputValueObservable<Value>(defaultValue: Value): [Value, (value: Value) => void, Observable<Value>];
 export function useInputValueObservable<Value>(defaultValue?: Value) {
   const state$ = useStateBehavior(defaultValue);
   const onChange = React.useCallback(
