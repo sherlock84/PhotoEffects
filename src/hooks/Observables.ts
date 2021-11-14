@@ -48,6 +48,18 @@ export function useEventObservable<EventArgs>(...eventHandlers: (((event: EventA
   return [observable, emitEvent] as const;
 }
 
+export function useInputValueObservable<Value>(defaultValue?: Value) {
+  const state$ = useStateBehavior(defaultValue);
+  const onChange = React.useCallback(
+    (value: Value) => {
+      state$.next(value);
+    },
+    [state$],
+  );
+  const observable = React.useMemo(() => state$.asObservable(), [state$]);
+  return [state$.value, onChange, observable] as const;
+}
+
 export function useStateBehavior<TState>(): BehaviorSubject<TState | undefined>;
 export function useStateBehavior<TState>(initialState: TState | (() => TState)): BehaviorSubject<TState>;
 export function useStateBehavior<TState>(initialState?: TState | (() => TState)) {
