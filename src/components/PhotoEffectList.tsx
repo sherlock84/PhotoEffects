@@ -32,6 +32,7 @@ const EffectList: React.FC<EffectListProps> = ({
           {value.map((item, index) => (
             <PhotoEffectListItem
               key={item.id}
+              activeOpacity={(!item.optionsScreenRoute && 1.0) || 0.9}
               bottomDivider={index < value.length - 1}
               deleteButtonLabel={t('Delete')}
               editable
@@ -49,6 +50,7 @@ const EffectList: React.FC<EffectListProps> = ({
         {availableEffects.map((item, index) => (
           <PhotoEffectListItem
             key={index}
+            activeOpacity={0.9}
             bottomDivider={index < availableEffects.length - 1}
             onPress={() => onItemAdded?.({ ...item, id: `${item.name}-${Date.now()}`, options: item.defaultOptions })}
             {...item}
@@ -74,7 +76,6 @@ const PhotoEffectListItem: React.FC<
     }
 > = ({
   bottomDivider,
-  configurable,
   deleteButtonLabel,
   descriptionKey,
   editable,
@@ -84,6 +85,7 @@ const PhotoEffectListItem: React.FC<
   onPress,
   onRemove,
   options,
+  optionsScreenRoute,
   removable,
   ...props
 }) => {
@@ -94,7 +96,6 @@ const PhotoEffectListItem: React.FC<
   const ListItemComponent = removable ? ListItem.Swipeable : ListItem;
   return (
     <ListItemComponent
-      activeOpacity={0.9}
       containerStyle={tw.style(
         'dark:bg-black bg-white dark:border-white/10 border-black/10',
         bottomDivider && 'border-b',
@@ -125,7 +126,7 @@ const PhotoEffectListItem: React.FC<
       {options && (options as any).valuePreviewAsText && (
         <Text style={tw`dark:text-white/50 text-black/50`}>{(options as any).valuePreviewAsText}</Text>
       )}
-      {editable && configurable && <ListItem.Chevron tvParallaxProperties />}
+      {editable && optionsScreenRoute && <ListItem.Chevron tvParallaxProperties />}
     </ListItemComponent>
   );
 };

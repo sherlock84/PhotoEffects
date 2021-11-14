@@ -9,11 +9,11 @@ declare global {
   interface Photo extends Asset {}
 
   interface PhotoEffectSpec {
-    configurable?: boolean;
     defaultOptions?: OCVIntrisicImageEffects[this['name']];
     descriptionKey?: string;
     name: keyof OCVIntrisicImageEffects;
     optionHelperKeys?: PhotoEffectOptionSpecs<OCVIntrisicImageEffects[this['name']]>;
+    optionsScreenRoute?: Exclude<keyof ManageEffectsRoutes, 'Main'>;
   }
 
   interface PhotoEffect extends PhotoEffectSpec {

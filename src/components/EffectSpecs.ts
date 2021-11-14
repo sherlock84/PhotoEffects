@@ -2,7 +2,6 @@ import { BorderTypes } from '../native/OCVImage';
 
 const effectSpecs: Array<PhotoEffectSpec> = [
   {
-    configurable: true,
     name: 'blur',
     defaultOptions: {
       anchorPointX: -1,
@@ -12,11 +11,12 @@ const effectSpecs: Array<PhotoEffectSpec> = [
       kernelSizeWidth: 3,
       numberOfPasses: 1,
     },
+    optionsScreenRoute: 'BlurOptions',
   },
-  { configurable: false, name: 'flip' },
-  { configurable: false, name: 'fliph' },
-  { configurable: false, name: 'flipv' },
-  { configurable: false, name: 'grayscale' },
+  { name: 'flip' },
+  { name: 'fliph' },
+  { name: 'flipv' },
+  { name: 'grayscale' },
 ];
 
 export default effectSpecs;
