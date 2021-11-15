@@ -29,7 +29,7 @@ const BlurOptionsScreen: React.FC = () => {
   }, []);
 
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'BlurOptions'>>();
-  const effect = useAppSelector(selectEffects)[params.index];
+  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'blur'>;
   const [_anchorPointX, onAnchorPointXChange, anchorPointX$] = useInputValueObservable(
     typeof effect.options?.anchorPointX === 'undefined'
       ? effect.defaultOptions?.anchorPointX || -1
@@ -171,4 +171,4 @@ const BlurOptionsScreen: React.FC = () => {
   );
 };
 
-export default BlurOptionsScreen;
+export default React.memo(BlurOptionsScreen);

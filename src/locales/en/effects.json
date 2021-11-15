@@ -9,6 +9,9 @@
   "flipv_HelperText": "Flips an image around the x-axis.",
   "grayscale": "Grayscale",
   "grayscale_HelperText": "Converts an image to monochrome colorspace.",
+  "GaussianBlur": "Gaussian Blur",
+  "GaussianBlur_HelperText": "Blurs an image using a Gaussian filter.",
+
   "BlurOptionsAnchorPointXLabel": "Anchor point X",
   "BlurOptionsAnchorPointXHelperText": "Anchor point X. Default value -1 means that the anchor is at the kernel center.",
   "BlurOptionsAnchorPointYLabel": "Anchor point Y",
@@ -21,6 +24,20 @@
   "BlurOptionsKernelHeightHelperText": "Height of blurring kernel size.",
   "BlurOptionsNumberOfPassesLabel": "Number of passes",
   "BlurOptionsNumberOfPassesHelperText": "Number of execution passes to perform.",
+
+  "GaussianBlurOptionsBorderTypeLabel": "Border type",
+  "GaussianBlurOptionsBorderTypeHelperText": "Pixel extrapolation method.",
+  "GaussianBlurOptionsKernelWidthLabel": "Kernel width",
+  "GaussianBlurOptionsKernelWidthHelperText": "Width of Gaussian kernel size.",
+  "GaussianBlurOptionsKernelHeightLabel": "Kernel height",
+  "GaussianBlurOptionsKernelHeightHelperText": "Height of Gaussian kernel size.",
+  "GaussianBlurOptionsIterationsLabel": "Iterations",
+  "GaussianBlurOptionsIterationsHelperText": "Number of iterations to repeatedly execute the effect.",
+  "GaussianBlurOptionsSigmaXLabel": "Sigma X",
+  "GaussianBlurOptionsSigmaXHelperText": "Gaussian kernel standard deviation in X direction.",
+  "GaussianBlurOptionsSigmaYLabel": "Sigma Y",
+  "GaussianBlurOptionsSigmaYHelperText": "Gaussian kernel standard deviation in Y direction.",
+
   "FurtherInfo": "For more information, please visit ",
   "OpenCVDocumentation": "OpenCV documentation",
 

@@ -194,6 +194,33 @@
     return mat;
 }
 
+- (Mat *)GaussianBlur:(Mat *)mat
+{
+    return [self GaussianBlur:mat withOptions:nil];
+}
+
+- (Mat *)GaussianBlur:(Mat *)mat withOptions:(NSDictionary *) options
+{
+    NSNumber *ksizeWidth = (NSNumber *)[options valueForKey:@"ksizeWidth"] ?: [NSNumber numberWithInt:3];
+    NSNumber *ksizeHeight = (NSNumber *)[options valueForKey:@"ksizeHeight"] ?: [NSNumber numberWithInt:3];
+    NSNumber *sigmaX = (NSNumber *)[options valueForKey:@"sigmaX"] ?: [NSNumber numberWithDouble:0.0];
+    NSNumber *sigmaY = (NSNumber *)[options valueForKey:@"sigmaY"] ?: [NSNumber numberWithDouble:0.0];
+    NSNumber *borderType = (NSNumber *)[options valueForKey:@"borderType"] ?: @(BORDER_DEFAULT);
+    NSNumber *interations = (NSNumber *)[options valueForKey:@"interations"] ?: @(1);
+    
+    for (int i = 0; i < [interations intValue]; i++)
+    {
+        [Imgproc GaussianBlur:mat
+                          dst:mat
+                        ksize:[[Size2i alloc] initWithVals:@[ksizeWidth, ksizeHeight]]
+                       sigmaX:[sigmaX doubleValue]
+                       sigmaY:[sigmaY doubleValue]
+                   borderType:(BorderTypes)[borderType intValue]];
+    }
+
+    return mat;
+}
+
 - (Mat *)grayscale:(Mat *)mat
 {
     return [self grayscale:mat withOptions:nil];

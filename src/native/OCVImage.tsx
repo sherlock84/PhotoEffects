@@ -35,6 +35,7 @@ export type OCVIntrisicImageEffects = {
   fliph: undefined;
   flipv: undefined;
   grayscale: undefined;
+  GaussianBlur: GuassianBlurOptions;
 };
 
 export type OCVImageEffect = {
@@ -72,4 +73,13 @@ export interface BlurOptions {
   kernelSizeHeight?: number;
   kernelSizeWidth?: number;
   numberOfPasses?: number;
+}
+
+export interface GuassianBlurOptions {
+  ksizeWidth?: number;
+  ksizeHeight?: number;
+  sigmaX?: number;
+  sigmaY?: number;
+  borderType?: BorderType;
+  iterations?: number;
 }

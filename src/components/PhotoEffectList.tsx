@@ -52,7 +52,9 @@ const EffectList: React.FC<EffectListProps> = ({
             key={index}
             activeOpacity={0.9}
             bottomDivider={index < availableEffects.length - 1}
-            onPress={() => onItemAdded?.({ ...item, id: `${item.name}-${Date.now()}`, options: item.defaultOptions })}
+            onPress={() =>
+              onItemAdded?.({ ...item, enabled: true, id: `${item.name}-${Date.now()}`, options: item.defaultOptions })
+            }
             showEffectHelperText
             {...item}
           />

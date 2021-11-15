@@ -7,6 +7,8 @@ import { useAppSelector } from '../../../../store';
 import { selectEffects } from '../../../../store/PhotoEditor';
 import BlurOptionsScreen from './BlurOptions';
 import BlurOptionsBorderTypePickerScreen from './BlurOptionsBorderTypePicker';
+import GuassianBlurOptionsScreen from './GaussianBlurOptions';
+import GaussianBlurOptionsBorderTypePickerScreen from './GaussianBlurOptionsBorderTypePicker';
 import MainScreen from './Main';
 
 const ManageEffectsScreen: React.FC = () => {
@@ -18,10 +20,11 @@ const ManageEffectsScreen: React.FC = () => {
 
   return (
     <Stack.Navigator
-      screenOptions={{
+      screenOptions={({ route }) => ({
         contentStyle: tw`flex-1 dark:bg-black/${transparency} bg-white/${transparency}`,
         headerBackTitleVisible: false,
-      }}
+        title: t('EffectOptions', { name: (route.params?.index && et(effects[route.params.index].name)) || '' }),
+      })}
     >
       <Stack.Screen
         name="Main"
@@ -38,14 +41,16 @@ const ManageEffectsScreen: React.FC = () => {
           title: t('ManageEffects'),
         })}
       />
-      <Stack.Screen
-        name="BlurOptions"
-        component={BlurOptionsScreen}
-        options={({ route }) => ({ title: t('EffectOptions', { name: et(effects[route.params.index].name) }) })}
-      />
+      <Stack.Screen name="BlurOptions" component={BlurOptionsScreen} />
       <Stack.Screen
         name="BlurOptionsBorderTypePicker"
         component={BlurOptionsBorderTypePickerScreen}
+        options={{ title: t('BorderType') }}
+      />
+      <Stack.Screen name="GaussianBlurOptions" component={GuassianBlurOptionsScreen} />
+      <Stack.Screen
+        name="GaussianBlurOptionsBorderTypePicker"
+        component={GaussianBlurOptionsBorderTypePickerScreen}
         options={{ title: t('BorderType') }}
       />
     </Stack.Navigator>

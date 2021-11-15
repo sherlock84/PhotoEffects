@@ -8,18 +8,19 @@ declare global {
    */
   interface Photo extends Asset {}
 
-  interface PhotoEffectSpec {
-    defaultOptions?: OCVIntrisicImageEffects[this['name']];
+  interface PhotoEffectSpec<Name extends keyof OCVIntrisicImageEffects = keyof OCVIntrisicImageEffects> {
+    defaultOptions?: OCVIntrisicImageEffects[Name];
     descriptionKey?: string;
-    name: keyof OCVIntrisicImageEffects;
-    optionHelperKeys?: PhotoEffectOptionSpecs<OCVIntrisicImageEffects[this['name']]>;
+    name: Name;
+    optionHelperKeys?: PhotoEffectOptionSpecs<OCVIntrisicImageEffects[Name]>;
     optionsScreenRoute?: Exclude<keyof ManageEffectsRoutes, 'Main'>;
   }
 
-  interface PhotoEffect extends PhotoEffectSpec {
+  interface PhotoEffect<Name extends keyof OCVIntrisicImageEffects = keyof OCVIntrisicImageEffects>
+    extends PhotoEffectSpec<Name> {
     id: string;
     enabled?: boolean;
-    options?: OCVIntrisicImageEffects[this['name']];
+    options?: OCVIntrisicImageEffects[Name];
   }
 
   interface PhotoEffectSection {

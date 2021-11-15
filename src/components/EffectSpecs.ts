@@ -13,6 +13,18 @@ const effectSpecs: Array<PhotoEffectSpec> = [
     },
     optionsScreenRoute: 'BlurOptions',
   },
+  {
+    name: 'GaussianBlur',
+    defaultOptions: {
+      borderType: BorderTypes.BORDER_DEFAULT,
+      ksizeHeight: 5,
+      ksizeWidth: 5,
+      sigmaX: 0,
+      sigmaY: 0,
+      iterations: 1,
+    },
+    optionsScreenRoute: 'GaussianBlurOptions',
+  },
   { name: 'flip' },
   { name: 'fliph' },
   { name: 'flipv' },

@@ -10,6 +10,7 @@ export interface ListItemSliderInputProps extends ListItemProps {
   label?: string;
   labelProps?: TextProps;
   showValueLabel?: boolean;
+  valueLabelFormat?: (value: number) => string;
   valueLabelProps?: TextProps;
 }
 
@@ -20,6 +21,7 @@ const ListItemInput: React.FC<ListItemSliderInputProps> = ({
   label,
   labelProps,
   showValueLabel,
+  valueLabelFormat = (value: number) => String(value),
   valueLabelProps,
   ...props
 }) => {
@@ -59,7 +61,7 @@ const ListItemInput: React.FC<ListItemSliderInputProps> = ({
             />
             {showValueLabel && (
               <Text {...valueLabelProps} style={[valueLabelProps?.style, tw`ml-2 dark:text-white/80 text-black/80`]}>
-                {value}
+                {(typeof value !== 'undefined' && valueLabelFormat(value)) || null}
               </Text>
             )}
           </View>
