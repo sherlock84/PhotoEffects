@@ -14,7 +14,7 @@ const MainScreen: React.FC = () => {
   const handleItemOpen = React.useCallback(
     (effect: PhotoEffect, index: number) => {
       if (effect.optionsScreenRoute) {
-        navigation.navigate(effect.optionsScreenRoute, { effect, index });
+        navigation.navigate(effect.optionsScreenRoute, { index });
       }
     },
     [navigation],
