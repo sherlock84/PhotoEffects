@@ -22,19 +22,16 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
   return (
     <ListItem
       activeOpacity={0.9}
-      containerStyle={[
-        containerStyle,
-        tw`flex-wrap bg-transparent border-b border-black/10 dark:border-white/10 dark:text-white/80 text-black/80 p-5`,
-      ]}
+      containerStyle={[containerStyle, tw`flex-wrap bg-transparent border-b border-black/10 dark:border-white/10 p-5`]}
       hasTVPreferredFocus
       tvParallaxProperties
       underlayColor={tw.prefixMatch('dark') ? tw.color('bg-white/10') : tw.color('bg-black/10')}
       {...props}
     >
       <ListItem.Content>
-        <ListItem.Title>{label}</ListItem.Title>
+        <ListItem.Title style={tw`dark:text-white/80 text-black/80`}>{label}</ListItem.Title>
       </ListItem.Content>
-      <ListItem.Input {...inputProps} containerStyle={tw`h-[44px]`} />
+      <ListItem.Input {...inputProps} containerStyle={tw`h-[44px]`} inputStyle={tw`dark:text-white/80 text-black/80`} />
       {hasMoreOptions && (
         <ListItem.Chevron
           color={tw.prefixMatch('dark') ? tw.color('text-white/80') : tw.color('text-black/80')}
