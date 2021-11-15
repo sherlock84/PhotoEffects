@@ -95,8 +95,8 @@ const BlurOptionsScreen: React.FC = () => {
       </View>
       <ListItemSliderInput
         inputProps={{
-          minimumValue: -1 * _kernelWidth,
-          maximumValue: _kernelWidth,
+          minimumValue: -1,
+          maximumValue: _kernelWidth - 1,
           step: 1,
           value: _anchorPointX,
           onValueChange: onAnchorPointXChange,
@@ -107,8 +107,8 @@ const BlurOptionsScreen: React.FC = () => {
       />
       <ListItemSliderInput
         inputProps={{
-          minimumValue: -1 * _kernelHeight,
-          maximumValue: _kernelHeight,
+          minimumValue: -1,
+          maximumValue: _kernelHeight - 1,
           step: 1,
           value: _anchorPointY,
           onValueChange: onAnchorPointYChange,
