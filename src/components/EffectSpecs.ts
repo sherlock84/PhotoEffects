@@ -13,6 +13,10 @@ const effectSpecs: Array<PhotoEffectSpec> = [
     },
     optionsScreenRoute: 'BlurOptions',
   },
+  { name: 'flip' },
+  { name: 'fliph' },
+  { name: 'flipv' },
+  { name: 'grayscale' },
   {
     name: 'GaussianBlur',
     defaultOptions: {
@@ -25,10 +29,14 @@ const effectSpecs: Array<PhotoEffectSpec> = [
     },
     optionsScreenRoute: 'GaussianBlurOptions',
   },
-  { name: 'flip' },
-  { name: 'fliph' },
-  { name: 'flipv' },
-  { name: 'grayscale' },
+  {
+    name: 'medianBlur',
+    defaultOptions: {
+      ksize: 3,
+      iterations: 1,
+    },
+    optionsScreenRoute: 'MedianBlurOptions',
+  },
 ];
 
 export default effectSpecs;

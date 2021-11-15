@@ -237,4 +237,21 @@
     return mat;
 }
 
+- (Mat *)medianBlur:(Mat *)mat
+{
+    return [self medianBlur:mat withOptions:nil];
+}
+
+- (Mat *)medianBlur:(Mat *)mat withOptions:(NSDictionary *)options
+{
+    NSNumber *ksize = (NSNumber *)[options valueForKey:@"ksize"] ?: [NSNumber numberWithInt:3];
+    NSNumber *interations = (NSNumber *)[options valueForKey:@"interations"] ?: @(1);
+
+    for (int i = 0; i < [interations intValue]; i++)
+    {
+        [Imgproc medianBlur:mat dst:mat ksize:[ksize intValue]];
+    }
+    return mat;
+}
+
 @end

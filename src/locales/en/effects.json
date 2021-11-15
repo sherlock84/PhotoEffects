@@ -13,6 +13,9 @@
   "GaussianBlur": "Gaussian Blur",
   "GaussianBlur_DocumentationLink": "https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#gaabe8c836e97159a9193fb0b11ac52cf1",
   "GaussianBlur_HelperText": "Blurs an image using a Gaussian filter.",
+  "medianBlur": "Median Blur",
+  "medianBlur_DocumentationLink": "https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#ga564869aa33e58769b4469101aac458f9",
+  "medianBlur_HelperText": "Blurs an image using the median filter.",
 
   "BlurOptionsAnchorPointXLabel": "Anchor point X",
   "BlurOptionsAnchorPointXHelperText": "Anchor point X. Default value -1 means that the anchor is at the kernel center.",
@@ -39,6 +42,11 @@
   "GaussianBlurOptionsSigmaXHelperText": "Gaussian kernel standard deviation in X direction.",
   "GaussianBlurOptionsSigmaYLabel": "Sigma Y",
   "GaussianBlurOptionsSigmaYHelperText": "Gaussian kernel standard deviation in Y direction.",
+
+  "MedianBlurOptionsKsizeLabel": "Kernel size",
+  "MedianBlurOptionsKsizeHelperText": "Aperture linear size.",
+  "MedianBlurOptionsIterationsLabel": "Iterations",
+  "MedianBlurOptionsIterationsHelperText": "Number of iterations to repeatedly execute the effect.",
 
   "FurtherInfo": "For more information, please visit ",
   "OpenCVDocumentation": "OpenCV documentation",

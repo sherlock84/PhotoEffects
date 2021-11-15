@@ -10,6 +10,7 @@ import BlurOptionsBorderTypePickerScreen from './BlurOptionsBorderTypePicker';
 import GuassianBlurOptionsScreen from './GaussianBlurOptions';
 import GaussianBlurOptionsBorderTypePickerScreen from './GaussianBlurOptionsBorderTypePicker';
 import MainScreen from './Main';
+import MedianBlurOptionsScreen from './MedianBlurOptions';
 
 const ManageEffectsScreen: React.FC = () => {
   const { t } = useTranslation();
@@ -53,6 +54,7 @@ const ManageEffectsScreen: React.FC = () => {
         component={GaussianBlurOptionsBorderTypePickerScreen}
         options={{ title: t('BorderType') }}
       />
+      <Stack.Screen name="MedianBlurOptions" component={MedianBlurOptionsScreen} />
     </Stack.Navigator>
   );
 };

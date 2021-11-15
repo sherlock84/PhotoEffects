@@ -27,6 +27,7 @@ declare global {
     BlurOptionsBorderTypePicker: { index: number };
     GaussianBlurOptions: { index: number };
     GaussianBlurOptionsBorderTypePicker: { index: number };
+    MedianBlurOptions: { index: number };
   };
 
   type ManageEffectsNavigations = NativeStackNavigationProp<ManageEffectsRoutes>;

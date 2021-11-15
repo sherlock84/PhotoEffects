@@ -10,9 +10,7 @@ declare global {
 
   interface PhotoEffectSpec<Name extends keyof OCVIntrisicImageEffects = keyof OCVIntrisicImageEffects> {
     defaultOptions?: OCVIntrisicImageEffects[Name];
-    descriptionKey?: string;
     name: Name;
-    optionHelperKeys?: PhotoEffectOptionSpecs<OCVIntrisicImageEffects[Name]>;
     optionsScreenRoute?: Exclude<keyof ManageEffectsRoutes, 'Main'>;
   }
 
