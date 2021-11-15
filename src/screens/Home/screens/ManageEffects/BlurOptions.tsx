@@ -99,7 +99,7 @@ const BlurOptionsScreen: React.FC = () => {
           maximumValue: _kernelWidth - 1,
           step: 1,
           value: _anchorPointX,
-          onValueChange: onAnchorPointXChange,
+          onSlidingComplete: onAnchorPointXChange,
         }}
         helperText={t('BlurOptionsAnchorPointXHelperText')}
         label={t('BlurOptionsAnchorPointXLabel')}
@@ -111,7 +111,7 @@ const BlurOptionsScreen: React.FC = () => {
           maximumValue: _kernelHeight - 1,
           step: 1,
           value: _anchorPointY,
-          onValueChange: onAnchorPointYChange,
+          onSlidingComplete: onAnchorPointYChange,
         }}
         helperText={t('BlurOptionsAnchorPointYHelperText')}
         label={t('BlurOptionsAnchorPointYLabel')}
@@ -134,7 +134,7 @@ const BlurOptionsScreen: React.FC = () => {
           maximumValue: 15,
           step: 2,
           value: _kernelWidth,
-          onValueChange: onKernelWidthChange,
+          onSlidingComplete: onKernelWidthChange,
         }}
         helperText={t('BlurOptionsKernelWidthHelperText')}
         label={t('BlurOptionsKernelWidthLabel')}
@@ -147,7 +147,7 @@ const BlurOptionsScreen: React.FC = () => {
           maximumValue: 15,
           step: 2,
           value: _kernelHeight,
-          onValueChange: onKernelHeightChange,
+          onSlidingComplete: onKernelHeightChange,
         }}
         helperText={t('BlurOptionsKernelHeightHelperText')}
         label={t('BlurOptionsKernelHeightLabel')}
@@ -160,7 +160,7 @@ const BlurOptionsScreen: React.FC = () => {
           maximumValue: 10,
           step: 1,
           value: _numberOfPasses,
-          onValueChange: onNumberOfPassesChange,
+          onSlidingComplete: onNumberOfPassesChange,
         }}
         helperText={t('BlurOptionsNumberOfPassesHelperText')}
         label={t('BlurOptionsNumberOfPassesLabel')}
