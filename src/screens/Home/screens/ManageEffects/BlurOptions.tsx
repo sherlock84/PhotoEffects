@@ -7,7 +7,7 @@ import { combineLatestWith } from 'rxjs';
 import ListItemInput from '../../../../components/ListItemInput';
 import ListItemSliderInput from '../../../../components/ListItemSliderInput';
 import { useInputValueObservable, useSubscriber, useTailwind } from '../../../../hooks';
-import { BorderTypes } from '../../../../native/OCVImage';
+import { BorderTypeNames } from '../../../../native/OCVImage';
 import { useAppDispatch } from '../../../../store';
 import { updateEffect } from '../../../../store/PhotoEditor';
 
@@ -175,13 +175,3 @@ const BlurOptionsScreen: React.FC = () => {
 };
 
 export default BlurOptionsScreen;
-
-const BorderTypeNames: Record<number, keyof typeof BorderTypes> = {
-  0: 'BORDER_CONSTANT',
-  1: 'BORDER_REPLICATE',
-  2: 'BORDER_REFLECT',
-  3: 'BORDER_WRAP',
-  4: 'BORDER_DEFAULT',
-  5: 'BORDER_TRANSPARENT',
-  16: 'BORDER_ISOLATED',
-};

@@ -19,6 +19,16 @@ const { OCVImageViewManager } = NativeModules as { OCVImageViewManager: OCVImage
 
 export const { BorderTypes } = OCVImageViewManager;
 
+export const BorderTypeNames: Record<number, keyof typeof BorderTypes> = {
+  0: 'BORDER_CONSTANT',
+  1: 'BORDER_REPLICATE',
+  2: 'BORDER_REFLECT',
+  3: 'BORDER_WRAP',
+  4: 'BORDER_DEFAULT',
+  5: 'BORDER_TRANSPARENT',
+  16: 'BORDER_ISOLATED',
+};
+
 export type OCVIntrisicImageEffects = {
   blur: BlurOptions;
   flip: undefined;
