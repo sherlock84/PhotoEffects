@@ -34,26 +34,26 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
     >
       <ListItem.Content style={tw`items-stretch`}>
         <View style={tw`flex-row items-center justify-between`}>
-          {label && (
-            <ListItem.Title style={tw`dark:text-white/80 light:text-black/80 items-center`}>{label}</ListItem.Title>
-          )}
-          <Input
-            clearTextOnFocus={false}
-            inputContainerStyle={tw`border-b-0`}
-            containerStyle={tw`ml-auto w-1/2 p-0`}
-            inputStyle={[inputProps?.inputStyle, tw`flex-1 dark:text-white/80 light:text-black/80`]}
-            renderErrorMessage={false}
-            textAlign="right"
-            {...inputProps}
-          />
-          {hasMoreOptions && (
-            <Icon
-              name="chevron-forward"
-              size={20}
-              color={tw.prefixMatch('dark') ? tw.color('text-white/80') : tw.color('text-black/80')}
-              style={tw`ml-2`}
+          {label && <ListItem.Title style={tw`dark:text-white/80 text-black/80 items-center`}>{label}</ListItem.Title>}
+          <View style={tw`flex-row items-center w-1/2`}>
+            <Input
+              clearTextOnFocus={false}
+              inputContainerStyle={tw`border-b-0 dark:text-white/80 text-black/80`}
+              containerStyle={tw`flex-1`}
+              inputStyle={[inputProps?.inputStyle, tw`flex-1`]}
+              renderErrorMessage={false}
+              textAlign="right"
+              {...inputProps}
             />
-          )}
+            {hasMoreOptions && (
+              <Icon
+                name="chevron-forward"
+                size={20}
+                color={tw.prefixMatch('dark') ? tw.color('text-white/80') : tw.color('text-black/80')}
+                style={tw`ml-2`}
+              />
+            )}
+          </View>
         </View>
         {helperText && (
           <ListItem.Subtitle style={tw`mt-4 text-black/50 dark:text-white/50`}>{helperText}</ListItem.Subtitle>

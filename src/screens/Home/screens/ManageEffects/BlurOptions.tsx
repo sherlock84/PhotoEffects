@@ -122,6 +122,7 @@ const BlurOptionsScreen: React.FC = () => {
             BorderTypeNames[params.effect.options?.borderType || params.effect.defaultOptions?.borderType || 4],
           ),
           editable: false,
+          pointerEvents: 'none',
         }}
         hasMoreOptions
         helperText={t('BlurOptionsBorderTypeHelperText')}
