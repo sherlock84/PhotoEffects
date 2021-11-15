@@ -10,9 +10,6 @@ import { BorderTypeNames } from '../../../../native/OCVImage';
 import { useAppDispatch, useAppSelector } from '../../../../store';
 import { selectEffects, updateEffect } from '../../../../store/PhotoEditor';
 
-// prettier-ignore
-const documentationLink = 'https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#gaabe8c836e97159a9193fb0b11ac52cf1';
-
 const GaussianGaussianBlurOptionsScreen: React.FC = () => {
   const { t } = useTranslation('effects');
   const tw = useTailwind();
@@ -20,15 +17,16 @@ const GaussianGaussianBlurOptionsScreen: React.FC = () => {
     ios: PlatformColor('linkColor'),
   });
 
+  const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'GaussianBlurOptions'>>();
+  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'GaussianBlur'>;
+
   const openDocumentationLink = React.useCallback(async () => {
+    const documentationLink = t(`${effect.name}_DocumentationLink`);
     const isSupported = await Linking.canOpenURL(documentationLink);
     if (isSupported) {
       await Linking.openURL(documentationLink);
     }
-  }, []);
-
-  const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'GaussianBlurOptions'>>();
-  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'GaussianBlur'>;
+  }, [effect.name, t]);
 
   const [_sigmaX, onSigmaXChange, sigmaX$] = useInputValueObservable(
     typeof effect.options?.sigmaX === 'undefined' ? effect.defaultOptions?.sigmaX || 0 : effect.options.sigmaX,

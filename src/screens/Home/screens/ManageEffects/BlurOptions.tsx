@@ -11,9 +11,6 @@ import { BorderTypeNames } from '../../../../native/OCVImage';
 import { useAppDispatch, useAppSelector } from '../../../../store';
 import { selectEffects, updateEffect } from '../../../../store/PhotoEditor';
 
-// prettier-ignore
-const documentationLink = 'https://docs.opencv.org/3.4/d4/d86/group__imgproc__filter.html#ga8c45db9afe636703801b0b2e440fce37';
-
 const BlurOptionsScreen: React.FC = () => {
   const { t } = useTranslation('effects');
   const tw = useTailwind();
@@ -21,15 +18,17 @@ const BlurOptionsScreen: React.FC = () => {
     ios: PlatformColor('linkColor'),
   });
 
+  const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'BlurOptions'>>();
+  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'blur'>;
+
   const openDocumentationLink = React.useCallback(async () => {
+    const documentationLink = t(`${effect.name}_DocumentationLink`);
     const isSupported = await Linking.canOpenURL(documentationLink);
     if (isSupported) {
       await Linking.openURL(documentationLink);
     }
-  }, []);
+  }, [t, effect]);
 
-  const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'BlurOptions'>>();
-  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'blur'>;
   const [_anchorPointX, onAnchorPointXChange, anchorPointX$] = useInputValueObservable(
     typeof effect.options?.anchorPointX === 'undefined'
       ? effect.defaultOptions?.anchorPointX || -1
