@@ -7,6 +7,7 @@ import { useAppSelector } from '../../../../store';
 import { selectEffects } from '../../../../store/PhotoEditor';
 import BlurOptionsScreen from './BlurOptions';
 import BlurOptionsBorderTypePickerScreen from './BlurOptionsBorderTypePicker';
+import FlipOptionsScreen from './FlipOptions';
 import GuassianBlurOptionsScreen from './GaussianBlurOptions';
 import GaussianBlurOptionsBorderTypePickerScreen from './GaussianBlurOptionsBorderTypePicker';
 import MainScreen from './Main';
@@ -24,7 +25,9 @@ const ManageEffectsScreen: React.FC = () => {
       screenOptions={({ route }) => ({
         contentStyle: tw`flex-1 dark:bg-black/${transparency} bg-white/${transparency}`,
         headerBackTitleVisible: false,
-        title: t('EffectOptions', { name: (route.params?.index && et(effects[route.params.index].name)) || '' }),
+        title: t('EffectOptions', {
+          name: (route.params?.index !== undefined && et(effects[route.params.index].name)) || '',
+        }),
       })}
     >
       <Stack.Screen
@@ -48,6 +51,7 @@ const ManageEffectsScreen: React.FC = () => {
         component={BlurOptionsBorderTypePickerScreen}
         options={{ title: t('BorderType') }}
       />
+      <Stack.Screen name="FlipOptions" component={FlipOptionsScreen} />
       <Stack.Screen name="GaussianBlurOptions" component={GuassianBlurOptionsScreen} />
       <Stack.Screen
         name="GaussianBlurOptionsBorderTypePicker"

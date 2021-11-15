@@ -166,31 +166,11 @@
     return [self flip:mat withOptions:nil];
 }
 
-- (Mat *)flip:(Mat *)mat withOptions:(NSDictionary *)__unused options
+- (Mat *)flip:(Mat *)mat withOptions:(NSDictionary *) options
 {
-    [Core flip:mat dst:mat flipCode:-1];
-    return mat;
-}
-
-- (Mat *)fliph:(Mat *)mat
-{
-    return [self fliph:mat withOptions:nil];
-}
-
-- (Mat *)fliph:(Mat *)mat withOptions:(NSDictionary *)__unused options
-{
-    [Core flip:mat dst:mat flipCode:1];
-    return mat;
-}
-
-- (Mat *)flipv:(Mat *)mat
-{
-    return [self flipv:mat withOptions:nil];
-}
-
-- (Mat *)flipv:(Mat *)mat withOptions:(NSDictionary *)__unused options
-{
-    [Core flip:mat dst:mat flipCode:0];
+    NSNumber *flipCode = (NSNumber *)[options valueForKey:@"flipCode"] ?: @(-1);
+    
+    [Core flip:mat dst:mat flipCode:[flipCode intValue]];
     return mat;
 }
 

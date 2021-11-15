@@ -13,9 +13,11 @@ const effectSpecs: Array<PhotoEffectSpec> = [
     },
     optionsScreenRoute: 'BlurOptions',
   },
-  { name: 'flip' },
-  { name: 'fliph' },
-  { name: 'flipv' },
+  {
+    name: 'flip',
+    defaultOptions: { flipCode: -1 },
+    optionsScreenRoute: 'FlipOptions',
+  },
   { name: 'grayscale' },
   {
     name: 'GaussianBlur',

@@ -12,7 +12,7 @@ const GaussianBlurOptionsBorderTypePickerScreen: React.FC = () => {
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'GaussianBlurOptions'>>();
   const navigation = useNavigation<ManageEffectsNavigations>();
   const dispatch = useAppDispatch();
-  const effect = useAppSelector(selectEffects)[params.index];
+  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'GaussianBlur'>;
   return (
     <ScrollView style={tw`flex-1 bg-transparent`}>
       <BorderTypeInput

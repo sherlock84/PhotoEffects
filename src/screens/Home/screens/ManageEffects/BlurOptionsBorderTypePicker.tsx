@@ -12,7 +12,7 @@ const BlurOptionsBorderTypePickerScreen: React.FC = () => {
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'BlurOptions'>>();
   const navigation = useNavigation<ManageEffectsNavigations>();
   const dispatch = useAppDispatch();
-  const effect = useAppSelector(selectEffects)[params.index];
+  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'blur'>;
   return (
     <ScrollView style={tw`flex-1 bg-transparent`}>
       <BorderTypeInput

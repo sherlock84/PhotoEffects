@@ -31,9 +31,7 @@ export const BorderTypeNames: Record<number, keyof typeof BorderTypes> = {
 
 export type OCVIntrisicImageEffects = {
   blur: BlurOptions;
-  flip: undefined;
-  fliph: undefined;
-  flipv: undefined;
+  flip: FlipOptions;
   grayscale: undefined;
   GaussianBlur: GuassianBlurOptions;
   medianBlur: MedianBlurOptions;
@@ -74,6 +72,10 @@ export interface BlurOptions {
   kernelSizeHeight?: number;
   kernelSizeWidth?: number;
   numberOfPasses?: number;
+}
+
+export interface FlipOptions {
+  flipCode?: number;
 }
 
 export interface GuassianBlurOptions {

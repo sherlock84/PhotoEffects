@@ -25,6 +25,7 @@ declare global {
     Main: undefined;
     BlurOptions: { index: number };
     BlurOptionsBorderTypePicker: { index: number };
+    FlipOptions: { index: number };
     GaussianBlurOptions: { index: number };
     GaussianBlurOptionsBorderTypePicker: { index: number };
     MedianBlurOptions: { index: number };
