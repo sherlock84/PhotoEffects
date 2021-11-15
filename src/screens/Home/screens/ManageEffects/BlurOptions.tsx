@@ -8,8 +8,8 @@ import ListItemInput from '../../../../components/ListItemInput';
 import ListItemSliderInput from '../../../../components/ListItemSliderInput';
 import { useInputValueObservable, useSubscriber, useTailwind } from '../../../../hooks';
 import { BorderTypeNames } from '../../../../native/OCVImage';
-import { useAppDispatch } from '../../../../store';
-import { updateEffect } from '../../../../store/PhotoEditor';
+import { useAppDispatch, useAppSelector } from '../../../../store';
+import { selectEffects, updateEffect } from '../../../../store/PhotoEditor';
 
 // prettier-ignore
 const documentationLink = 'https://docs.opencv.org/3.4/d4/d86/group__imgproc__filter.html#ga8c45db9afe636703801b0b2e440fce37';
@@ -29,30 +29,31 @@ const BlurOptionsScreen: React.FC = () => {
   }, []);
 
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'BlurOptions'>>();
+  const effect = useAppSelector(selectEffects)[params.index];
   const [_anchorPointX, onAnchorPointXChange, anchorPointX$] = useInputValueObservable(
-    typeof params.effect.options?.anchorPointX === 'undefined'
-      ? params.effect.defaultOptions?.anchorPointX || -1
-      : params.effect.options.anchorPointX,
+    typeof effect.options?.anchorPointX === 'undefined'
+      ? effect.defaultOptions?.anchorPointX || -1
+      : effect.options.anchorPointX,
   );
   const [_anchorPointY, onAnchorPointYChange, anchorPointY$] = useInputValueObservable(
-    typeof params.effect.options?.anchorPointY === 'undefined'
-      ? params.effect.defaultOptions?.anchorPointY || -1
-      : params.effect.options.anchorPointY,
+    typeof effect.options?.anchorPointY === 'undefined'
+      ? effect.defaultOptions?.anchorPointY || -1
+      : effect.options.anchorPointY,
   );
   const [_kernelWidth, onKernelWidthChange, kernelWidth$] = useInputValueObservable(
-    typeof params.effect.options?.kernelSizeWidth === 'undefined'
-      ? params.effect.defaultOptions?.kernelSizeWidth || 3
-      : params.effect.options.kernelSizeWidth,
+    typeof effect.options?.kernelSizeWidth === 'undefined'
+      ? effect.defaultOptions?.kernelSizeWidth || 3
+      : effect.options.kernelSizeWidth,
   );
   const [_kernelHeight, onKernelHeightChange, kernelHeight$] = useInputValueObservable(
-    typeof params.effect.options?.kernelSizeHeight === 'undefined'
-      ? params.effect.defaultOptions?.kernelSizeHeight || 3
-      : params.effect.options.kernelSizeHeight,
+    typeof effect.options?.kernelSizeHeight === 'undefined'
+      ? effect.defaultOptions?.kernelSizeHeight || 3
+      : effect.options.kernelSizeHeight,
   );
   const [_numberOfPasses, onNumberOfPassesChange, numberOfPasses$] = useInputValueObservable(
-    typeof params.effect.options?.numberOfPasses === 'undefined'
-      ? params.effect.defaultOptions?.numberOfPasses || 1
-      : params.effect.options.numberOfPasses,
+    typeof effect.options?.numberOfPasses === 'undefined'
+      ? effect.defaultOptions?.numberOfPasses || 1
+      : effect.options.numberOfPasses,
   );
 
   const dispatch = useAppDispatch();
@@ -86,7 +87,7 @@ const BlurOptionsScreen: React.FC = () => {
       <View style={tw`flex-row px-5 pt-5`}>
         <Text style={tw`text-base text-black/50 dark:text-white/50`}>
           {t('BlurOptionsHelperText')}
-          <Text onPress={openDocumentationLink} style={[{ color: linkColor }, tw`text-base`]}>
+          <Text onPress={openDocumentationLink} style={[{ color: linkColor }, tw`text-base underline`]}>
             {t('OpenCVDocumentation')}
           </Text>
           .
@@ -118,18 +119,14 @@ const BlurOptionsScreen: React.FC = () => {
       />
       <ListItemInput
         inputProps={{
-          defaultValue: t(
-            BorderTypeNames[params.effect.options?.borderType || params.effect.defaultOptions?.borderType || 4],
-          ),
+          defaultValue: t(BorderTypeNames[effect.options?.borderType || effect.defaultOptions?.borderType || 4]),
           editable: false,
           pointerEvents: 'none',
         }}
         hasMoreOptions
         helperText={t('BlurOptionsBorderTypeHelperText')}
         label={t('BlurOptionsBorderTypeLabel')}
-        onPress={() =>
-          navigation.navigate('BlurOptionsBorderTypePicker', { effect: params.effect, index: params.index })
-        }
+        onPress={() => navigation.navigate('BlurOptionsBorderTypePicker', { index: params.index })}
       />
       <ListItemSliderInput
         inputProps={{

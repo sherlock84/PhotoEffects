@@ -27,5 +27,14 @@
   "BORDER_TRANSPARENT": "Transparent",
   "BORDER_REFLECT101": "Reflect 101",
   "BORDER_DEFAULT": "Default",
-  "BORDER_ISOLATED": "Isolated"
+  "BORDER_ISOLATED": "Isolated",
+  "BORDER_CONSTANT_HelperText": "iiiiii|abcdefgh|iiiiiii with some specified i",
+  "BORDER_REPLICATE_HelperText": "aaaaaa|abcdefgh|hhhhhhh",
+  "BORDER_REFLECT_HelperText": "fedcba|abcdefgh|hgfedcb",
+  "BORDER_WRAP_HelperText": "cdefgh|abcdefgh|abcdefg",
+  "BORDER_REFLECT_101_HelperText": "gfedcb|abcdefgh|gfedcba",
+  "BORDER_TRANSPARENT_HelperText": "uvwxyz|abcdefgh|ijklmno",
+  "BORDER_REFLECT101_HelperText": "gfedcb|abcdefgh|gfedcba same as BORDER_REFLECT_101",
+  "BORDER_DEFAULT_HelperText": "gfedcb|abcdefgh|gfedcba same as BORDER_REFLECT_101",
+  "BORDER_ISOLATED_HelperText": "Do not look outside of ROI"
 }

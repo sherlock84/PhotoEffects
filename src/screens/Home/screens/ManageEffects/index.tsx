@@ -3,6 +3,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from 'react-native-elements';
 import { useTailwind } from '../../../../hooks';
+import { useAppSelector } from '../../../../store';
+import { selectEffects } from '../../../../store/PhotoEditor';
 import BlurOptionsScreen from './BlurOptions';
 import BlurOptionsBorderTypePickerScreen from './BlurOptionsBorderTypePicker';
 import MainScreen from './Main';
@@ -11,6 +13,7 @@ const ManageEffectsScreen: React.FC = () => {
   const { t } = useTranslation();
   const { t: et } = useTranslation('effects');
   const tw = useTailwind();
+  const effects = useAppSelector(selectEffects);
   const transparency = 80; // TODO: Read from Settings
 
   return (
@@ -38,7 +41,7 @@ const ManageEffectsScreen: React.FC = () => {
       <Stack.Screen
         name="BlurOptions"
         component={BlurOptionsScreen}
-        options={({ route }) => ({ title: t('EffectOptions', { name: et(route.params.effect.name) }) })}
+        options={({ route }) => ({ title: t('EffectOptions', { name: et(effects[route.params.index].name) }) })}
       />
       <Stack.Screen
         name="BlurOptionsBorderTypePicker"
