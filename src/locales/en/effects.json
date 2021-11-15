@@ -1,10 +1,14 @@
 {
   "blur": "Blur",
+  "blur_HelperText": "Blurs an image using the normalized box filter.",
   "flip": "Flip Diagonally",
+  "flip_HelperText": "Flips an image around both axes.",
   "fliph": "Flip Horizontally",
+  "fliph_HelperText": "Flips an image around the y-axis.",
   "flipv": "Flip Vertically",
+  "flipv_HelperText": "Flips an image around the x-axis.",
   "grayscale": "Grayscale",
-  "BlurOptionsHelperText": "Blurs an image using the normalized box filter. For more information, please visit ",
+  "grayscale_HelperText": "Converts an image to monochrome colorspace.",
   "BlurOptionsAnchorPointXLabel": "Anchor point X",
   "BlurOptionsAnchorPointXHelperText": "Anchor point X. Default value -1 means that the anchor is at the kernel center.",
   "BlurOptionsAnchorPointYLabel": "Anchor point Y",
@@ -17,6 +21,7 @@
   "BlurOptionsKernelHeightHelperText": "Height of blurring kernel size.",
   "BlurOptionsNumberOfPassesLabel": "Number of passes",
   "BlurOptionsNumberOfPassesHelperText": "Number of execution passes to perform.",
+  "FurtherInfo": "For more information, please visit ",
   "OpenCVDocumentation": "OpenCV documentation",
 
   "BORDER_CONSTANT": "Constant",

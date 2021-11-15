@@ -53,6 +53,7 @@ const EffectList: React.FC<EffectListProps> = ({
             activeOpacity={0.9}
             bottomDivider={index < availableEffects.length - 1}
             onPress={() => onItemAdded?.({ ...item, id: `${item.name}-${Date.now()}`, options: item.defaultOptions })}
+            showEffectHelperText
             {...item}
           />
         ))}
@@ -72,12 +73,11 @@ const PhotoEffectListItem: React.FC<
       onPress?: (event: GestureResponderEvent) => void;
       onRemove?: () => void;
       removable?: boolean;
-      showSwitch?: boolean;
+      showEffectHelperText?: boolean;
     }
 > = ({
   bottomDivider,
   deleteButtonLabel,
-  descriptionKey,
   editable,
   enabled,
   name,
@@ -87,6 +87,7 @@ const PhotoEffectListItem: React.FC<
   options,
   optionsScreenRoute,
   removable,
+  showEffectHelperText,
   ...props
 }) => {
   const { t } = useTranslation('effects');
@@ -119,8 +120,10 @@ const PhotoEffectListItem: React.FC<
       {editable && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
       <ListItem.Content style={tw`bg-transparent`}>
         <ListItem.Title style={tw`dark:text-white text-black`}>{t(name)}</ListItem.Title>
-        {descriptionKey && (
-          <ListItem.Subtitle style={tw`dark:text-white text-black`}>{t(descriptionKey)}</ListItem.Subtitle>
+        {showEffectHelperText && (
+          <ListItem.Subtitle style={tw`dark:text-white/50 text-black/50 mt-2 text-xs`}>
+            {t(`${name}_HelperText`)}
+          </ListItem.Subtitle>
         )}
       </ListItem.Content>
       {options && (options as any).valuePreviewAsText && (
