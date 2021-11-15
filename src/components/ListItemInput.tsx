@@ -1,7 +1,6 @@
 import React from 'react';
-import { View } from 'react-native';
-import { Input, InputProps, ListItem, ListItemProps } from 'react-native-elements';
-import Icon from 'react-native-vector-icons/Ionicons';
+import { StyleSheet } from 'react-native';
+import { InputProps, ListItem, ListItemProps } from 'react-native-elements';
 import { useTailwind } from '../hooks';
 
 export interface ListItemInputProps extends ListItemProps {
@@ -25,42 +24,34 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
       activeOpacity={0.9}
       containerStyle={[
         containerStyle,
-        tw`items-start bg-transparent border-b border-black/10 dark:border-white/10 p-5`,
+        tw`flex-wrap bg-transparent border-b border-black/10 dark:border-white/10 dark:text-white/80 text-black/80 p-5`,
       ]}
       hasTVPreferredFocus
       tvParallaxProperties
       underlayColor={tw.prefixMatch('dark') ? tw.color('bg-white/10') : tw.color('bg-black/10')}
       {...props}
     >
-      <ListItem.Content style={tw`items-stretch`}>
-        <View style={tw`flex-row items-center justify-between`}>
-          {label && <ListItem.Title style={tw`dark:text-white/80 text-black/80 items-center`}>{label}</ListItem.Title>}
-          <View style={tw`flex-row items-center w-1/2`}>
-            <Input
-              clearTextOnFocus={false}
-              inputContainerStyle={tw`border-b-0 dark:text-white/80 text-black/80`}
-              containerStyle={tw`flex-1`}
-              inputStyle={[inputProps?.inputStyle, tw`flex-1`]}
-              renderErrorMessage={false}
-              textAlign="right"
-              {...inputProps}
-            />
-            {hasMoreOptions && (
-              <Icon
-                name="chevron-forward"
-                size={20}
-                color={tw.prefixMatch('dark') ? tw.color('text-white/80') : tw.color('text-black/80')}
-                style={tw`ml-2`}
-              />
-            )}
-          </View>
-        </View>
-        {helperText && (
-          <ListItem.Subtitle style={tw`mt-4 text-black/50 dark:text-white/50`}>{helperText}</ListItem.Subtitle>
-        )}
+      <ListItem.Content>
+        <ListItem.Title>{label}</ListItem.Title>
       </ListItem.Content>
+      <ListItem.Input {...inputProps} containerStyle={tw`h-[44px]`} />
+      {hasMoreOptions && (
+        <ListItem.Chevron
+          color={tw.prefixMatch('dark') ? tw.color('text-white/80') : tw.color('text-black/80')}
+          tvParallaxProperties
+        />
+      )}
+      {helperText && (
+        <ListItem.Subtitle style={[tw`text-black/50 dark:text-white/50`, styles.fullRow]}>
+          {helperText}
+        </ListItem.Subtitle>
+      )}
     </ListItem>
   );
 };
 
 export default React.memo(ListItemInput);
+
+const styles = StyleSheet.create({
+  fullRow: { flexBasis: '100%' },
+});
