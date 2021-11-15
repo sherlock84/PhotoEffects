@@ -18,7 +18,7 @@ declare global {
     extends PhotoEffectSpec<Name> {
     id: string;
     enabled?: boolean;
-    options?: OCVIntrisicImageEffects[Name];
+    options?: OCVIntrisicImageEffects[Name] & { valuePreviewAsText?: string };
   }
 
   interface PhotoEffectSection {

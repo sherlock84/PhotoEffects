@@ -128,8 +128,8 @@ const PhotoEffectListItem: React.FC<
           </ListItem.Subtitle>
         )}
       </ListItem.Content>
-      {options && (options as any).valuePreviewAsText && (
-        <Text style={tw`dark:text-white/50 text-black/50`}>{(options as any).valuePreviewAsText}</Text>
+      {options && options.valuePreviewAsText && (
+        <Text style={tw`dark:text-white/50 text-black/50`}>{options.valuePreviewAsText}</Text>
       )}
       {editable && optionsScreenRoute && <ListItem.Chevron tvParallaxProperties />}
     </ListItemComponent>
