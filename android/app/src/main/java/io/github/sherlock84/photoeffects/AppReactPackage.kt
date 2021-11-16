@@ -7,10 +7,10 @@ import com.facebook.react.uimanager.ViewManager
 
 class AppReactPackage : ReactPackage {
     override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> {
-        return listOf(LaunchScreenModule(reactContext))
+        return listOf(LaunchScreenModule(reactContext), OCVImageViewManager(reactContext))
     }
 
     override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> {
-        return emptyList()
+        return listOf(OCVImageManager(reactContext))
     }
 }
