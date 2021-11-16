@@ -131,7 +131,9 @@ const PhotoEffectListItem: React.FC<
       {options && options.valuePreviewAsText && (
         <Text style={tw`dark:text-white/50 text-black/50`}>{options.valuePreviewAsText}</Text>
       )}
-      {editable && optionsScreenRoute && <ListItem.Chevron tvParallaxProperties />}
+      {editable && optionsScreenRoute && (
+        <ListItem.Chevron name="chevron-forward" size={24} type="ionicon" tvParallaxProperties />
+      )}
     </ListItemComponent>
   );
 };

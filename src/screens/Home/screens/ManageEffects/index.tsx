@@ -1,6 +1,7 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { Platform } from 'react-native';
 import { Button } from 'react-native-elements';
 import { useTailwind } from '../../../../hooks';
 import { useAppSelector } from '../../../../store';
@@ -23,6 +24,7 @@ const ManageEffectsScreen: React.FC = () => {
   return (
     <Stack.Navigator
       screenOptions={({ route }) => ({
+        animation: 'slide_from_right',
         contentStyle: tw`flex-1 dark:bg-black/${transparency} bg-white/${transparency}`,
         headerBackTitleVisible: false,
         title: t('EffectOptions', {
@@ -34,14 +36,15 @@ const ManageEffectsScreen: React.FC = () => {
         name="Main"
         component={MainScreen}
         options={({ navigation }) => ({
-          headerRight: ({ tintColor }) => (
-            <Button
-              onPress={() => navigation.goBack()}
-              title={t('Done')}
-              titleStyle={{ color: color(tintColor) }}
-              type="clear"
-            />
-          ),
+          headerRight: ({ tintColor }) =>
+            Platform.OS !== 'android' && (
+              <Button
+                onPress={() => navigation.goBack()}
+                title={t('Done')}
+                titleStyle={{ color: color(tintColor) }}
+                type="clear"
+              />
+            ),
           title: t('ManageEffects'),
         })}
       />

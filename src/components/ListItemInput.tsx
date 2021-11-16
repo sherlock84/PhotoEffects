@@ -35,6 +35,9 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
       {hasMoreOptions && (
         <ListItem.Chevron
           color={tw.prefixMatch('dark') ? tw.color('text-white/80') : tw.color('text-black/80')}
+          name="chevron-forward"
+          size={24}
+          type="ionicon"
           tvParallaxProperties
         />
       )}
