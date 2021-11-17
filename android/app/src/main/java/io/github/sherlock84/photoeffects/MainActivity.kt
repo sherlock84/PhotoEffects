@@ -1,7 +1,9 @@
 package io.github.sherlock84.photoeffects
 
 import android.os.Bundle
+import android.util.Log
 import com.facebook.react.ReactActivity
+import org.opencv.android.OpenCVLoader
 
 class MainActivity : ReactActivity() {
     /**
@@ -17,5 +19,15 @@ class MainActivity : ReactActivity() {
 
         // To avoid crashes when using react-native-screens package.
         super.onCreate(null)
+    }
+
+    companion object {
+        const val TAG = "MainActivity"
+
+        init {
+            if (!OpenCVLoader.initDebug()) {
+                Log.d(TAG, "Failed to initialize OpenCV.")
+            }
+        }
     }
 }
