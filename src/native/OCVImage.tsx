@@ -69,9 +69,9 @@ export interface BlurOptions {
   anchorPointX?: number;
   anchorPointY?: number;
   borderType?: BorderType;
-  kernelSizeHeight?: number;
-  kernelSizeWidth?: number;
-  numberOfPasses?: number;
+  ksizeHeight?: number;
+  ksizeWidth?: number;
+  iterations?: number;
 }
 
 export interface FlipOptions {

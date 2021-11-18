@@ -39,36 +39,36 @@ const BlurOptionsScreen: React.FC = () => {
       ? effect.defaultOptions?.anchorPointY || -1
       : effect.options.anchorPointY,
   );
-  const [_kernelWidth, onKernelWidthChange, kernelWidth$] = useInputValueObservable(
-    typeof effect.options?.kernelSizeWidth === 'undefined'
-      ? effect.defaultOptions?.kernelSizeWidth || 3
-      : effect.options.kernelSizeWidth,
+  const [_ksizeWidth, onKsizeWidthChange, ksizeWidth$] = useInputValueObservable(
+    typeof effect.options?.ksizeWidth === 'undefined'
+      ? effect.defaultOptions?.ksizeWidth || 3
+      : effect.options.ksizeWidth,
   );
-  const [_kernelHeight, onKernelHeightChange, kernelHeight$] = useInputValueObservable(
-    typeof effect.options?.kernelSizeHeight === 'undefined'
-      ? effect.defaultOptions?.kernelSizeHeight || 3
-      : effect.options.kernelSizeHeight,
+  const [_ksizeHeight, onKsizeHeightChange, ksizeHeight$] = useInputValueObservable(
+    typeof effect.options?.ksizeHeight === 'undefined'
+      ? effect.defaultOptions?.ksizeHeight || 3
+      : effect.options.ksizeHeight,
   );
-  const [_numberOfPasses, onNumberOfPassesChange, numberOfPasses$] = useInputValueObservable(
-    typeof effect.options?.numberOfPasses === 'undefined'
-      ? effect.defaultOptions?.numberOfPasses || 1
-      : effect.options.numberOfPasses,
+  const [_interations, onIterationsChange, iterations$] = useInputValueObservable(
+    typeof effect.options?.iterations === 'undefined'
+      ? effect.defaultOptions?.iterations || 1
+      : effect.options.iterations,
   );
 
   const dispatch = useAppDispatch();
   useSubscriber(
-    anchorPointX$.pipe(combineLatestWith(anchorPointY$, kernelWidth$, kernelHeight$, numberOfPasses$)),
+    anchorPointX$.pipe(combineLatestWith(anchorPointY$, ksizeWidth$, ksizeHeight$, iterations$)),
     React.useCallback(
-      ([anchorPointX, anchorPointY, kernelSizeWidth, kernelSizeHeight, numberOfPasses]) => {
+      ([anchorPointX, anchorPointY, ksizeWidth, ksizeHeight, iterations]) => {
         dispatch(
           updateEffect({
             effect: {
               options: {
                 anchorPointX: isNaN(Number(anchorPointX)) ? undefined : Number(anchorPointX),
                 anchorPointY: isNaN(Number(anchorPointY)) ? undefined : Number(anchorPointY),
-                kernelSizeWidth,
-                kernelSizeHeight,
-                numberOfPasses,
+                ksizeWidth,
+                ksizeHeight,
+                iterations,
               },
             },
             index: params.index,
@@ -95,7 +95,7 @@ const BlurOptionsScreen: React.FC = () => {
       <ListItemSliderInput
         inputProps={{
           minimumValue: -1,
-          maximumValue: _kernelWidth - 1,
+          maximumValue: _ksizeWidth - 1,
           step: 1,
           value: _anchorPointX,
           onSlidingComplete: onAnchorPointXChange,
@@ -107,7 +107,7 @@ const BlurOptionsScreen: React.FC = () => {
       <ListItemSliderInput
         inputProps={{
           minimumValue: -1,
-          maximumValue: _kernelHeight - 1,
+          maximumValue: _ksizeHeight - 1,
           step: 1,
           value: _anchorPointY,
           onSlidingComplete: onAnchorPointYChange,
@@ -132,8 +132,8 @@ const BlurOptionsScreen: React.FC = () => {
           minimumValue: 1,
           maximumValue: 15,
           step: 2,
-          value: _kernelWidth,
-          onSlidingComplete: onKernelWidthChange,
+          value: _ksizeWidth,
+          onSlidingComplete: onKsizeWidthChange,
         }}
         helperText={t('BlurOptionsKernelWidthHelperText')}
         label={t('BlurOptionsKernelWidthLabel')}
@@ -145,8 +145,8 @@ const BlurOptionsScreen: React.FC = () => {
           minimumValue: 1,
           maximumValue: 15,
           step: 2,
-          value: _kernelHeight,
-          onSlidingComplete: onKernelHeightChange,
+          value: _ksizeHeight,
+          onSlidingComplete: onKsizeHeightChange,
         }}
         helperText={t('BlurOptionsKernelHeightHelperText')}
         label={t('BlurOptionsKernelHeightLabel')}
@@ -158,11 +158,11 @@ const BlurOptionsScreen: React.FC = () => {
           minimumValue: 1,
           maximumValue: 10,
           step: 1,
-          value: _numberOfPasses,
-          onSlidingComplete: onNumberOfPassesChange,
+          value: _interations,
+          onSlidingComplete: onIterationsChange,
         }}
-        helperText={t('BlurOptionsNumberOfPassesHelperText')}
-        label={t('BlurOptionsNumberOfPassesLabel')}
+        helperText={t('BlurOptionsIterationsHelperText')}
+        label={t('BlurOptionsIterationsLabel')}
         showValueLabel
         valueLabelProps={{ style: tw`w-5 text-right` }}
       />

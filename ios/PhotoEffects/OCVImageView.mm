@@ -27,7 +27,7 @@
 - (UIImage *)normalizedImage
 {
     if (self.imageOrientation == UIImageOrientationUp) return self;
-    
+
     BOOL isOpaque = CGColorSpaceGetNumberOfComponents(CGImageGetColorSpace(self.CGImage)) <= 3;
     UIGraphicsBeginImageContextWithOptions(self.size, isOpaque, self.scale);
     [self drawInRect:CGRectMake(0, 0, self.size.width, self.size.height)];
@@ -74,20 +74,20 @@
         [super updateWithImage:image];
         return;
     }
-    
+
     if (_showOriginalImage) {
         [super updateWithImage:image];
     }
-    
+
     if (_onPostProcessStart)
     {
         _onPostProcessStart(nil);
     }
-    
+
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_BACKGROUND, 0), ^{
         Mat *mat = [[Mat alloc] initWithUIImage:[image normalizedImage]
                                      alphaExist:CGColorSpaceGetNumberOfComponents(CGImageGetColorSpace(image.CGImage)) > 3];
-        
+
         try
         {
             for (id effect in self->_effects)
@@ -111,12 +111,12 @@
                     mat = applyEffects(self, selector, mat, options);
                 }
             }
-            
+
             UIImage *result = [mat toUIImage];
-            
+
             RCTExecuteOnMainQueue(^{
                 [super updateWithImage:result];
-                
+
                 if (self->_onPostProcessEnd)
                 {
                     self->_onPostProcessEnd(nil);
@@ -126,7 +126,7 @@
         catch (cv::Exception exception) {
             RCTLogError(@"An exception has occurred during post processing the image. Code = %d, Message = %@.",
                         exception.code, [NSString  stringWithCString:exception.msg.c_str() encoding:[NSString defaultCStringEncoding]]);
-            
+
             if (self->_onPostProcessEnd)
             {
                 self->_onPostProcessEnd(nil);
@@ -147,17 +147,17 @@
     NSNumber *anchorPointX = (NSNumber *)[options valueForKey:@"anchorPointX"] ?: [NSNumber numberWithInt:-1];
     NSNumber *anchorPointY = (NSNumber *)[options valueForKey:@"anchorPointY"] ?: [NSNumber numberWithInt:-1];
     NSNumber *borderType = (NSNumber *)[options valueForKey:@"borderType"] ?: @(BORDER_DEFAULT);
-    NSNumber *kernelSizeWidth = (NSNumber *)[options valueForKey:@"kernelSizeWidth"] ?: [NSNumber numberWithInt:3];
-    NSNumber *kernelSizeHeight = (NSNumber *)[options valueForKey:@"kernelSizeHeight"] ?: [NSNumber numberWithInt:3];
-    NSNumber *numberOfPasses = (NSNumber *)[options valueForKey:@"numberOfPasses"] ?: [NSNumber numberWithInt:1];
-    
-    Size2i *ksize = [[Size2i alloc] initWithVals:@[kernelSizeWidth, kernelSizeHeight]];
+    NSNumber *ksizeWidth = (NSNumber *)[options valueForKey:@"ksizeWidth"] ?: [NSNumber numberWithInt:3];
+    NSNumber *ksizeHeight = (NSNumber *)[options valueForKey:@"ksizeHeight"] ?: [NSNumber numberWithInt:3];
+    NSNumber *iterations = (NSNumber *)[options valueForKey:@"iterations"] ?: [NSNumber numberWithInt:1];
+
+    Size2i *ksize = [[Size2i alloc] initWithVals:@[ksizeWidth, ksizeHeight]];
     Point2i *anchor = [[Point2i alloc] initWithVals:@[anchorPointX, anchorPointY]];
-    
-    for (int i = 0; i < [numberOfPasses intValue]; i++) {
+
+    for (int i = 0; i < [iterations intValue]; i++) {
         [Imgproc blur:mat dst:mat ksize:ksize anchor:anchor borderType:(BorderTypes)[borderType intValue]];
     }
-    
+
     return mat;
 }
 
@@ -169,7 +169,7 @@
 - (Mat *)flip:(Mat *)mat withOptions:(NSDictionary *) options
 {
     NSNumber *flipCode = (NSNumber *)[options valueForKey:@"flipCode"] ?: @(-1);
-    
+
     [Core flip:mat dst:mat flipCode:[flipCode intValue]];
     return mat;
 }
@@ -186,9 +186,9 @@
     NSNumber *sigmaX = (NSNumber *)[options valueForKey:@"sigmaX"] ?: [NSNumber numberWithDouble:0.0];
     NSNumber *sigmaY = (NSNumber *)[options valueForKey:@"sigmaY"] ?: [NSNumber numberWithDouble:0.0];
     NSNumber *borderType = (NSNumber *)[options valueForKey:@"borderType"] ?: @(BORDER_DEFAULT);
-    NSNumber *interations = (NSNumber *)[options valueForKey:@"interations"] ?: @(1);
-    
-    for (int i = 0; i < [interations intValue]; i++)
+    NSNumber *iterations = (NSNumber *)[options valueForKey:@"iterations"] ?: @(1);
+
+    for (int i = 0; i < [iterations intValue]; i++)
     {
         [Imgproc GaussianBlur:mat
                           dst:mat
@@ -212,7 +212,7 @@
     {
         [Imgproc cvtColor:mat dst:mat code:COLOR_BGR2GRAY];
     }
-    
+
     [Imgproc cvtColor:mat dst:mat code:COLOR_GRAY2BGR];
     return mat;
 }
@@ -225,9 +225,9 @@
 - (Mat *)medianBlur:(Mat *)mat withOptions:(NSDictionary *)options
 {
     NSNumber *ksize = (NSNumber *)[options valueForKey:@"ksize"] ?: [NSNumber numberWithInt:3];
-    NSNumber *interations = (NSNumber *)[options valueForKey:@"interations"] ?: @(1);
+    NSNumber *iterations = (NSNumber *)[options valueForKey:@"iterations"] ?: @(1);
 
-    for (int i = 0; i < [interations intValue]; i++)
+    for (int i = 0; i < [iterations intValue]; i++)
     {
         [Imgproc medianBlur:mat dst:mat ksize:[ksize intValue]];
     }

@@ -24,8 +24,8 @@
   "BlurOptionsKernelWidthHelperText": "Width of blurring kernel size.",
   "BlurOptionsKernelHeightLabel": "Kernel height",
   "BlurOptionsKernelHeightHelperText": "Height of blurring kernel size.",
-  "BlurOptionsNumberOfPassesLabel": "Number of passes",
-  "BlurOptionsNumberOfPassesHelperText": "Number of execution passes to perform.",
+  "BlurOptionsIterationsLabel": "Iterations",
+  "BlurOptionsIterationsHelperText": "Number of iterations to repeatedly execute the effect.",
 
   "FlipOptionsFlipCodeLabel": "Flip code",
   "FlipOptionsFlipCodeHelperText": "A flag to specify how to flip the array; 0 means flipping around the x-axis and positive value (for example, 1) means flipping around y-axis.",
