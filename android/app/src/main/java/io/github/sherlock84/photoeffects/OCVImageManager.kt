@@ -17,9 +17,8 @@ class OCVImageManager(private val callerContext: ReactApplicationContext) : Reac
     }
 
     /** @inheritDoc */
-    override fun createViewInstance(context: ThemedReactContext): ReactImageView {
-        return OCVImageView(context, draweeControllerBuilder, null, callerContext)
-    }
+    override fun createViewInstance(context: ThemedReactContext): ReactImageView =
+        OCVImageView(context, draweeControllerBuilder, null, callerContext)
 
     @ReactProp(name = "source")
     override fun setSource(view: ReactImageView, sources: ReadableArray?) {
@@ -29,5 +28,9 @@ class OCVImageManager(private val callerContext: ReactApplicationContext) : Reac
     @ReactProp(name = "effects")
     fun setEffects(view: OCVImageView, effects: ReadableArray?) {
         view.setEffects(effects)
+    }
+
+    companion object {
+        const val TAG = "OCVImageManager"
     }
 }
