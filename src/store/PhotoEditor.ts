@@ -38,6 +38,7 @@ const photoEditor = createSlice<PhotoEditorState, PhotoEditorCaseReducers>({
     },
     updateEffect(state, { payload: { effect, index } }) {
       const currentEffect = current(state.effects[index]);
+      effect.options = { ...currentEffect.options, ...effect.options };
       state.effects[index] = { ...currentEffect, ...effect };
     },
   },
