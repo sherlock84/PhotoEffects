@@ -170,7 +170,6 @@ class OCVDrawableFactory(
         }
 
         private fun doApplyEffects() {
-            Log.d(TAG, "[${Thread.currentThread().id}] doApplyEffects() called.")
             val oldEffectsJob = mEffectsJob
             with(CoroutineScope(Dispatchers.Default)) {
                 mEffectsJob = launch {
