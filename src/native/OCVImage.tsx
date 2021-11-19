@@ -30,6 +30,7 @@ export const BorderTypeNames: Record<number, keyof typeof BorderTypes> = {
 };
 
 export type OCVIntrisicImageEffects = {
+  bilateralFilter: BilateralFilterOptions;
   blur: BlurOptions;
   flip: FlipOptions;
   grayscale: undefined;
@@ -64,6 +65,14 @@ export default React.memo(OCVImage);
 export type BorderType = {
   [K in keyof typeof BorderTypes]: typeof BorderTypes[K];
 }[keyof typeof BorderTypes];
+
+export interface BilateralFilterOptions {
+  d?: number;
+  sigmaColor?: number;
+  sigmaSpace?: number;
+  borderType?: BorderType;
+  iterations?: number;
+}
 
 export interface BlurOptions {
   anchorPointX?: number;

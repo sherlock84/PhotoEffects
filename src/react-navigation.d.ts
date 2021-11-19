@@ -23,6 +23,8 @@ declare global {
 
   type ManageEffectsRoutes = {
     Main: undefined;
+    BilateralFilterOptions: { index: number };
+    BilateralFilterOptionsBorderTypePicker: { index: number };
     BlurOptions: { index: number };
     BlurOptionsBorderTypePicker: { index: number };
     FlipOptions: { index: number };

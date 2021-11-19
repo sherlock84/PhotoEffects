@@ -2,6 +2,17 @@ import { BorderTypes } from '../native/OCVImage';
 
 const effectSpecs: Array<PhotoEffectSpec> = [
   {
+    name: 'bilateralFilter',
+    defaultOptions: {
+      d: 5,
+      sigmaColor: 160,
+      sigmaSpace: 160,
+      borderType: BorderTypes.BORDER_DEFAULT,
+      iterations: 1,
+    },
+    optionsScreenRoute: 'BilateralFilterOptions',
+  },
+  {
     name: 'blur',
     defaultOptions: {
       anchorPointX: -1,

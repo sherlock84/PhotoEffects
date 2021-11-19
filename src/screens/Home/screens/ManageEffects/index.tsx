@@ -6,6 +6,8 @@ import { Button } from 'react-native-elements';
 import { useTailwind } from '../../../../hooks';
 import { useAppSelector } from '../../../../store';
 import { selectEffects } from '../../../../store/PhotoEditor';
+import BilateralFilterOptionsScreen from './BilateralFilterOptions';
+import BilateralFilterOptionsBorderTypePickerScreen from './BilateralFilterOptionsBorderTypePicker';
 import BlurOptionsScreen from './BlurOptions';
 import BlurOptionsBorderTypePickerScreen from './BlurOptionsBorderTypePicker';
 import FlipOptionsScreen from './FlipOptions';
@@ -47,6 +49,12 @@ const ManageEffectsScreen: React.FC = () => {
             ),
           title: t('ManageEffects'),
         })}
+      />
+      <Stack.Screen name="BilateralFilterOptions" component={BilateralFilterOptionsScreen} />
+      <Stack.Screen
+        name="BilateralFilterOptionsBorderTypePicker"
+        component={BilateralFilterOptionsBorderTypePickerScreen}
+        options={{ title: t('BorderType') }}
       />
       <Stack.Screen name="BlurOptions" component={BlurOptionsScreen} />
       <Stack.Screen

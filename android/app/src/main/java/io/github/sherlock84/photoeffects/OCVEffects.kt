@@ -13,12 +13,39 @@ import org.opencv.imgproc.Imgproc
 class OCVEffects {
     companion object {
         @JvmStatic
-        suspend fun blur(mat: Mat) {
-            blur(mat, null)
+        suspend fun bilateralFilter(mat: Mat): Mat {
+            return bilateralFilter(mat, null)
         }
 
         @JvmStatic
-        suspend fun blur(mat: Mat, options: ReadableMap?) {
+        suspend fun bilateralFilter(mat: Mat, options: ReadableMap?): Mat {
+            var src = mat
+            if (src.channels() > 3) {
+                Imgproc.cvtColor(src, src, Imgproc.COLOR_BGRA2BGR)
+            }
+
+            val d = options?.let { if (it.hasKey("d")) it.getInt("d") else null } ?: 5
+            val sigmaColor = options?.let { if (it.hasKey("sigmaColor")) it.getDouble("sigmaColor") else null } ?: 160.0
+            val sigmaSpace = options?.let { if (it.hasKey("sigmaSpace")) it.getDouble("sigmaSpace") else null } ?: 160.0
+            val borderType = options?.let { if (it.hasKey("borderType")) it.getInt("borderType") else null } ?: BORDER_DEFAULT
+            val iterations = options?.let { if (it.hasKey("iterations")) it.getInt("iterations") else null } ?: 1
+
+            var dst = Mat(src.rows(), src.cols(), src.type())
+            for (counter in 0 until iterations) {
+                Imgproc.bilateralFilter(src, dst, d, sigmaColor, sigmaSpace, borderType);
+                src = dst.also { dst = src }
+            }
+
+            return mat
+        }
+
+        @JvmStatic
+        suspend fun blur(mat: Mat): Mat {
+            return blur(mat, null)
+        }
+
+        @JvmStatic
+        suspend fun blur(mat: Mat, options: ReadableMap?): Mat {
             val anchorPointX = options?.let { if (it.hasKey("anchorPointX")) it.getDouble("anchorPointX") else null } ?: -1.0
             val anchorPointY = options?.let { if (it.hasKey("anchorPointY")) it.getDouble("anchorPointY") else null } ?: -1.0
             val borderType = options?.let { if (it.hasKey("borderType")) it.getInt("borderType") else null } ?: BORDER_DEFAULT
@@ -29,26 +56,29 @@ class OCVEffects {
             for (counter in 0 until iterations) {
                 Imgproc.blur(mat, mat, Size(ksizeWidth, ksizeHeight), Point(anchorPointX, anchorPointY), borderType);
             }
+
+            return mat
         }
 
         @JvmStatic
-        suspend fun flip(mat: Mat) {
-            flip(mat, null)
+        suspend fun flip(mat: Mat): Mat {
+            return flip(mat, null)
         }
 
         @JvmStatic
-        suspend fun flip(mat: Mat, options: ReadableMap?) {
+        suspend fun flip(mat: Mat, options: ReadableMap?): Mat {
             val flipCode = options?.let { if (it.hasKey("flilpCode")) it.getInt("flipCode") else null } ?: -1
             Core.flip(mat, mat, flipCode)
+            return mat
         }
 
         @JvmStatic
-        suspend fun GaussianBlur(mat: Mat) {
-            GaussianBlur(mat, null)
+        suspend fun GaussianBlur(mat: Mat): Mat {
+            return GaussianBlur(mat, null)
         }
 
         @JvmStatic
-        suspend fun GaussianBlur(mat: Mat, options: ReadableMap?) {
+        suspend fun GaussianBlur(mat: Mat, options: ReadableMap?): Mat {
             val ksizeWidth = options?.let { if (it.hasKey("ksizeWidth")) it.getDouble("ksizeWidth") else null } ?: 3.0
             val ksizeHeight = options?.let { if (it.hasKey("ksizeHeight")) it.getDouble("ksizeHeight") else null } ?: 3.0
             val sigmaX = options?.let { if (it.hasKey("sigmaX")) it.getDouble("sigmaX") else null } ?: 0.0
@@ -61,26 +91,29 @@ class OCVEffects {
                 if (!currentCoroutineContext().isActive) break
                 Imgproc.GaussianBlur(mat, mat, Size(ksizeWidth, ksizeHeight), sigmaX, sigmaY, borderType)
             }
+
+            return mat
         }
 
         @JvmStatic
-        suspend fun grayscale(mat: Mat) {
-            grayscale(mat, null)
+        suspend fun grayscale(mat: Mat): Mat {
+            return grayscale(mat, null)
         }
 
         @JvmStatic
-        suspend fun grayscale(mat: Mat, options: ReadableMap?) {
+        suspend fun grayscale(mat: Mat, options: ReadableMap?): Mat {
             Imgproc.cvtColor(mat, mat, Imgproc.COLOR_BGR2GRAY)
             Imgproc.cvtColor(mat, mat, Imgproc.COLOR_GRAY2BGR)
+            return mat
         }
 
         @JvmStatic
-        suspend fun medianBlur(mat: Mat) {
-            medianBlur(mat, null)
+        suspend fun medianBlur(mat: Mat): Mat {
+            return medianBlur(mat, null)
         }
 
         @JvmStatic
-        suspend fun medianBlur(mat: Mat, options: ReadableMap?) {
+        suspend fun medianBlur(mat: Mat, options: ReadableMap?): Mat {
             val ksize = options?.let { if (it.hasKey("ksize")) it.getInt("ksize") else null } ?: 3
             val iterations = options?.let { if (it.hasKey("iterations")) it.getInt("iterations") else null } ?: 1
 
@@ -89,6 +122,8 @@ class OCVEffects {
                 if (!currentCoroutineContext().isActive) break
                 Imgproc.medianBlur(mat, mat, ksize)
             }
+
+            return mat
         }
     }
 }

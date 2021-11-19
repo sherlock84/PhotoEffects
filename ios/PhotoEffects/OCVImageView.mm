@@ -137,19 +137,51 @@
 
 #pragma mark Effects implementation
 
+- (Mat *)bilateralFilter:(Mat *)mat
+{
+    return [self bilateralFilter:mat withOptions:nil];
+}
+
+- (Mat *)bilateralFilter:(Mat *)mat withOptions:(NSDictionary *)options
+{
+    NSNumber *d = (NSNumber *)[options valueForKey:@"d"] ?: @(5);
+    NSNumber *sigmaColor = (NSNumber *)[options valueForKey:@"sigmaColor"] ?: @(160);
+    NSNumber *sigmaSpace = (NSNumber *)[options valueForKey:@"sigmaSpace"] ?: @(160);
+    NSNumber *borderType = (NSNumber *)[options valueForKey:@"borderType"] ?: @(BORDER_DEFAULT);
+    NSNumber *iterations = (NSNumber *)[options valueForKey:@"iterations"] ?: @(1);
+
+    if (mat.channels > 3) {
+        [Imgproc cvtColor:mat dst:mat code:COLOR_BGRA2BGR];
+    }
+
+    Mat *dst = [[Mat alloc] initWithRows:mat.rows cols:mat.cols type:mat.type];
+    for (int i = 0; i < [iterations intValue]; i++) {
+        [Imgproc bilateralFilter:mat
+                             dst:dst
+                               d:[d intValue]
+                      sigmaColor:[sigmaColor doubleValue]
+                      sigmaSpace:[sigmaSpace doubleValue]
+                      borderType:(BorderTypes)[borderType intValue]];
+        
+        Mat *tmp = mat; mat = dst; dst = tmp;
+    }
+    
+    return mat;
+}
+
 - (Mat *)blur:(Mat *)mat
 {
     return [self blur:mat withOptions:nil];
 }
 
-- (Mat *)blur:(Mat *)mat withOptions:(NSDictionary<NSString *, NSValue *> *)options
+- (Mat *)blur:(Mat *)mat withOptions:(NSDictionary *)options
 {
-    NSNumber *anchorPointX = (NSNumber *)[options valueForKey:@"anchorPointX"] ?: [NSNumber numberWithInt:-1];
-    NSNumber *anchorPointY = (NSNumber *)[options valueForKey:@"anchorPointY"] ?: [NSNumber numberWithInt:-1];
+    NSNumber *anchorPointX = (NSNumber *)[options valueForKey:@"anchorPointX"] ?: @(-1);
+    NSNumber *anchorPointY = (NSNumber *)[options valueForKey:@"anchorPointY"] ?: @(-1);
     NSNumber *borderType = (NSNumber *)[options valueForKey:@"borderType"] ?: @(BORDER_DEFAULT);
-    NSNumber *ksizeWidth = (NSNumber *)[options valueForKey:@"ksizeWidth"] ?: [NSNumber numberWithInt:3];
-    NSNumber *ksizeHeight = (NSNumber *)[options valueForKey:@"ksizeHeight"] ?: [NSNumber numberWithInt:3];
-    NSNumber *iterations = (NSNumber *)[options valueForKey:@"iterations"] ?: [NSNumber numberWithInt:1];
+    NSNumber *ksizeWidth = (NSNumber *)[options valueForKey:@"ksizeWidth"] ?: @(3);
+    NSNumber *ksizeHeight = (NSNumber *)[options valueForKey:@"ksizeHeight"] ?: @(3);
+    NSNumber *iterations = (NSNumber *)[options valueForKey:@"iterations"] ?: @(1);
 
     Size2i *ksize = [[Size2i alloc] initWithVals:@[ksizeWidth, ksizeHeight]];
     Point2i *anchor = [[Point2i alloc] initWithVals:@[anchorPointX, anchorPointY]];
@@ -181,10 +213,10 @@
 
 - (Mat *)GaussianBlur:(Mat *)mat withOptions:(NSDictionary *) options
 {
-    NSNumber *ksizeWidth = (NSNumber *)[options valueForKey:@"ksizeWidth"] ?: [NSNumber numberWithInt:3];
-    NSNumber *ksizeHeight = (NSNumber *)[options valueForKey:@"ksizeHeight"] ?: [NSNumber numberWithInt:3];
-    NSNumber *sigmaX = (NSNumber *)[options valueForKey:@"sigmaX"] ?: [NSNumber numberWithDouble:0.0];
-    NSNumber *sigmaY = (NSNumber *)[options valueForKey:@"sigmaY"] ?: [NSNumber numberWithDouble:0.0];
+    NSNumber *ksizeWidth = (NSNumber *)[options valueForKey:@"ksizeWidth"] ?: @(3);
+    NSNumber *ksizeHeight = (NSNumber *)[options valueForKey:@"ksizeHeight"] ?: @(3);
+    NSNumber *sigmaX = (NSNumber *)[options valueForKey:@"sigmaX"] ?: @(0.0);
+    NSNumber *sigmaY = (NSNumber *)[options valueForKey:@"sigmaY"] ?: @(0.0);
     NSNumber *borderType = (NSNumber *)[options valueForKey:@"borderType"] ?: @(BORDER_DEFAULT);
     NSNumber *iterations = (NSNumber *)[options valueForKey:@"iterations"] ?: @(1);
 
@@ -224,7 +256,7 @@
 
 - (Mat *)medianBlur:(Mat *)mat withOptions:(NSDictionary *)options
 {
-    NSNumber *ksize = (NSNumber *)[options valueForKey:@"ksize"] ?: [NSNumber numberWithInt:3];
+    NSNumber *ksize = (NSNumber *)[options valueForKey:@"ksize"] ?: @(3);
     NSNumber *iterations = (NSNumber *)[options valueForKey:@"iterations"] ?: @(1);
 
     for (int i = 0; i < [iterations intValue]; i++)

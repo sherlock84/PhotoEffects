@@ -188,7 +188,7 @@ class OCVDrawableFactory(
                     mEffects?.let { effects ->
                         if (!currentCoroutineContext().isActive) return@withContext
 
-                        val mat = Mat(bitmap.height, bitmap.width, CvType.CV_8UC4)
+                        var mat = Mat(bitmap.height, bitmap.width, CvType.CV_8UC4)
                         Utils.bitmapToMat(bitmap, mat)
 
                         for (index in 0 until effects.size()) {
@@ -215,9 +215,9 @@ class OCVDrawableFactory(
 
                                     with(method) {
                                         if (isSuspend) {
-                                            callSuspend(OCVEffects.Companion, mat, options)
+                                            mat = callSuspend(OCVEffects.Companion, mat, options) as Mat
                                         } else {
-                                            call(OCVEffects.Companion, mat, options)
+                                            mat = call(OCVEffects.Companion, mat, options) as Mat
                                         }
                                     }
 
@@ -229,9 +229,9 @@ class OCVDrawableFactory(
 
                                     with(method) {
                                         if (isSuspend) {
-                                            callSuspend(OCVEffects.Companion, mat)
+                                            mat = callSuspend(OCVEffects.Companion, mat) as Mat
                                         } else {
-                                            call(OCVEffects.Companion, mat)
+                                            mat = call(OCVEffects.Companion, mat) as Mat
                                         }
                                     }
                                 }
