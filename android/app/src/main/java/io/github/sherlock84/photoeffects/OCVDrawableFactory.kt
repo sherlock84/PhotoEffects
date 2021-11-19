@@ -181,6 +181,8 @@ class OCVDrawableFactory(
         }
 
         private suspend fun applyEffects() {
+            view.onPostProcessStart()
+
             withContext(mSingleThreadContext) {
                 mOffscreenBitmap?.let { bitmap ->
                     mOffscreenCanvas?.let { canvas -> inner.draw(canvas) }
@@ -248,6 +250,8 @@ class OCVDrawableFactory(
                     invalidateSelf()
                 }
             }
+
+            view.onPostProcessEnd()
         }
 
         companion object {
