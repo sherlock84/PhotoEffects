@@ -7,7 +7,7 @@ import { combineLatestWith } from 'rxjs';
 import ListItemInput from '../../../../components/ListItemInput';
 import ListItemSliderInput from '../../../../components/ListItemSliderInput';
 import { useInputValueObservable, useSubscriber, useTailwind } from '../../../../hooks';
-import { BorderTypeNames } from '../../../../native/OCVImage';
+import { BorderTypeNames, BorderTypes } from '../../../../native/OCVImage';
 import { useAppDispatch, useAppSelector } from '../../../../store';
 import { selectEffects, updateEffect } from '../../../../store/PhotoEditor';
 
@@ -118,7 +118,11 @@ const BlurOptionsScreen: React.FC = () => {
       />
       <ListItemInput
         inputProps={{
-          defaultValue: t(BorderTypeNames[effect.options?.borderType || effect.defaultOptions?.borderType || 4]),
+          defaultValue: t(
+            BorderTypeNames[
+              effect.options?.borderType || effect.defaultOptions?.borderType || BorderTypes.BORDER_DEFAULT
+            ],
+          ),
           editable: false,
           pointerEvents: 'none',
         }}
