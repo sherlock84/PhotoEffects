@@ -71,6 +71,7 @@ class OCVEffects {
         @JvmStatic
         suspend fun grayscale(mat: Mat, options: ReadableMap?) {
             Imgproc.cvtColor(mat, mat, Imgproc.COLOR_BGR2GRAY)
+            Imgproc.cvtColor(mat, mat, Imgproc.COLOR_GRAY2BGR)
         }
 
         @JvmStatic
