@@ -35,6 +35,7 @@ class OCVDrawableFactory(
     private class OCVDrawable(private val inner: Drawable, private val view: OCVImageView) :
         Drawable(), Consumer<ReadableArray?> {
 
+        @OptIn(ObsoleteCoroutinesApi::class)
         private val mSingleThreadContext = newSingleThreadContext("OCVDrawable")
         private var mOffscreenBitmap: Bitmap? = null
         private var mOffscreenCanvas: Canvas? = null
@@ -62,7 +63,7 @@ class OCVDrawableFactory(
         override fun draw(canvas: Canvas): Unit = runBlocking {
             withContext(mSingleThreadContext) {
                 val hasEffects = mEffects?.let { it.size() > 0 } ?: false
-                if (!hasEffects) {
+                if (!hasEffects && view.showOriginalImage) {
                     inner.draw(canvas)
                 } else {
                     mOffscreenBitmap?.let { canvas.drawBitmap(it, 0.0f, 0.0f, null) }
@@ -192,7 +193,7 @@ class OCVDrawableFactory(
                         for (index in 0 until effects.size()) {
                             if (!currentCoroutineContext().isActive) return@withContext
 
-                            var maybeEffectName: String? = null
+                            var maybeEffectName: String?
                             var maybeOptions: ReadableMap? = null
                             when (effects.getType(index)) {
                                 ReadableType.String -> {

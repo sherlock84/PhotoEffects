@@ -20,9 +20,10 @@ class OCVImageView(
     globalImageLoadListener: GlobalImageLoadListener?,
     callerContext: Any?
 ) : ReactImageView(context, draweeControllerBuilder, globalImageLoadListener, callerContext) {
-    private val mEffects = BehaviorSubject.create<ReadableArray?>()
+    private val mEffects: BehaviorSubject<ReadableArray?> = BehaviorSubject.create()
 
     val effectsChange: Observable<ReadableArray?> = mEffects.hide()
+    var showOriginalImage: Boolean = false
 
     fun setEffects(effects: ReadableArray?) {
         if (effects != mEffects.value)
@@ -44,11 +45,5 @@ class OCVImageView(
         )
 
         super.setController(draweeController)
-    }
-
-    // </editor-fold>
-
-    companion object {
-        const val TAG = "OCVImageView"
     }
 }

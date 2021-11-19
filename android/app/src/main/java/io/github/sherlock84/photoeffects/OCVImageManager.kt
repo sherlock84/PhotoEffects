@@ -30,7 +30,8 @@ class OCVImageManager(private val callerContext: ReactApplicationContext) : Reac
         view.setEffects(effects)
     }
 
-    companion object {
-        const val TAG = "OCVImageManager"
+    @ReactProp(name = "showOriginalImage")
+    fun setShowOriginalImage(view: OCVImageView, showOriginalImage: Boolean) {
+        view.showOriginalImage = showOriginalImage
     }
 }
