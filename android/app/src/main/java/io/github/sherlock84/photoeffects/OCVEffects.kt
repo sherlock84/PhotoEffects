@@ -1,7 +1,6 @@
 package io.github.sherlock84.photoeffects
 
 import com.facebook.react.bridge.ReadableMap
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import org.opencv.core.Core
 import org.opencv.core.Core.BORDER_DEFAULT
@@ -9,6 +8,7 @@ import org.opencv.core.Mat
 import org.opencv.core.Point
 import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
+import kotlin.coroutines.coroutineContext
 
 class OCVEffects {
     companion object {
@@ -32,6 +32,7 @@ class OCVEffects {
 
             var dst = Mat(src.rows(), src.cols(), src.type())
             for (counter in 0 until iterations) {
+                if (!coroutineContext.isActive) break
                 Imgproc.bilateralFilter(src, dst, d, sigmaColor, sigmaSpace, borderType);
                 src = dst.also { dst = src }
             }
@@ -54,6 +55,7 @@ class OCVEffects {
             val iterations = options?.let { if (it.hasKey("iterations")) it.getInt("iterations") else null } ?: 1
 
             for (counter in 0 until iterations) {
+                if (!coroutineContext.isActive) break
                 Imgproc.blur(mat, mat, Size(ksizeWidth, ksizeHeight), Point(anchorPointX, anchorPointY), borderType);
             }
 
@@ -67,7 +69,7 @@ class OCVEffects {
 
         @JvmStatic
         suspend fun flip(mat: Mat, options: ReadableMap?): Mat {
-            val flipCode = options?.let { if (it.hasKey("flilpCode")) it.getInt("flipCode") else null } ?: -1
+            val flipCode = options?.let { if (it.hasKey("flipCode")) it.getInt("flipCode") else null } ?: -1
             Core.flip(mat, mat, flipCode)
             return mat
         }
@@ -88,7 +90,7 @@ class OCVEffects {
 
             for (counter in 0 until iterations)
             {
-                if (!currentCoroutineContext().isActive) break
+                if (!coroutineContext.isActive) break
                 Imgproc.GaussianBlur(mat, mat, Size(ksizeWidth, ksizeHeight), sigmaX, sigmaY, borderType)
             }
 
@@ -119,7 +121,7 @@ class OCVEffects {
 
             for (counter in 0 until iterations)
             {
-                if (!currentCoroutineContext().isActive) break
+                if (!coroutineContext.isActive) break
                 Imgproc.medianBlur(mat, mat, ksize)
             }
 
