@@ -12,6 +12,7 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		28758CB1274A53C4005516DD /* OCVImageViewOperation.mm in Sources */ = {isa = PBXBuildFile; fileRef = 28758CB0274A53C4005516DD /* OCVImageViewOperation.mm */; };
 		28A0C551272FFC88005B6915 /* opencv2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28A0C550272FFC87005B6915 /* opencv2.framework */; };
 		28A0C552272FFC88005B6915 /* opencv2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 28A0C550272FFC87005B6915 /* opencv2.framework */; };
 		28DF3B4E2738D46800FCA61E /* OCVImageViewManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 28DF3B4D2738D46800FCA61E /* OCVImageViewManager.m */; };
@@ -42,6 +43,8 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = PhotoEffects/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = PhotoEffects/main.m; sourceTree = "<group>"; };
 		1EDACA6FF2D66001A93CB8EB /* libPods-PhotoEffects-PhotoEffectsTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-PhotoEffects-PhotoEffectsTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		28758CAF274A53A5005516DD /* OCVImageViewOperation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OCVImageViewOperation.h; path = PhotoEffects/OCVImageViewOperation.h; sourceTree = "<group>"; };
+		28758CB0274A53C4005516DD /* OCVImageViewOperation.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = OCVImageViewOperation.mm; path = PhotoEffects/OCVImageViewOperation.mm; sourceTree = "<group>"; };
 		28A0C550272FFC87005B6915 /* opencv2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = opencv2.framework; sourceTree = "<group>"; };
 		28A0C553272FFD49005B6915 /* Local.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Local.xcconfig; path = PhotoEffects/Local.xcconfig; sourceTree = "<group>"; };
 		28DF3B4C2738D44500FCA61E /* OCVImageViewManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OCVImageViewManager.h; path = PhotoEffects/OCVImageViewManager.h; sourceTree = "<group>"; };
@@ -106,6 +109,8 @@
 				28DF3B502738D50700FCA61E /* OCVImageView.mm */,
 				28DF3B4C2738D44500FCA61E /* OCVImageViewManager.h */,
 				28DF3B4D2738D46800FCA61E /* OCVImageViewManager.m */,
+				28758CAF274A53A5005516DD /* OCVImageViewOperation.h */,
+				28758CB0274A53C4005516DD /* OCVImageViewOperation.mm */,
 				28FCEC722727B2F5003660F3 /* RNTLaunchScreen.h */,
 				28FCEC712727B2F5003660F3 /* RNTLaunchScreen.m */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
@@ -446,6 +451,7 @@
 				28FCEC732727B2F5003660F3 /* RNTLaunchScreen.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
 				28DF3B4E2738D46800FCA61E /* OCVImageViewManager.m in Sources */,
+				28758CB1274A53C4005516DD /* OCVImageViewOperation.mm in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				28DF3B512738D50700FCA61E /* OCVImageView.mm in Sources */,
 			);
