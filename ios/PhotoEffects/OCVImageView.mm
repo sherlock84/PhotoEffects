@@ -59,7 +59,7 @@
     if (self = [super initWithBridge:bridge])
     {
         self->_operationQueue = [[NSOperationQueue alloc] init];
-        self->_operationQueue.name = @"OpenCVOperationQueue";
+        self->_operationQueue.name = @"io.github.sherlock84.photoeffects.OpenCVOperationQueue";
     }
     return self;
 }
