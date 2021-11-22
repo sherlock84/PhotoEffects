@@ -38,7 +38,7 @@ const SettingsScreen: React.FC = () => {
   );
   return (
     <ScrollView style={tw`flex-1 dark:bg-black bg-white`}>
-      <ListItem hasTVPreferredFocus tvParallaxProperties>
+      <ListItem hasTVPreferredFocus tvParallaxProperties containerStyle={tw`dark:bg-black bg-white`}>
         <ListItem.Content>
           <ListItem.Title style={tw`dark:text-white text-black`}>{t('ModalTransparencySettings')}</ListItem.Title>
         </ListItem.Content>
