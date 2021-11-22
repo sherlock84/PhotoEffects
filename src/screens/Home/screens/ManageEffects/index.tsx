@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 import { Button } from 'react-native-elements';
 import { useTailwind } from '../../../../hooks';
-import { useAppSelector } from '../../../../store';
-import { selectEffects } from '../../../../store/PhotoEditor';
+import { usePhotoEffects } from '../../../../store/PhotoEditor';
 import BilateralFilterOptionsScreen from './BilateralFilterOptions';
 import BilateralFilterOptionsBorderTypePickerScreen from './BilateralFilterOptionsBorderTypePicker';
 import BlurOptionsScreen from './BlurOptions';
@@ -20,7 +19,7 @@ const ManageEffectsScreen: React.FC = () => {
   const { t } = useTranslation();
   const { t: et } = useTranslation('effects');
   const tw = useTailwind();
-  const effects = useAppSelector(selectEffects);
+  const effects = usePhotoEffects();
   const transparency = 80; // TODO: Read from Settings
 
   return (

@@ -8,8 +8,8 @@ import ListItemInput from '../../../../components/ListItemInput';
 import ListItemSliderInput from '../../../../components/ListItemSliderInput';
 import { useInputValueObservable, useSubscriber, useTailwind } from '../../../../hooks';
 import { BorderTypeNames, BorderTypes } from '../../../../native/OCVImage';
-import { useAppDispatch, useAppSelector } from '../../../../store';
-import { selectEffects, updateEffect } from '../../../../store/PhotoEditor';
+import { useAppDispatch } from '../../../../store';
+import { updateEffect, usePhotoEffectAtIndexAs } from '../../../../store/PhotoEditor';
 
 const BilateralFilterOptionsScreen: React.FC = () => {
   const { t } = useTranslation('effects');
@@ -19,7 +19,7 @@ const BilateralFilterOptionsScreen: React.FC = () => {
   });
 
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'BilateralFilterOptions'>>();
-  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'bilateralFilter'>;
+  const effect = usePhotoEffectAtIndexAs<'bilateralFilter'>(params.index);
 
   const openDocumentationLink = React.useCallback(async () => {
     const documentationLink = t(`${effect.name}_DocumentationLink`);

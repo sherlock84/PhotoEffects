@@ -5,8 +5,8 @@ import { Button, ButtonProps } from 'react-native-elements';
 import { map, mapTo, mergeWith } from 'rxjs';
 import { useEventObservable, useStateBehavior, useSubscriber, useTailwind } from '../hooks';
 import OCVImage from '../native/OCVImage';
-import { useAppDispatch, useAppSelector } from '../store';
-import { clearViewState, selectNativeEffects } from '../store/PhotoEditor';
+import { useAppDispatch } from '../store';
+import { clearViewState, useNativePhotoEffects } from '../store/PhotoEditor';
 import PanZoomView, { PanZoomViewHandle } from './PanZoomView';
 
 export type PhotoScale = 'FitToScreen' | number;
@@ -33,7 +33,7 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
   }, []);
 
   const dispatch = useAppDispatch();
-  const nativeEffects = useAppSelector(selectNativeEffects);
+  const nativeEffects = useNativePhotoEffects();
   const navigation = useNavigation<HomeNavigations>();
   const showEffectList = React.useCallback(() => navigation.navigate('ManageEffects'), [navigation]);
   const dispatchClearViewState = React.useCallback(() => dispatch(clearViewState()), [dispatch]);

@@ -4,15 +4,15 @@ import { ScrollView } from 'react-native';
 import BorderTypeInput from '../../../../components/BorderTypeInput';
 import { useTailwind } from '../../../../hooks';
 import { BorderTypes } from '../../../../native/OCVImage';
-import { useAppDispatch, useAppSelector } from '../../../../store';
-import { selectEffects, updateEffect } from '../../../../store/PhotoEditor';
+import { useAppDispatch } from '../../../../store';
+import { updateEffect, usePhotoEffectAtIndexAs } from '../../../../store/PhotoEditor';
 
 const BlurOptionsBorderTypePickerScreen: React.FC = () => {
   const tw = useTailwind();
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'BlurOptions'>>();
   const navigation = useNavigation<ManageEffectsNavigations>();
   const dispatch = useAppDispatch();
-  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'blur'>;
+  const effect = usePhotoEffectAtIndexAs<'blur'>(params.index);
   return (
     <ScrollView style={tw`flex-1 bg-transparent`}>
       <BorderTypeInput

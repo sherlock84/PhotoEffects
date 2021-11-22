@@ -8,9 +8,10 @@ import {
   Selector,
   SliceCaseReducers,
 } from '@reduxjs/toolkit';
+import { useSelector } from 'react-redux';
 import { Epic } from 'redux-observable';
 import { EMPTY } from 'rxjs';
-import { OCVImageEffect } from '../native/OCVImage';
+import { OCVImageEffect, OCVIntrisicImageEffects } from '../native/OCVImage';
 
 interface PhotoEditorCaseReducers extends SliceCaseReducers<PhotoEditorState> {
   addEffect: CaseReducer<PhotoEditorState, PayloadAction<{ effect: PhotoEffect }>>;
@@ -47,10 +48,15 @@ const photoEditor = createSlice<PhotoEditorState, PhotoEditorCaseReducers>({
 export default photoEditor.reducer;
 export const { addEffect, clearViewState, removeEffect, updateEffect } = photoEditor.actions;
 
-export const photoEditorEpic: Epic<AnyAction, AnyAction, RootState> = () => EMPTY;
+export const photoEditorEpic: Epic<AnyAction, AnyAction, DefaultRootState> = () => EMPTY;
 
-const selectSlice: Selector<RootState, PhotoEditorState> = state => state.photoEditor;
-export const selectEffects = createSelector(selectSlice, state => state.effects);
-export const selectNativeEffects = createSelector(selectEffects, effects =>
+const selectSlice: Selector<DefaultRootState, PhotoEditorState> = state => state.photoEditor;
+const selectEffects = createSelector(selectSlice, state => state.effects);
+const selectNativeEffects = createSelector(selectEffects, effects =>
   effects.filter(effect => effect.enabled).map(({ name, options }) => ({ name, options } as OCVImageEffect)),
 );
+export const usePhotoEffects = () => useSelector(selectEffects);
+export const useNativePhotoEffects = () => useSelector(selectNativeEffects);
+export function usePhotoEffectAtIndexAs<Name extends keyof OCVIntrisicImageEffects>(index: number) {
+  return useSelector(selectEffects)[index] as PhotoEffect<Name>;
+}

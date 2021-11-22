@@ -3,8 +3,8 @@ import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import PhotoEffectList from '../../../../components/PhotoEffectList';
 import { useTailwind } from '../../../../hooks';
-import { useAppDispatch, useAppSelector } from '../../../../store';
-import { addEffect, removeEffect, selectEffects, updateEffect } from '../../../../store/PhotoEditor';
+import { useAppDispatch } from '../../../../store';
+import { addEffect, removeEffect, updateEffect, usePhotoEffects } from '../../../../store/PhotoEditor';
 
 const MainScreen: React.FC = () => {
   const tw = useTailwind();
@@ -20,7 +20,7 @@ const MainScreen: React.FC = () => {
     [navigation],
   );
 
-  const effects = useAppSelector(selectEffects);
+  const effects = usePhotoEffects();
   const dispatch = useAppDispatch();
   const dispatchAddEffect = React.useCallback((effect: PhotoEffect) => dispatch(addEffect({ effect })), [dispatch]);
   const dispatchUpdateEffect = React.useCallback(

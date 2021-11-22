@@ -5,8 +5,8 @@ import { Linking, Platform, PlatformColor, ScrollView, View } from 'react-native
 import { Text } from 'react-native-elements';
 import ListItemCheckBoxesInput from '../../../../components/ListItemCheckBoxesInput';
 import { useInputValueObservable, useSubscriber, useTailwind } from '../../../../hooks';
-import { useAppDispatch, useAppSelector } from '../../../../store';
-import { selectEffects, updateEffect } from '../../../../store/PhotoEditor';
+import { useAppDispatch } from '../../../../store';
+import { updateEffect, usePhotoEffectAtIndexAs } from '../../../../store/PhotoEditor';
 
 const FlipOptionsScreen: React.FC = () => {
   const { t } = useTranslation('effects');
@@ -16,7 +16,7 @@ const FlipOptionsScreen: React.FC = () => {
   });
 
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'FlipOptions'>>();
-  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'flip'>;
+  const effect = usePhotoEffectAtIndexAs<'flip'>(params.index);
 
   const openDocumentationLink = React.useCallback(async () => {
     const documentationLink = t(`${effect.name}_DocumentationLink`);

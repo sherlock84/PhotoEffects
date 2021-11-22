@@ -31,7 +31,7 @@ declare global {
     effects: PhotoEffect[];
   }
 
-  interface RootState {
+  interface DefaultRootState {
     photoEditor: PhotoEditorState;
   }
 }

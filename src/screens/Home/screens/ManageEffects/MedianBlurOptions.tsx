@@ -6,8 +6,8 @@ import { Text } from 'react-native-elements';
 import { combineLatestWith } from 'rxjs';
 import ListItemSliderInput from '../../../../components/ListItemSliderInput';
 import { useInputValueObservable, useSubscriber, useTailwind } from '../../../../hooks';
-import { useAppDispatch, useAppSelector } from '../../../../store';
-import { selectEffects, updateEffect } from '../../../../store/PhotoEditor';
+import { useAppDispatch } from '../../../../store';
+import { updateEffect, usePhotoEffectAtIndexAs } from '../../../../store/PhotoEditor';
 
 const MedianBlurOptionsScreen: React.FC = () => {
   const { t } = useTranslation('effects');
@@ -17,7 +17,7 @@ const MedianBlurOptionsScreen: React.FC = () => {
   });
 
   const { params } = useRoute<RouteProp<ManageEffectsRoutes, 'MedianBlurOptions'>>();
-  const effect = useAppSelector(selectEffects)[params.index] as PhotoEffect<'medianBlur'>;
+  const effect = usePhotoEffectAtIndexAs<'medianBlur'>(params.index);
 
   const openDocumentationLink = React.useCallback(async () => {
     const documentationLink = t(`${effect.name}_DocumentationLink`);
