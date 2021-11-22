@@ -1,20 +1,10 @@
-#import <opencv2/opencv.hpp>
-#import <opencv2/Core.h>
-#import <opencv2/Imgcodecs.h>
-#import <opencv2/Imgproc.h>
-#import <opencv2/Mat.h>
-#import <opencv2/Mat+Converters.h>
-#import <opencv2/Point2i.h>
-#import <opencv2/Size2i.h>
-
 #import "OCVImageView.h"
 #import "OCVImageViewOperation.h"
+
+#import <opencv2/Mat+Converters.h>
 #import <CoreGraphics/CoreGraphics.h>
-#import <Foundation/Foundation.h>
 #import <React/RCTBridge.h>
-#import <React/RCTImageView.h>
 #import <React/UIView+React.h>
-#import <UIKit/UIKit.h>
 
 @interface RCTImageView (React)
 - (void)setImage:(UIImage *)image;

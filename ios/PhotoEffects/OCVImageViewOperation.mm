@@ -1,15 +1,12 @@
-#import <opencv2/opencv.hpp>
+#import "OCVImageViewOperation.h"
+
 #import <opencv2/Core.h>
 #import <opencv2/Imgcodecs.h>
 #import <opencv2/Imgproc.h>
-#import <opencv2/Mat.h>
 #import <opencv2/Mat+Converters.h>
 #import <opencv2/Point2i.h>
 #import <opencv2/Size2i.h>
 
-#import "OCVImageViewOperation.h"
-#import <Foundation/Foundation.h>
-#import <React/RCTBridge.h>
 #import <React/RCTLog.h>
 
 const NSErrorDomain domain = @"io.github.sherlock84.photoeffects";
@@ -36,7 +33,9 @@ const NSErrorDomain domain = @"io.github.sherlock84.photoeffects";
     NSDictionary *_options;
 }
 
-- (instancetype)initWithName:(NSString *)name withOptions:(NSDictionary *)options dependsOn:(NSOperation *)dependency
+- (nonnull instancetype)initWithName:(nonnull NSString *)name
+                         withOptions:(nullable NSDictionary *)options
+                           dependsOn:(nullable NSOperation *)dependency
 {
     if (self = [super init])
     {
