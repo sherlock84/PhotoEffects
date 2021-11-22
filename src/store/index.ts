@@ -3,19 +3,22 @@ import { useDispatch } from 'react-redux';
 import { combineEpics, createEpicMiddleware, StateObservable } from 'redux-observable';
 import { catchError, Observable } from 'rxjs';
 import { getLogger } from '../hooks';
+import configurations, { configurationsEpic } from './Configurations';
 import photoEditor, { photoEditorEpic } from './PhotoEditor';
 
 const epicMiddleware = createEpicMiddleware<AnyAction, AnyAction, DefaultRootState>();
 const store = configureStore({
-  reducer: { photoEditor },
+  reducer: { configurations, photoEditor },
   middleware: getDefaultMiddleware => getDefaultMiddleware({ thunk: false }).concat(epicMiddleware),
 });
 
 export type AppDispatch = typeof store.dispatch;
 export const useAppDispatch = () => useDispatch<AppDispatch>();
 export default store;
+export * from './Configurations';
+export * from './PhotoEditor';
 
-const rootEpic = combineEpics(photoEditorEpic);
+const rootEpic = combineEpics(configurationsEpic, photoEditorEpic);
 
 const logger = getLogger('RootEpic');
 

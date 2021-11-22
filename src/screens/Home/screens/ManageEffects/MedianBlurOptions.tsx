@@ -69,6 +69,7 @@ const MedianBlurOptionsScreen: React.FC = () => {
         </Text>
       </View>
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 3,
           maximumValue: 25,
@@ -81,6 +82,7 @@ const MedianBlurOptionsScreen: React.FC = () => {
         showValueLabel
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 10,

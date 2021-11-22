@@ -31,7 +31,20 @@ declare global {
     effects: PhotoEffect[];
   }
 
+  interface PersistentConfigurationState {
+    modalTransparency?: string | null;
+    modalHeaderTransparency?: string | null;
+  }
+
+  interface ConfigurationState {
+    error?: any;
+    isPending: boolean;
+    modalHeaderTransparency: number;
+    modalTransparency: number;
+  }
+
   interface DefaultRootState {
+    configurations: ConfigurationState;
     photoEditor: PhotoEditorState;
   }
 }

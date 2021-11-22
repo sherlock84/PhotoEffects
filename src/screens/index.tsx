@@ -1,17 +1,25 @@
 import { BottomTabNavigationOptions, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Icon from 'react-native-vector-icons/Ionicons';
-import NotImplemented from '../components/NotImplemented';
 import HomeNavigator from './Home';
+import SettingsScreen from './Settings';
 
 const Tab = createBottomTabNavigator<AppRoutes>();
 
-const AppNavigator: React.FC = () => (
-  <Tab.Navigator screenOptions={{ headerShown: false, unmountOnBlur: true }}>
-    <Tab.Screen name="Home" component={HomeNavigator} options={{ tabBarIcon: HomeIcon }} />
-    <Tab.Screen name="Settings" component={NotImplemented} options={{ tabBarIcon: SettingsIcon }} />
-  </Tab.Navigator>
-);
+const AppNavigator: React.FC = () => {
+  const { t } = useTranslation();
+  return (
+    <Tab.Navigator screenOptions={{ headerShown: false }}>
+      <Tab.Screen name="Home" component={HomeNavigator} options={{ tabBarIcon: HomeIcon }} />
+      <Tab.Screen
+        name="Settings"
+        component={SettingsScreen}
+        options={{ headerShown: true, tabBarIcon: SettingsIcon, title: t('Settings') }}
+      />
+    </Tab.Navigator>
+  );
+};
 
 export default React.memo(AppNavigator);
 

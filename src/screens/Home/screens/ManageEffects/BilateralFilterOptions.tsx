@@ -85,6 +85,7 @@ const BilateralFilterOptionsScreen: React.FC = () => {
         </Text>
       </View>
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 15,
@@ -97,6 +98,7 @@ const BilateralFilterOptionsScreen: React.FC = () => {
         showValueLabel
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 0,
           maximumValue: 200,
@@ -111,6 +113,7 @@ const BilateralFilterOptionsScreen: React.FC = () => {
         valueLabelProps={{ style: tw`w-10 text-right` }}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 0,
           maximumValue: 200,
@@ -125,6 +128,7 @@ const BilateralFilterOptionsScreen: React.FC = () => {
         valueLabelProps={{ style: tw`w-10 text-right` }}
       />
       <ListItemInput
+        bottomDivider
         inputProps={{
           defaultValue: t(
             BorderTypeNames[
@@ -140,6 +144,7 @@ const BilateralFilterOptionsScreen: React.FC = () => {
         onPress={() => navigation.navigate('BilateralFilterOptionsBorderTypePicker', { index: params.index })}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 10,

@@ -20,10 +20,12 @@ export interface ListItemCheckBoxesInputProps<Value = any> extends ListItemProps
 }
 
 const ListItemCheckBoxesInput: React.FC<ListItemCheckBoxesInputProps> = ({
+  bottomDivider,
   containerStyle,
   helperText,
   items = [],
   label,
+  topDivider,
   value,
   onValueChange,
   ...props
@@ -35,7 +37,11 @@ const ListItemCheckBoxesInput: React.FC<ListItemCheckBoxesInputProps> = ({
       activeOpacity={0.9}
       containerStyle={[
         containerStyle,
-        tw`flex-col items-stretch bg-transparent border-b border-black/10 dark:border-white/10 p-5`,
+        tw.style(
+          'flex-col items-stretch bg-transparent border-black/10 dark:border-white/10 p-5',
+          bottomDivider && 'border-b',
+          topDivider && 'border-t',
+        ),
       ]}
       hasTVPreferredFocus
       tvParallaxProperties

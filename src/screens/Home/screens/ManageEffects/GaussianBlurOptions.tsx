@@ -88,6 +88,7 @@ const GaussianGaussianBlurOptionsScreen: React.FC = () => {
         </Text>
       </View>
       <ListItemInput
+        bottomDivider
         inputProps={{
           defaultValue: t(
             BorderTypeNames[
@@ -103,6 +104,7 @@ const GaussianGaussianBlurOptionsScreen: React.FC = () => {
         onPress={() => navigation.navigate('GaussianBlurOptionsBorderTypePicker', { index: params.index })}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 15,
@@ -116,6 +118,7 @@ const GaussianGaussianBlurOptionsScreen: React.FC = () => {
         valueLabelProps={{ style: tw`w-5 text-right` }}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 15,
@@ -129,6 +132,7 @@ const GaussianGaussianBlurOptionsScreen: React.FC = () => {
         valueLabelProps={{ style: tw`w-5 text-right` }}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 0,
           maximumValue: 6,
@@ -143,6 +147,7 @@ const GaussianGaussianBlurOptionsScreen: React.FC = () => {
         valueLabelProps={{ style: tw`w-8 text-right` }}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 0,
           maximumValue: 6,
@@ -157,6 +162,7 @@ const GaussianGaussianBlurOptionsScreen: React.FC = () => {
         valueLabelProps={{ style: tw`w-8 text-right` }}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 10,

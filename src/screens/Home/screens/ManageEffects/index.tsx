@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 import { Button } from 'react-native-elements';
 import { useTailwind } from '../../../../hooks';
+import { useModalHeaderTransparencyConfig, useModalTransparencyConfig } from '../../../../store';
 import { usePhotoEffects } from '../../../../store/PhotoEditor';
 import BilateralFilterOptionsScreen from './BilateralFilterOptions';
 import BilateralFilterOptionsBorderTypePickerScreen from './BilateralFilterOptionsBorderTypePicker';
@@ -20,14 +21,16 @@ const ManageEffectsScreen: React.FC = () => {
   const { t: et } = useTranslation('effects');
   const tw = useTailwind();
   const effects = usePhotoEffects();
-  const transparency = 80; // TODO: Read from Settings
+  const transparency = useModalTransparencyConfig();
+  const headerTransparency = useModalHeaderTransparencyConfig();
 
   return (
     <Stack.Navigator
       screenOptions={({ route }) => ({
         animation: 'slide_from_right',
-        contentStyle: tw`flex-1 dark:bg-black/${transparency} bg-white/${transparency}`,
+        contentStyle: tw`flex-1 dark:bg-black bg-white bg-opacity-${String(transparency)}`,
         headerBackTitleVisible: false,
+        headerStyle: tw`dark:bg-black bg-white bg-opacity-${String(headerTransparency)}`,
         title: t('EffectOptions', {
           name: (route.params?.index !== undefined && et(effects[route.params.index].name)) || '',
         }),

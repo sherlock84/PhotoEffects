@@ -15,12 +15,14 @@ export interface ListItemSliderInputProps extends ListItemProps {
 }
 
 const ListItemInput: React.FC<ListItemSliderInputProps> = ({
+  bottomDivider,
   containerStyle,
   helperText,
   inputProps,
   label,
   labelProps,
   showValueLabel,
+  topDivider,
   valueLabelFormat = (value: number) => String(value),
   valueLabelProps,
   ...props
@@ -39,7 +41,11 @@ const ListItemInput: React.FC<ListItemSliderInputProps> = ({
     <ListItem
       containerStyle={[
         containerStyle,
-        tw`items-start bg-transparent border-b border-black/10 dark:border-white/10 p-5`,
+        tw.style(
+          'items-start bg-transparent border-black/10 dark:border-white/10 p-5',
+          bottomDivider && 'border-b',
+          topDivider && 'border-t',
+        ),
       ]}
       hasTVPreferredFocus
       tvParallaxProperties

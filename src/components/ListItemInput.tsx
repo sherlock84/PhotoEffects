@@ -11,18 +11,27 @@ export interface ListItemInputProps extends ListItemProps {
 }
 
 const ListItemInput: React.FC<ListItemInputProps> = ({
+  bottomDivider,
   containerStyle,
   hasMoreOptions,
   helperText,
   inputProps,
   label,
+  topDivider,
   ...props
 }) => {
   const tw = useTailwind();
   return (
     <ListItem
       activeOpacity={0.9}
-      containerStyle={[containerStyle, tw`flex-wrap bg-transparent border-b border-black/10 dark:border-white/10 p-5`]}
+      containerStyle={[
+        containerStyle,
+        tw.style(
+          'flex-wrap bg-transparent border-black/10 dark:border-white/10 p-5',
+          bottomDivider && 'border-b',
+          topDivider && 'border-t',
+        ),
+      ]}
       hasTVPreferredFocus
       tvParallaxProperties
       underlayColor={tw.prefixMatch('dark') ? tw.color('bg-white/10') : tw.color('bg-black/10')}

@@ -93,6 +93,7 @@ const BlurOptionsScreen: React.FC = () => {
         </Text>
       </View>
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: -1,
           maximumValue: _ksizeWidth - 1,
@@ -105,6 +106,7 @@ const BlurOptionsScreen: React.FC = () => {
         showValueLabel
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: -1,
           maximumValue: _ksizeHeight - 1,
@@ -117,6 +119,7 @@ const BlurOptionsScreen: React.FC = () => {
         showValueLabel
       />
       <ListItemInput
+        bottomDivider
         inputProps={{
           defaultValue: t(
             BorderTypeNames[
@@ -132,6 +135,7 @@ const BlurOptionsScreen: React.FC = () => {
         onPress={() => navigation.navigate('BlurOptionsBorderTypePicker', { index: params.index })}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 15,
@@ -145,6 +149,7 @@ const BlurOptionsScreen: React.FC = () => {
         valueLabelProps={{ style: tw`w-5 text-right` }}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 15,
@@ -158,6 +163,7 @@ const BlurOptionsScreen: React.FC = () => {
         valueLabelProps={{ style: tw`w-5 text-right` }}
       />
       <ListItemSliderInput
+        bottomDivider
         inputProps={{
           minimumValue: 1,
           maximumValue: 10,
