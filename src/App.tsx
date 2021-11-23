@@ -1,4 +1,5 @@
-import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { useFlipper } from '@react-navigation/devtools';
+import { DarkTheme, DefaultTheme, NavigationContainer, useNavigationContainerRef } from '@react-navigation/native';
 import React from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { ActivityIndicator, StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
@@ -20,11 +21,14 @@ const App = () => {
     store.dispatch(loadConfigurations());
   }, []);
 
+  const navigationContainerRef = useNavigationContainerRef();
+  useFlipper(navigationContainerRef);
+
   return (
     <Provider store={store}>
       <I18nextProvider i18n={i18n}>
         <StatusBar animated barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-        <NavigationContainer theme={theme}>
+        <NavigationContainer ref={navigationContainerRef} theme={theme}>
           <ThemeProvider>
             <AppNavigator />
           </ThemeProvider>
