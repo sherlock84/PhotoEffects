@@ -37,13 +37,15 @@ const SettingsScreen: React.FC = () => {
     ),
   );
   return (
-    <ScrollView style={tw`flex-1 dark:bg-black bg-white`}>
-      <ListItem hasTVPreferredFocus tvParallaxProperties containerStyle={tw`dark:bg-black bg-white`}>
+    <ScrollView style={tw`flex-1 dark:bg-black/5 bg-white/5`}>
+      <ListItem hasTVPreferredFocus tvParallaxProperties containerStyle={tw`bg-transparent`}>
         <ListItem.Content>
-          <ListItem.Title style={tw`dark:text-white text-black`}>{t('ModalTransparencySettings')}</ListItem.Title>
+          <ListItem.Title style={tw`dark:text-white text-black`}>{t('AppearanceOfModals')}</ListItem.Title>
         </ListItem.Content>
       </ListItem>
-      <View style={tw`border mx-3 overflow-hidden dark:border-white/10 border-black/10 rounded-lg`}>
+      <View
+        style={tw`border mx-3 overflow-hidden dark:bg-black bg-white dark:border-white/10 border-black/10 rounded-lg`}
+      >
         <ListItemSliderInput
           bottomDivider
           inputProps={{
