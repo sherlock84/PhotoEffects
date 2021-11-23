@@ -40,8 +40,8 @@ const ManageEffectsScreen: React.FC = () => {
         name="Main"
         component={MainScreen}
         options={({ navigation }) => ({
-          headerRight: ({ tintColor }) =>
-            Platform.OS !== 'android' && (
+          headerLeft: ({ tintColor }) =>
+            Platform.OS === 'ios' && (
               <Button
                 onPress={() => navigation.goBack()}
                 title={t('Done')}
