@@ -55,19 +55,19 @@ const HomeNavigator: React.FC = () => {
       <Stack.Screen
         name="EditPhotoFromCamera"
         component={PhotoEditorFromCameraScreen}
-        options={{ headerShown, contentStyle: { marginBottom: tabBarHeight }, title: t('TakePhoto') }}
+        options={{ contentStyle: { marginBottom: tabBarHeight }, headerShown, title: t('TakePhoto') }}
       />
       <Stack.Screen
         name="EditPhotoFromLibrary"
         component={PhotoEditorFromLibraryScreen}
-        options={{ headerShown, contentStyle: { marginBottom: tabBarHeight }, title: t('SelectPhoto') }}
+        options={{ contentStyle: { marginBottom: tabBarHeight }, headerShown, title: t('SelectPhoto') }}
       />
       <Stack.Screen
         name="EditPhotoFromList"
         component={PhotoEditorFromListScreen}
         options={({ route }) => ({
-          headerShown,
           contentStyle: { marginBottom: tabBarHeight },
+          headerShown,
           title: t('EditPhoto', { fileName: route.params.photo.fileName }),
         })}
       />
