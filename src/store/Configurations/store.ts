@@ -3,8 +3,8 @@ import { useSelector } from 'react-redux';
 
 const initialState: ConfigurationState = {
   isPending: false,
-  modalHeaderTransparency: 100,
-  modalTransparency: 80,
+  modalHeaderTransparency: 10,
+  modalTransparency: 20,
 };
 
 export const loadConfigurations = createAction('configurations/loadConfigurations');
