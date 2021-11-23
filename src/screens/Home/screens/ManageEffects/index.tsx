@@ -28,9 +28,9 @@ const ManageEffectsScreen: React.FC = () => {
     <Stack.Navigator
       screenOptions={({ route }) => ({
         animation: 'slide_from_right',
-        contentStyle: tw`flex-1 dark:bg-black bg-white bg-opacity-${String(transparency)}`,
+        contentStyle: tw`flex-1 dark:bg-black bg-white bg-opacity-${String(100 - transparency)}`,
         headerBackTitleVisible: false,
-        headerStyle: tw`dark:bg-black bg-white bg-opacity-${String(headerTransparency)}`,
+        headerStyle: tw`dark:bg-black bg-white bg-opacity-${String(100 - headerTransparency)}`,
         title: t('EffectOptions', {
           name: (route.params?.index !== undefined && et(effects[route.params.index].name)) || '',
         }),
