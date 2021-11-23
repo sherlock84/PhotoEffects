@@ -54,7 +54,7 @@ const ListItemInput: React.FC<ListItemSliderInputProps> = ({
       <ListItem.Content style={tw`items-stretch`}>
         <View style={tw`flex-row items-center justify-between`}>
           {label && (
-            <ListItem.Title {...labelProps} style={[labelProps?.style, tw`dark:text-white/80 light:text-black/80`]}>
+            <ListItem.Title {...labelProps} style={[labelProps?.style, tw`dark:text-white text-black`]}>
               {label}
             </ListItem.Title>
           )}
@@ -66,14 +66,14 @@ const ListItemInput: React.FC<ListItemSliderInputProps> = ({
               onValueChange={handleValueChange}
             />
             {showValueLabel && (
-              <Text {...valueLabelProps} style={[valueLabelProps?.style, tw`ml-2 dark:text-white/80 text-black/80`]}>
+              <Text {...valueLabelProps} style={[valueLabelProps?.style, tw`ml-2 dark:text-white text-black`]}>
                 {(typeof value !== 'undefined' && valueLabelFormat(value)) || null}
               </Text>
             )}
           </View>
         </View>
         {helperText && (
-          <ListItem.Subtitle style={tw`mt-4 text-black/50 dark:text-white/50`}>{helperText}</ListItem.Subtitle>
+          <ListItem.Subtitle style={tw`mt-4 text-black/80 dark:text-white/80`}>{helperText}</ListItem.Subtitle>
         )}
       </ListItem.Content>
     </ListItem>

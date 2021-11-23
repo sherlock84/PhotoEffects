@@ -38,12 +38,12 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
       {...props}
     >
       <ListItem.Content>
-        <ListItem.Title style={tw`dark:text-white/80 text-black/80`}>{label}</ListItem.Title>
+        <ListItem.Title style={tw`dark:text-white text-black`}>{label}</ListItem.Title>
       </ListItem.Content>
-      <ListItem.Input {...inputProps} containerStyle={tw`h-[44px]`} inputStyle={tw`dark:text-white/80 text-black/80`} />
+      <ListItem.Input {...inputProps} containerStyle={tw`h-[44px]`} inputStyle={tw`dark:text-white text-black`} />
       {hasMoreOptions && (
         <ListItem.Chevron
-          color={tw.prefixMatch('dark') ? tw.color('text-white/80') : tw.color('text-black/80')}
+          color={tw.prefixMatch('dark') ? tw.color('text-white') : tw.color('text-black')}
           name="chevron-forward"
           size={24}
           type="ionicon"
@@ -51,7 +51,7 @@ const ListItemInput: React.FC<ListItemInputProps> = ({
         />
       )}
       {helperText && (
-        <ListItem.Subtitle style={[tw`text-black/50 dark:text-white/50`, styles.fullRow]}>
+        <ListItem.Subtitle style={[tw`text-black/80 dark:text-white/80`, styles.fullRow]}>
           {helperText}
         </ListItem.Subtitle>
       )}

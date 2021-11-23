@@ -49,10 +49,10 @@ const ListItemCheckBoxesInput: React.FC<ListItemCheckBoxesInputProps> = ({
       {...props}
     >
       <ListItem.Content>
-        <ListItem.Title style={tw`dark:text-white/80 text-black/80`}>{label}</ListItem.Title>
+        <ListItem.Title style={tw`dark:text-white text-black`}>{label}</ListItem.Title>
       </ListItem.Content>
       {helperText && (
-        <ListItem.Subtitle style={[tw`mt-5 text-black/50 dark:text-white/50`, styles.fullRow]}>
+        <ListItem.Subtitle style={[tw`mt-5 text-black/80 dark:text-white/80`, styles.fullRow]}>
           {helperText}
         </ListItem.Subtitle>
       )}
@@ -60,14 +60,14 @@ const ListItemCheckBoxesInput: React.FC<ListItemCheckBoxesInputProps> = ({
         <TouchableOpacity activeOpacity={0.8} onPress={() => onValueChange?.(itemValue)} key={itemValue}>
           <View style={[tw`mt-5 flex-1 items-stretch`, styles.fullRow]}>
             <View style={tw`flex-row items-center justify-between`}>
-              <Text style={tw`text-sm dark:text-white/80 text-black/80`}>{itemLabel || itemValue}</Text>
+              <Text style={tw`text-sm dark:text-white text-black`}>{itemLabel || itemValue}</Text>
               <Icon
                 name={itemValue === value ? 'checkmark-circle-outline' : 'ellipse-outline'}
                 color={theme.colors.primary}
                 size={24}
               />
             </View>
-            {itemHelperText && <Text style={tw`text-xs dark:text-white/50 text-black/50`}>{itemHelperText}</Text>}
+            {itemHelperText && <Text style={tw`text-xs dark:text-white/80 text-black/80`}>{itemHelperText}</Text>}
           </View>
         </TouchableOpacity>
       ))}

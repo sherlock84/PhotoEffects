@@ -41,14 +41,14 @@ const BorderTypeInput: React.FC<BorderTypeInputProps> = ({
             onPress={() => onChange?.(Number(borderType))}
           >
             <ListItem.Content>
-              <ListItem.Title style={tw`dark:text-white/80 text-black/80`}>
+              <ListItem.Title style={tw`dark:text-white text-black`}>
                 {t(BorderTypeNames[Number(borderType)])}
               </ListItem.Title>
             </ListItem.Content>
-            <ListItem.Title style={[styles.mono, tw`dark:text-white/80 text-black/80`]}>
+            <ListItem.Title style={[styles.mono, tw`dark:text-white text-black`]}>
               {BorderTypeNames[Number(borderType)]}
             </ListItem.Title>
-            <ListItem.Subtitle style={[tw`pt-5 text-black/50 dark:text-white/50`, styles.flexBasisFull]}>
+            <ListItem.Subtitle style={[tw`pt-5 text-black/80 dark:text-white/80`, styles.flexBasisFull]}>
               {t(`${BorderTypeNames[Number(borderType)]}_HelperText`)}
             </ListItem.Subtitle>
           </ListItem>
