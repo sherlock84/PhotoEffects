@@ -1,8 +1,20 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { GestureResponderEvent, ScrollViewProps, Switch, Text, View } from 'react-native';
+import { ScrollViewProps, Switch, Text, View } from 'react-native';
 import { Button, ListItem, ListItemProps } from 'react-native-elements';
-import { ScrollView } from 'react-native-gesture-handler';
+import {
+  PanGestureHandler,
+  PanGestureHandlerGestureEvent,
+  ScrollView,
+  TouchableOpacity,
+} from 'react-native-gesture-handler';
+import Animated, {
+  runOnJS,
+  useAnimatedGestureHandler,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { useTailwind } from '../hooks';
 import availableEffects from './EffectSpecs';
 
@@ -28,7 +40,7 @@ const EffectList: React.FC<EffectListProps> = ({
     <ScrollView {...props}>
       <InUseSectionHeader isEmpty={value.length === 0} />
       {value.length > 0 && (
-        <View style={tw`dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
+        <View style={tw`dark:border-white/10 border-black/10 overflow-hidden rounded-lg border items-stretch`}>
           {value.map((item, index) => (
             <PhotoEffectListItem
               key={item.id}
@@ -40,13 +52,15 @@ const EffectList: React.FC<EffectListProps> = ({
               onChange={values => onItemChange?.(values, index)}
               onPress={() => onItemOpen?.(item, index)}
               onRemove={() => onItemRemoved?.(item, index)}
+              opacity={0.4}
+              underlayOpacity={0.1}
               {...item}
             />
           ))}
         </View>
       )}
       <AvailableSectionHeader />
-      <View style={tw`dark:border-white/10 border-black/10 overflow-hidden rounded-lg border`}>
+      <View style={tw`dark:border-white/10 border-black/10 overflow-hidden rounded-lg border items-stretch`}>
         {availableEffects.map((item, index) => (
           <PhotoEffectListItem
             key={index}
@@ -72,7 +86,7 @@ interface PhotoEffectListItem extends ListItemProps, Omit<PhotoEffect, 'id'> {
   deleteButtonLabel?: string;
   editable?: boolean;
   onChange?: (values: Partial<PhotoEffect>) => void;
-  onPress?: (event: GestureResponderEvent) => void;
+  onPress?: () => void;
   onRemove?: () => void;
   opacity?: number;
   removable?: boolean;
@@ -81,6 +95,7 @@ interface PhotoEffectListItem extends ListItemProps, Omit<PhotoEffect, 'id'> {
 }
 
 const PhotoEffectListItem: React.FC<PhotoEffectListItem> = ({
+  activeOpacity,
   bottomDivider,
   deleteButtonLabel,
   editable,
@@ -92,7 +107,7 @@ const PhotoEffectListItem: React.FC<PhotoEffectListItem> = ({
   opacity = 1,
   options,
   optionsScreenRoute,
-  removable,
+  removable = false,
   showEffectHelperText,
   topDivider,
   underlayOpacity = 1,
@@ -100,52 +115,114 @@ const PhotoEffectListItem: React.FC<PhotoEffectListItem> = ({
 }) => {
   const { t } = useTranslation('effects');
   const tw = useTailwind();
-  const handlePress = React.useCallback((event: GestureResponderEvent) => onPress?.(event), [onPress]);
+  const sharedTranslateX = useSharedValue(0);
+  const sharedOpacity = useSharedValue(1);
+  const sharedHalfWidth = useSharedValue(0);
+  const panGestuerEvent = useAnimatedGestureHandler<PanGestureHandlerGestureEvent, { originX: number }>(
+    {
+      onStart(_, context) {
+        context.originX = sharedTranslateX.value;
+      },
+      onActive(event, context) {
+        sharedTranslateX.value = context.originX + event.translationX;
+        if (sharedTranslateX.value < 0) {
+          sharedTranslateX.value = 0;
+        }
+      },
+      onEnd(event) {
+        if (event.translationX < sharedHalfWidth.value / 2) {
+          sharedTranslateX.value = withTiming(0, { duration: 300 });
+          return;
+        }
+        if (event.velocityX > sharedHalfWidth.value && event.translationX > sharedHalfWidth.value) {
+          sharedTranslateX.value = withTiming(sharedHalfWidth.value * 2 + 1, { duration: 300 });
+          sharedOpacity.value = withTiming(0, { duration: 300 }, () => onRemove && runOnJS(onRemove)());
+        } else {
+          sharedTranslateX.value = withTiming(sharedHalfWidth.value / 2, { duration: 300 });
+        }
+      },
+    },
+    [onRemove],
+  );
+  const animatedListItemStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: sharedTranslateX.value }],
+  }));
+  const animatedButtonStyle = useAnimatedStyle(() => ({
+    opacity: sharedOpacity.value,
+    width: sharedTranslateX.value >= 0 ? sharedTranslateX.value : 0,
+  }));
+  const handlePress = React.useCallback(() => onPress?.(), [onPress]);
   const handleSwitchChange = React.useCallback((value: boolean) => onChange?.({ enabled: value }), [onChange]);
-  const ListItemComponent = removable ? ListItem.Swipeable : ListItem;
   return (
-    <ListItemComponent
-      containerStyle={tw.style(
-        `dark:bg-black/${opacity * 100} bg-white/${opacity * 100} dark:border-white/10 border-black/10`,
-        bottomDivider && 'border-b',
-        topDivider && 'border-t',
-      )}
-      hasTVPreferredFocus={false}
-      leftContent={
-        <Button
-          buttonStyle={tw`min-h-full`}
-          containerStyle={tw`bg-red-600 rounded-none`}
-          title={deleteButtonLabel}
-          titleStyle={tw`text-white`}
-          type="clear"
-          onPress={onRemove}
-        />
-      }
-      tvParallaxProperties
-      underlayColor={
-        tw.prefixMatch('dark')
-          ? tw.color(`bg-white/${underlayOpacity * 100}`)
-          : tw.color(`bg-black/${underlayOpacity * 100}`)
-      }
-      onPress={handlePress}
-      {...props}
+    <View
+      onLayout={e => (sharedHalfWidth.value = e.nativeEvent.layout.width / 2)}
+      style={[tw`bg-transparent flex-row flex-nowrap`]}
     >
-      {editable && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
-      <ListItem.Content style={tw`bg-transparent`}>
-        <ListItem.Title style={tw`dark:text-white text-black`}>{t(name)}</ListItem.Title>
-        {showEffectHelperText && (
-          <ListItem.Subtitle style={tw`dark:text-white/80 text-black/80 mt-2 text-xs`}>
-            {t(`${name}_HelperText`)}
-          </ListItem.Subtitle>
-        )}
-      </ListItem.Content>
-      {options && options.valuePreviewAsText && (
-        <Text style={tw`dark:text-white/80 text-black/80`}>{options.valuePreviewAsText}</Text>
+      {removable && (
+        <Animated.View style={[tw`absolute top-0 left-0 bottom-0`, animatedButtonStyle]}>
+          <Button
+            buttonStyle={tw`min-h-full`}
+            containerStyle={tw`flex-1 top-0 left-0 bottom-0 bg-red-600/${opacity * 100} rounded-none`}
+            title={deleteButtonLabel}
+            titleProps={{ ellipsizeMode: 'clip', numberOfLines: 1 }}
+            titleStyle={tw`text-white`}
+            type="clear"
+            onPress={onRemove}
+          />
+        </Animated.View>
       )}
-      {editable && optionsScreenRoute && (
-        <ListItem.Chevron name="chevron-forward" size={24} type="ionicon" tvParallaxProperties />
-      )}
-    </ListItemComponent>
+      <PanGestureHandler enabled={removable} onGestureEvent={panGestuerEvent}>
+        <Animated.View style={[tw`bg-transparent flex-1 flex-row flex-nowrap`, animatedListItemStyle]}>
+          <ListItem
+            activeOpacity={activeOpacity}
+            containerStyle={tw.style(
+              'dark:bg-black bg-white dark:border-white/10 border-black/10',
+              `bg-opacity-${opacity * 100}`,
+              bottomDivider && 'border-b',
+              topDivider && 'border-t',
+            )}
+            hasTVPreferredFocus={false}
+            style={tw`flex-1`}
+            tvParallaxProperties
+            underlayColor={
+              tw.prefixMatch('dark')
+                ? tw.color(`bg-white/${underlayOpacity * 100}`)
+                : tw.color(`bg-black/${underlayOpacity * 100}`)
+            }
+            onPress={(!removable && handlePress) || undefined}
+            {...props}
+          >
+            {editable && <Switch value={enabled || false} onValueChange={handleSwitchChange} />}
+            <ListItem.Content style={tw`bg-transparent`}>
+              <ListItem.Title ellipsizeMode="clip" numberOfLines={1} style={tw`dark:text-white text-black`}>
+                {t(name)}
+              </ListItem.Title>
+              {showEffectHelperText && (
+                <ListItem.Subtitle style={tw`dark:text-white/80 text-black/80 mt-2 text-xs`}>
+                  {t(`${name}_HelperText`)}
+                </ListItem.Subtitle>
+              )}
+            </ListItem.Content>
+            {options && options.valuePreviewAsText && (
+              <Text style={tw`dark:text-white/80 text-black/80`}>{options.valuePreviewAsText}</Text>
+            )}
+            {editable && optionsScreenRoute && (
+              <TouchableOpacity onPress={handlePress} style={tw`dark:bg-black/30 bg-white/30 rounded-full`}>
+                <ListItem.Chevron
+                  activeOpacity={activeOpacity}
+                  name="chevron-forward"
+                  size={24}
+                  color={tw.prefixMatch('dark') ? tw.color('text-white') : tw.color('text-black')}
+                  style={tw`w-[32px] h-[32px] justify-center items-center`}
+                  type="ionicon"
+                  tvParallaxProperties
+                />
+              </TouchableOpacity>
+            )}
+          </ListItem>
+        </Animated.View>
+      </PanGestureHandler>
+    </View>
   );
 };
 
