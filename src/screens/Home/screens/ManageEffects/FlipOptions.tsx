@@ -59,7 +59,7 @@ const FlipOptionsScreen: React.FC = () => {
   return (
     <ScrollView style={tw`flex-1 bg-transparent`}>
       <View style={tw`flex-row px-5 pt-5`}>
-        <Text style={tw`text-base text-black/50 dark:text-white/50`}>
+        <Text style={tw`text-base text-black dark:text-white`}>
           {t(`${effect.name}_HelperText`)} {t('FurtherInfo')}
           <Text onPress={openDocumentationLink} style={[{ color: linkColor }, tw`text-base underline`]}>
             {t('OpenCVDocumentation')}
