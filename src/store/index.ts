@@ -9,7 +9,14 @@ import photoEditor, { photoEditorEpic } from './PhotoEditor';
 const epicMiddleware = createEpicMiddleware<AnyAction, AnyAction, DefaultRootState>();
 const store = configureStore({
   reducer: { configurations, photoEditor },
-  middleware: getDefaultMiddleware => getDefaultMiddleware({ thunk: false }).concat(epicMiddleware),
+  middleware: getDefaultMiddleware => {
+    const middlewares = getDefaultMiddleware({ thunk: false }).concat(epicMiddleware);
+    if (__DEV__) {
+      const createDebugger = require('redux-flipper').default;
+      middlewares.push(createDebugger());
+    }
+    return middlewares;
+  },
 });
 
 export type AppDispatch = typeof store.dispatch;
