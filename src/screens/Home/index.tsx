@@ -19,15 +19,16 @@ const HomeNavigator: React.FC = () => {
   const tabBarHeight = useBottomTabBarHeight();
   const [headerShown, setHeaderShown] = React.useState(true);
   const animatedTabBarHeight = React.useRef(new Animated.Value(tabBarHeight));
-  const navigation = useNavigation<HomeNavigations>();
-  React.useLayoutEffect(() => {
-    navigation.setOptions({
+  const navigation = React.useRef(useNavigation<HomeNavigations>());
+  React.useEffect(() => {
+    animatedTabBarHeight.current.setValue(tabBarHeight);
+    navigation.current.setOptions({
       tabBarStyle: {
         position: 'absolute',
         transform: [{ translateY: Animated.subtract(tabBarHeight, animatedTabBarHeight.current) }],
       },
     });
-  }, [navigation, tabBarHeight]);
+  }, [tabBarHeight]);
 
   return (
     <Stack.Navigator
@@ -55,18 +56,17 @@ const HomeNavigator: React.FC = () => {
       <Stack.Screen
         name="EditPhotoFromCamera"
         component={PhotoEditorFromCameraScreen}
-        options={{ contentStyle: { marginBottom: tabBarHeight }, headerShown, title: t('TakePhoto') }}
+        options={{ headerShown, title: t('TakePhoto') }}
       />
       <Stack.Screen
         name="EditPhotoFromLibrary"
         component={PhotoEditorFromLibraryScreen}
-        options={{ contentStyle: { marginBottom: tabBarHeight }, headerShown, title: t('SelectPhoto') }}
+        options={{ headerShown, title: t('SelectPhoto') }}
       />
       <Stack.Screen
         name="EditPhotoFromList"
         component={PhotoEditorFromListScreen}
         options={({ route }) => ({
-          contentStyle: { marginBottom: tabBarHeight },
           headerShown,
           title: t('EditPhoto', { fileName: route.params.photo.fileName }),
         })}

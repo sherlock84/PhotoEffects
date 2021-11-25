@@ -1,3 +1,4 @@
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useIsFocused, useNavigation } from '@react-navigation/core';
 import React from 'react';
 import { ActivityIndicator, StyleSheet, View, ViewProps } from 'react-native';
@@ -34,8 +35,8 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
 
   const dispatch = useAppDispatch();
   const nativeEffects = useNativePhotoEffects();
-  const navigation = useNavigation<HomeNavigations>();
-  const showEffectList = React.useCallback(() => navigation.navigate('ManageEffects'), [navigation]);
+  const navigation = React.useRef(useNavigation<HomeNavigations>());
+  const showEffectList = React.useCallback(() => navigation.current.navigate('ManageEffects'), []);
   const dispatchClearViewState = React.useCallback(() => dispatch(clearViewState()), [dispatch]);
 
   React.useEffect(() => {
@@ -89,13 +90,14 @@ const BottomToolBar: React.FC<React.PropsWithChildren<ViewProps>> = ({
   const tw = useTailwind();
   const actionBarAutoWidth$ = useStateBehavior(0);
   const [actionBarLayout$, emitActionBarLayout] = useEventObservable(onLayout);
+  const tabBarHeight = useBottomTabBarHeight();
   useSubscriber(actionBarLayout$.pipe(map(event => event.nativeEvent.layout.width)), actionBarAutoWidth$);
 
   return (
     <View
       onLayout={emitActionBarLayout}
       style={[
-        tw`absolute bottom-0 left-1/2 mb-4 flex-row items-center justify-center`,
+        tw`absolute bottom-0 left-1/2 mb-[${tabBarHeight + 16}px] flex-row items-center justify-center`,
         { transform: [{ translateX: -actionBarAutoWidth$.value / 2 }] },
         style,
       ]}
