@@ -147,6 +147,34 @@ RCT_NOT_IMPLEMENTED(- (void)removeDependency:(NSOperation *)op)
     return mat;
 }
 
+- (Mat *)boxFilter:(Mat *)mat withOptions:(NSDictionary *)options
+{
+    OCV_USE_OPTION(options, ksizeWidth, NSNumber, 3);
+    OCV_USE_OPTION(options, ksizeHeight, NSNumber, 3);
+    OCV_USE_OPTION(options, anchorPointX, NSNumber, -1);
+    OCV_USE_OPTION(options, anchorPointY, NSNumber, -1);
+    OCV_USE_OPTION(options, normalize, NSNumber, YES);
+    OCV_USE_OPTION(options, borderType, NSNumber, BORDER_DEFAULT);
+    OCV_USE_OPTION(options, iterations, NSNumber, 1);
+    
+    Size2i *ksize = [[Size2i alloc] initWithVals:@[ksizeWidth, ksizeHeight]];
+    Point2i *anchor = [[Point2i alloc] initWithVals:@[anchorPointX, anchorPointY]];
+    
+    for (int i = 0; i < [iterations intValue]; i++) {
+        if (self.isCancelled) return mat;
+        
+        [Imgproc boxFilter:mat
+                       dst:mat
+                    ddepth:-1
+                     ksize:ksize
+                    anchor:anchor
+                 normalize:[normalize boolValue]
+                borderType:(BorderTypes)[borderType intValue]];
+    }
+    
+    return mat;
+}
+
 - (Mat *)flip:(Mat *)mat withOptions:(NSDictionary *) options
 {
     NSNumber *flipCode = (NSNumber *)[options valueForKey:@"flipCode"] ?: @(-1);

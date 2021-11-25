@@ -25,6 +25,20 @@ const effectSpecs: Array<PhotoEffectSpec> = [
     optionsScreenRoute: 'BlurOptions',
   },
   {
+    name: 'boxFilter',
+    defaultOptions: {
+      ddepth: -1,
+      ksizeHeight: 3,
+      ksizeWidth: 3,
+      anchorPointX: -1,
+      anchorPointY: -1,
+      normalize: true,
+      borderType: BorderTypes.BORDER_DEFAULT,
+      iterations: 1,
+    },
+    optionsScreenRoute: 'BoxFilterOptions',
+  },
+  {
     name: 'flip',
     defaultOptions: { flipCode: -1 },
     optionsScreenRoute: 'FlipOptions',

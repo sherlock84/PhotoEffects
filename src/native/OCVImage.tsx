@@ -32,6 +32,7 @@ export const BorderTypeNames: Record<number, keyof typeof BorderTypes> = {
 export type OCVIntrisicImageEffects = {
   bilateralFilter: BilateralFilterOptions;
   blur: BlurOptions;
+  boxFilter: BoxFilterOptions;
   flip: FlipOptions;
   grayscale: undefined;
   GaussianBlur: GuassianBlurOptions;
@@ -80,6 +81,17 @@ export interface BlurOptions {
   borderType?: BorderType;
   ksizeHeight?: number;
   ksizeWidth?: number;
+  iterations?: number;
+}
+
+export interface BoxFilterOptions {
+  ddepth?: number;
+  ksizeWidth?: number;
+  ksizeHeight?: number;
+  anchorPointX?: number;
+  anchorPointY?: number;
+  normalize?: boolean;
+  borderType?: BorderType;
   iterations?: number;
 }
 

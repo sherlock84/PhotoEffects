@@ -63,6 +63,29 @@ class OCVEffects {
         }
 
         @JvmStatic
+        suspend fun boxFilter(mat: Mat): Mat {
+            return boxFilter(mat, null);
+        }
+
+        @JvmStatic
+        suspend fun boxFilter(mat: Mat, options: ReadableMap?): Mat {
+            val anchorPointX = options?.let { if (it.hasKey("anchorPointX")) it.getDouble("anchorPointX") else null } ?: -1.0
+            val anchorPointY = options?.let { if (it.hasKey("anchorPointY")) it.getDouble("anchorPointY") else null } ?: -1.0
+            val borderType = options?.let { if (it.hasKey("borderType")) it.getInt("borderType") else null } ?: BORDER_DEFAULT
+            val ksizeWidth = options?.let { if (it.hasKey("ksizeWidth")) it.getDouble("ksizeWidth") else null } ?: 3.0
+            val ksizeHeight = options?.let { if (it.hasKey("ksizeHeight")) it.getDouble("ksizeHeight") else null } ?: 3.0
+            val normalize = options?.let { if (it.hasKey("normalize")) it.getBoolean("normalize") else null } ?: true
+            val iterations = options?.let { if (it.hasKey("iterations")) it.getInt("iterations") else null } ?: 1
+
+            for (counter in 0 until iterations) {
+                if (!coroutineContext.isActive) break
+                Imgproc.boxFilter(mat, mat, -1, Size(ksizeWidth, ksizeHeight), Point(anchorPointX, anchorPointY), normalize, borderType);
+            }
+
+            return mat
+        }
+
+        @JvmStatic
         suspend fun flip(mat: Mat): Mat {
             return flip(mat, null)
         }

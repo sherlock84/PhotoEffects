@@ -27,6 +27,8 @@ declare global {
     BilateralFilterOptionsBorderTypePicker: { index: number };
     BlurOptions: { index: number };
     BlurOptionsBorderTypePicker: { index: number };
+    BoxFilterOptions: { index: number };
+    BoxFilterOptionsBorderTypePicker: { index: number };
     FlipOptions: { index: number };
     GaussianBlurOptions: { index: number };
     GaussianBlurOptionsBorderTypePicker: { index: number };
