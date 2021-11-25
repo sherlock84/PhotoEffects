@@ -207,7 +207,7 @@ const PhotoEffectListItem: React.FC<PhotoEffectListItem> = ({
               <Text style={tw`dark:text-white/80 text-black/80`}>{options.valuePreviewAsText}</Text>
             )}
             {editable && optionsScreenRoute && (
-              <TouchableOpacity onPress={handlePress} style={tw`dark:bg-black/30 bg-white/30 rounded-full`}>
+              <TouchableOpacity onPress={handlePress} style={tw`dark:bg-white/10 bg-black/10 rounded-full`}>
                 <ListItem.Chevron
                   activeOpacity={activeOpacity}
                   name="chevron-forward"
