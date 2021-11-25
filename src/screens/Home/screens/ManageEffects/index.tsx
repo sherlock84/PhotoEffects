@@ -51,6 +51,15 @@ const ManageEffectsScreen: React.FC = () => {
                 type="clear"
               />
             ),
+          headerRight: ({ tintColor }) =>
+            Platform.OS === 'android' && (
+              <Button
+                onPress={() => navigation.goBack()}
+                title={t('Done')}
+                titleStyle={{ color: color(tintColor) }}
+                type="clear"
+              />
+            ),
           title: t('ManageEffects'),
         })}
       />
