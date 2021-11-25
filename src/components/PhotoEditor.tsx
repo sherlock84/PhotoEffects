@@ -18,8 +18,13 @@ export interface PhotoEditorProps extends ViewProps {
 
 const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ...props }, forwardedRef) => {
   const tw = useTailwind();
-  const showActivityIndicator$ = useStateBehavior(false);
+  const showActivityIndicator$ = useStateBehavior(true);
   const isFocused = useIsFocused();
+  React.useLayoutEffect(() => {
+    if (isFocused) {
+      navigation.current.setOptions({ headerShown: true });
+    }
+  }, [isFocused]);
 
   const [loadStart$, emitLoadStart] = useEventObservable<void>();
   const [loadEnd$, emitLoadEnd] = useEventObservable<void>();
@@ -36,7 +41,10 @@ const PhotoEditor = React.forwardRef<View, PhotoEditorProps>(({ photo, style, ..
   const dispatch = useAppDispatch();
   const nativeEffects = useNativePhotoEffects();
   const navigation = React.useRef(useNavigation<HomeNavigations>());
-  const showEffectList = React.useCallback(() => navigation.current.navigate('ManageEffects'), []);
+  const showEffectList = React.useCallback(() => {
+    navigation.current.setOptions({ headerShown: false });
+    navigation.current.navigate('ManageEffects');
+  }, []);
   const dispatchClearViewState = React.useCallback(() => dispatch(clearViewState()), [dispatch]);
 
   React.useEffect(() => {

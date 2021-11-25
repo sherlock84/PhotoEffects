@@ -17,7 +17,6 @@ const Stack = createNativeStackNavigator<HomeRoutes>();
 const HomeNavigator: React.FC = () => {
   const { t } = useTranslation();
   const tabBarHeight = useBottomTabBarHeight();
-  const [headerShown, setHeaderShown] = React.useState(true);
   const animatedTabBarHeight = React.useRef(new Animated.Value(tabBarHeight));
   const navigation = React.useRef(useNavigation<HomeNavigations>());
   React.useEffect(() => {
@@ -35,41 +34,44 @@ const HomeNavigator: React.FC = () => {
       screenListeners={({ route }) => ({
         focus: () => {
           if (route.name === 'ManageEffects') {
-            setHeaderShown(false);
-            Animated.timing(animatedTabBarHeight.current, {
-              toValue: 0,
-              duration: 300,
-              useNativeDriver: true,
-            }).start();
+            setTimeout(
+              () =>
+                Animated.timing(animatedTabBarHeight.current, {
+                  toValue: 0,
+                  duration: 300,
+                  useNativeDriver: true,
+                }).start(),
+              0,
+            );
           } else {
-            setHeaderShown(true);
-            Animated.timing(animatedTabBarHeight.current, {
-              toValue: tabBarHeight,
-              duration: 300,
-              useNativeDriver: true,
-            }).start();
+            setTimeout(
+              () =>
+                Animated.timing(animatedTabBarHeight.current, {
+                  toValue: tabBarHeight,
+                  duration: 300,
+                  useNativeDriver: true,
+                }).start(),
+              0,
+            );
           }
         },
       })}
     >
-      <Stack.Screen name="PhotoList" component={PhotoList} options={{ title: t('PhotoList') }} />
+      <Stack.Screen name="PhotoList" component={PhotoList} options={{ headerShown: true, title: t('PhotoList') }} />
       <Stack.Screen
         name="EditPhotoFromCamera"
         component={PhotoEditorFromCameraScreen}
-        options={{ headerShown, title: t('TakePhoto') }}
+        options={{ title: t('TakePhoto') }}
       />
       <Stack.Screen
         name="EditPhotoFromLibrary"
         component={PhotoEditorFromLibraryScreen}
-        options={{ headerShown, title: t('SelectPhoto') }}
+        options={{ title: t('SelectPhoto') }}
       />
       <Stack.Screen
         name="EditPhotoFromList"
         component={PhotoEditorFromListScreen}
-        options={({ route }) => ({
-          headerShown,
-          title: t('EditPhoto', { fileName: route.params.photo.fileName }),
-        })}
+        options={({ route }) => ({ title: t('EditPhoto', { fileName: route.params.photo.fileName }) })}
       />
       <Stack.Screen
         name="ManageEffects"
