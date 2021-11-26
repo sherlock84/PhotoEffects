@@ -13,26 +13,38 @@ export type OCVImageViewManagerType = {
     BORDER_WRAP: number;
     BORDER_TRANSPARENT: number;
   };
+  MorphShapes: {
+    MORPH_RECT: number;
+    MORPH_CROSS: number;
+    MORPH_ELLIPSE: number;
+  };
 };
 
 const { OCVImageViewManager } = NativeModules as { OCVImageViewManager: OCVImageViewManagerType };
 
-export const { BorderTypes } = OCVImageViewManager;
+export const { BorderTypes, MorphShapes } = OCVImageViewManager;
 
 export const BorderTypeNames: Record<number, keyof typeof BorderTypes> = {
-  0: 'BORDER_CONSTANT',
-  1: 'BORDER_REPLICATE',
-  2: 'BORDER_REFLECT',
-  3: 'BORDER_WRAP',
-  4: 'BORDER_DEFAULT',
-  5: 'BORDER_TRANSPARENT',
-  16: 'BORDER_ISOLATED',
+  [BorderTypes.BORDER_CONSTANT]: 'BORDER_CONSTANT',
+  [BorderTypes.BORDER_REPLICATE]: 'BORDER_REPLICATE',
+  [BorderTypes.BORDER_REFLECT]: 'BORDER_REFLECT',
+  [BorderTypes.BORDER_WRAP]: 'BORDER_WRAP',
+  [BorderTypes.BORDER_DEFAULT]: 'BORDER_DEFAULT',
+  [BorderTypes.BORDER_TRANSPARENT]: 'BORDER_TRANSPARENT',
+  [BorderTypes.BORDER_ISOLATED]: 'BORDER_ISOLATED',
+};
+
+export const MorphShapeNames: Record<number, keyof typeof MorphShapes> = {
+  [MorphShapes.MORPH_CROSS]: 'MORPH_CROSS',
+  [MorphShapes.MORPH_ELLIPSE]: 'MORPH_ELLIPSE',
+  [MorphShapes.MORPH_RECT]: 'MORPH_RECT',
 };
 
 export type OCVIntrisicImageEffects = {
   bilateralFilter: BilateralFilterOptions;
   blur: BlurOptions;
   boxFilter: BoxFilterOptions;
+  dilate: DilateOptions;
   flip: FlipOptions;
   grayscale: undefined;
   GaussianBlur: GuassianBlurOptions;
@@ -67,6 +79,10 @@ export type BorderType = {
   [K in keyof typeof BorderTypes]: typeof BorderTypes[K];
 }[keyof typeof BorderTypes];
 
+export type MorphShape = {
+  [K in keyof typeof MorphShapes]: typeof MorphShapes[K];
+}[keyof typeof MorphShapes];
+
 export interface BilateralFilterOptions {
   d?: number;
   sigmaColor?: number;
@@ -93,6 +109,16 @@ export interface BoxFilterOptions {
   normalize?: boolean;
   borderType?: BorderType;
   iterations?: number;
+}
+
+export interface DilateOptions {
+  kshape?: MorphShape;
+  ksizeWidth?: number;
+  ksizeHeight?: number;
+  anchorPointX?: number;
+  anchorPointY?: number;
+  iterations?: number;
+  borderType?: BorderType;
 }
 
 export interface FlipOptions {

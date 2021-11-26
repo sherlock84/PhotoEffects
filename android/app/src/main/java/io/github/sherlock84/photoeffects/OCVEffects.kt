@@ -8,6 +8,7 @@ import org.opencv.core.Mat
 import org.opencv.core.Point
 import org.opencv.core.Size
 import org.opencv.imgproc.Imgproc
+import org.opencv.imgproc.Imgproc.MORPH_CROSS
 import kotlin.coroutines.coroutineContext
 
 class OCVEffects {
@@ -83,6 +84,30 @@ class OCVEffects {
             }
 
             return mat
+        }
+
+        @JvmStatic
+        suspend fun dilate(mat: Mat): Mat {
+            return dilate(mat, null);
+        }
+
+        @JvmStatic
+        suspend fun dilate(mat: Mat, options: ReadableMap?): Mat {
+            val kshape = options?.let { if (it.hasKey("kshape")) it.getInt("kshape") else null } ?: MORPH_CROSS
+            val ksizeWidth = options?.let { if (it.hasKey("ksizeWidth")) it.getDouble("ksizeWidth") else null } ?: 3.0
+            val ksizeHeight = options?.let { if (it.hasKey("ksizeHeight")) it.getDouble("ksizeHeight") else null } ?: 3.0
+            val anchorPointX = options?.let { if (it.hasKey("anchorPointX")) it.getDouble("anchorPointX") else null } ?: -1.0
+            val anchorPointY = options?.let { if (it.hasKey("anchorPointY")) it.getDouble("anchorPointY") else null } ?: -1.0
+            val borderType = options?.let { if (it.hasKey("borderType")) it.getInt("borderType") else null } ?: BORDER_DEFAULT
+            val iterations = options?.let { if (it.hasKey("iterations")) it.getInt("iterations") else null } ?: 1
+
+            val ksize = Size(ksizeWidth, ksizeHeight)
+            val anchor = Point(anchorPointX, anchorPointY)
+            val kernel = Imgproc.getStructuringElement(kshape, ksize, anchor);
+
+            Imgproc.dilate(mat, mat, kernel, anchor, iterations, borderType);
+
+            return mat;
         }
 
         @JvmStatic

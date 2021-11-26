@@ -31,6 +31,11 @@ RCT_EXPORT_VIEW_PROPERTY(showOriginalImage, BOOL)
             @"BORDER_WRAP": @(BORDER_WRAP),
             @"BORDER_TRANSPARENT": @(BORDER_TRANSPARENT),
         },
+        @"MorphShapes": @{
+            @"MORPH_RECT": @(MORPH_RECT),
+            @"MORPH_CROSS": @(MORPH_CROSS),
+            @"MORPH_ELLIPSE": @(MORPH_ELLIPSE),
+        },
     };
 }
 

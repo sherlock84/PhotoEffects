@@ -11,6 +11,10 @@
   "boxFilter_DocumentationLink": "https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#gad533230ebf2d42509547d514f7d3fbc3",
   "boxFilter_HelperText": "Blurs an image using the box filter.",
 
+  "dilate": "Dilate",
+  "dilate_DocumentationLink": "https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#ga4ff0f3318642c4f469d0e11f242f3b6c",
+  "dilate_HelperText": "Dilates an image by using a specific structuring element.",
+
   "flip": "Flip",
   "flip_DocumentationLink": "https://docs.opencv.org/4.x/d2/de8/group__core__array.html#gaca7be533e3dac7feb70fc60635adf441",
   "flip_HelperText": "Flips a 2D array around vertical, horizontal, or both axes.",
@@ -67,6 +71,23 @@
   "BoxFilterOptionsIterationsLabel": "Iterations",
   "BoxFilterOptionsIterationsHelperText": "Number of iterations to repeatedly execute the effect.",
 
+  "DilateOptionsAnchorPointXLabel": "Anchor point X",
+  "DilateOptionsAnchorPointXHelperText": "Position of the anchor within the element; default value (-1, -1) means that the anchor is at the element center.",
+  "DilateOptionsAnchorPointYLabel": "Anchor point Y",
+  "DilateOptionsAnchorPointYHelperText": "Position of the anchor within the element; default value (-1, -1) means that the anchor is at the element center.",
+  "DilateOptionsBorderTypeLabel": "Border type",
+  "DilateOptionsBorderTypeHelperText": "Pixel extrapolation method, see BorderTypes. BORDER_WRAP is not suported.",
+  "DilateOptionsGrayscaleLabel": "Grayscale",
+  "DilateOptionsGrayscaleHelperText": "Convert to grayscale before dilating the image.",
+  "DilateOptionsKshapeLabel": "Element shape",
+  "DilateOptionsKshapeHelperText": "Shape of the structuring element that could be one of MorphShapes",
+  "DilateOptionsKsizeWidthLabel": "Element width",
+  "DilateOptionsKsizeWidthHelperText": "Size in width of the structuring element.",
+  "DilateOptionsKsizeHeightLabel": "Element height",
+  "DilateOptionsKsizeHeightHelperText": "Size in height of the structuring element.",
+  "DilateOptionsIterationsLabel": "Iterations",
+  "DilateOptionsIterationsHelperText": "Number of times dilation is applied.",
+
   "FlipOptionsFlipCodeLabel": "Flip code",
   "FlipOptionsFlipCodeHelperText": "A flag to specify how to flip the array; 0 means flipping around the x-axis and positive value (for example, 1) means flipping around y-axis.",
   "FlipOptionsFlipCodeNegativeOne": "Both",
@@ -114,5 +135,12 @@
   "BORDER_TRANSPARENT_HelperText": "uvwxyz|abcdefgh|ijklmno",
   "BORDER_REFLECT101_HelperText": "gfedcb|abcdefgh|gfedcba same as BORDER_REFLECT_101",
   "BORDER_DEFAULT_HelperText": "gfedcb|abcdefgh|gfedcba same as BORDER_REFLECT_101",
-  "BORDER_ISOLATED_HelperText": "Do not look outside of ROI"
+  "BORDER_ISOLATED_HelperText": "Do not look outside of ROI",
+
+  "MORPH_RECT": "Rectangular",
+  "MORPH_RECT_HelperText": "A rectangular structuring element",
+  "MORPH_CROSS": "Cross-shaped",
+  "MORPH_CROSS_HelperText": "A cross-shaped structuring element",
+  "MORPH_ELLIPSE": "Ellipse",
+  "MORPH_ELLIPSE_HelperText": "An elliptic structuring element, that is, a filled ellipse inscribed into the rectangle Rect(0, 0, esize.width, 0.esize.height)"
 }

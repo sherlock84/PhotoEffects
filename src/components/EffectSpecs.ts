@@ -1,4 +1,4 @@
-import { BorderTypes } from '../native/OCVImage';
+import { BorderTypes, MorphShapes } from '../native/OCVImage';
 
 const effectSpecs: Array<PhotoEffectSpec> = [
   {
@@ -37,6 +37,19 @@ const effectSpecs: Array<PhotoEffectSpec> = [
       iterations: 1,
     },
     optionsScreenRoute: 'BoxFilterOptions',
+  },
+  {
+    name: 'dilate',
+    defaultOptions: {
+      kshape: MorphShapes.MORPH_CROSS,
+      ksizeWidth: 3,
+      ksizeHeight: 3,
+      anchorPointX: -1,
+      anchorPointY: -1,
+      iterations: 1,
+      borderType: BorderTypes.BORDER_DEFAULT,
+    },
+    optionsScreenRoute: 'DilateOptions',
   },
   {
     name: 'flip',

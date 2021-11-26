@@ -175,7 +175,34 @@ RCT_NOT_IMPLEMENTED(- (void)removeDependency:(NSOperation *)op)
     return mat;
 }
 
-- (Mat *)flip:(Mat *)mat withOptions:(NSDictionary *) options
+- (Mat *)dilate:(Mat *)mat withOptions:(NSDictionary *)options
+{
+    OCV_USE_OPTION(options, kshape, NSNumber, MORPH_CROSS);
+    OCV_USE_OPTION(options, ksizeWidth, NSNumber, 3);
+    OCV_USE_OPTION(options, ksizeHeight, NSNumber, 3);
+    OCV_USE_OPTION(options, anchorPointX, NSNumber, -1);
+    OCV_USE_OPTION(options, anchorPointY, NSNumber, -1);
+    OCV_USE_OPTION(options, iterations, NSNumber, 1);
+    OCV_USE_OPTION(options, borderType, NSNumber, BORDER_DEFAULT);
+
+    Size2i *ksize = [[Size2i alloc] initWithVals:@[ksizeWidth, ksizeHeight]];
+    Point2i *anchor = [[Point2i alloc] initWithVals:@[anchorPointX, anchorPointY]];
+    Mat *kernel = [Imgproc getStructuringElement:(MorphShapes)[kshape intValue]
+                                           ksize:ksize
+                                          anchor:anchor];
+    
+    [Imgproc dilate:mat
+                dst:mat
+             kernel:kernel
+             anchor:anchor
+         iterations:[iterations intValue]
+         borderType:(BorderTypes)[borderType intValue]];
+    // TODO: Implement borderValue here.
+    
+    return mat;
+}
+
+- (Mat *)flip:(Mat *)mat withOptions:(NSDictionary *)options
 {
     NSNumber *flipCode = (NSNumber *)[options valueForKey:@"flipCode"] ?: @(-1);
     
@@ -183,7 +210,7 @@ RCT_NOT_IMPLEMENTED(- (void)removeDependency:(NSOperation *)op)
     return mat;
 }
 
-- (Mat *)GaussianBlur:(Mat *)mat withOptions:(NSDictionary *) options
+- (Mat *)GaussianBlur:(Mat *)mat withOptions:(NSDictionary *)options
 {
     OCV_USE_OPTION(options, ksizeWidth, NSNumber, 3);
     OCV_USE_OPTION(options, ksizeHeight, NSNumber, 3);

@@ -29,6 +29,8 @@ declare global {
     BlurOptionsBorderTypePicker: { index: number };
     BoxFilterOptions: { index: number };
     BoxFilterOptionsBorderTypePicker: { index: number };
+    DilateOptions: { index: number };
+    DilateOptionsBorderTypePicker: { index: number };
     FlipOptions: { index: number };
     GaussianBlurOptions: { index: number };
     GaussianBlurOptionsBorderTypePicker: { index: number };

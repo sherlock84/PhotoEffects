@@ -12,6 +12,8 @@ import BlurOptionsScreen from './BlurOptions';
 import BlurOptionsBorderTypePickerScreen from './BlurOptionsBorderTypePicker';
 import BoxFilterOptionsScreen from './BoxFilterOptions';
 import BoxFilterOptionsBorderTypePickerScreen from './BoxFilterOptionsBorderTypePicker';
+import DilateOptionsScreen from './DilateOptions';
+import DilateOptionsBorderTypePickerScreen from './DilateOptionsBorderTypePicker';
 import FlipOptionsScreen from './FlipOptions';
 import GuassianBlurOptionsScreen from './GaussianBlurOptions';
 import GaussianBlurOptionsBorderTypePickerScreen from './GaussianBlurOptionsBorderTypePicker';
@@ -79,6 +81,12 @@ const ManageEffectsScreen: React.FC = () => {
       <Stack.Screen
         name="BoxFilterOptionsBorderTypePicker"
         component={BoxFilterOptionsBorderTypePickerScreen}
+        options={{ title: t('BorderType') }}
+      />
+      <Stack.Screen name="DilateOptions" component={DilateOptionsScreen} />
+      <Stack.Screen
+        name="DilateOptionsBorderTypePicker"
+        component={DilateOptionsBorderTypePickerScreen}
         options={{ title: t('BorderType') }}
       />
       <Stack.Screen name="FlipOptions" component={FlipOptionsScreen} />
